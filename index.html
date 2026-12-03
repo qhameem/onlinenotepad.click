@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A plain-text notepad that saves drafts in your browser.">
+    <title>Online Notepad</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Online Notepad</h1>
+        <button id="download" type="button">Download .txt</button>
+      </header>
+      <label for="note" class="visually-hidden">Note</label>
+      <textarea id="note" placeholder="Start typing…" disabled></textarea>
+      <p id="status" role="status">Loading draft…</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
