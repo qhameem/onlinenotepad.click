@@ -9,12 +9,23 @@
   <body>
     <main>
       <header>
-        <h1>Online Notepad</h1>
-        <button id="download" type="button">Download .txt</button>
+        <div class="heading">
+          <h1>Online Notepad</h1>
+          <p>Free to use. No signup.</p>
+        </div>
+        <button id="download" type="button">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>
+          Download .txt
+        </button>
       </header>
-      <label for="note" class="visually-hidden">Note</label>
-      <textarea id="note" placeholder="Start typing…" disabled></textarea>
-      <p id="status" role="status">Loading draft…</p>
+      <div class="editor">
+        <label for="note" class="visually-hidden">Note</label>
+        <textarea id="note" placeholder="Start typing…" disabled></textarea>
+        <p id="status" role="status">Loading draft…</p>
+      </div>
+      <p class="backup">Download a copy to keep a backup.</p>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
