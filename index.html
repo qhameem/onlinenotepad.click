@@ -3,30 +3,85 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A plain-text notepad that saves drafts in your browser.">
-    <title>Online Notepad</title>
+    <meta name="description" content="Write and save plain-text notes in your browser with a free online notepad. No signup required. Download any note as a .txt file.">
+    <link rel="canonical" href="https://onlinenotepad.click/">
+    <title>Free Online Notepad with Autosave</title>
   </head>
   <body>
     <main>
       <header>
         <div class="heading">
+          <svg class="notepad-mark" aria-hidden="true" viewBox="0 0 24 28">
+            <path fill="#ffd541" d="M2 1h12l8 8v17a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z"/>
+            <path fill="#e6ac14" d="M14 1v8h8Z"/>
+          </svg>
           <h1>Online Notepad</h1>
-          <p>Free to use. No signup.</p>
         </div>
-        <button id="download" type="button">
+        <p class="tagline">Free to use. No signup.</p>
+        <label class="search-field" hidden>
+          <svg aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
+        </label>
+        <button id="download" type="button" disabled>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
           </svg>
           Download .txt
         </button>
       </header>
-      <div class="editor">
-        <label for="note" class="visually-hidden">Note</label>
-        <textarea id="note" placeholder="Start typing…" disabled></textarea>
-        <p id="status" role="status">Loading draft…</p>
+      <button id="toggle-notes" type="button" aria-expanded="false" aria-controls="notes-sidebar">Notes</button>
+      <div class="workspace">
+        <aside id="notes-sidebar" aria-labelledby="notes-heading">
+          <button id="new-note" type="button" disabled><svg aria-hidden="true"><use href="#icon-edit"/></svg> Create a new note</button>
+          <h2 id="notes-heading">Your notes</h2>
+          <p id="list-empty" hidden></p>
+          <ul id="note-list"></ul>
+          <p class="local-notice" title="Download a .txt copy for backup.">
+            <svg aria-hidden="true"><use href="#icon-lock"/></svg> Local to this browser
+          </p>
+        </aside>
+        <div class="writing-area">
+          <div class="editor">
+            <div class="tools">
+              <div class="tool-group">
+                <button id="copy" type="button" disabled><svg aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy all</span></button>
+                <button id="print" type="button" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg>Print</button>
+                <details class="more-tools">
+                  <summary aria-label="More tools" title="More tools"><span aria-hidden="true">•••</span></summary>
+                  <div class="more-panel">
+                    <div class="text-size">
+                      <button id="smaller" type="button" aria-label="Decrease text size">A−</button>
+                      <button id="larger" type="button" aria-label="Increase text size">A+</button>
+                    </div>
+                    <button id="clear" type="button" disabled><svg aria-hidden="true"><use href="#icon-eraser"/></svg>Clear note</button>
+                    <button id="delete-note" type="button" disabled><svg aria-hidden="true"><use href="#icon-trash"/></svg>Delete note</button>
+                  </div>
+                </details>
+              </div>
+              <div class="tool-group appearance">
+                <label class="font-field"><span aria-hidden="true">Aa</span><select id="font" aria-label="Writing font"><option value="serif">Serif</option><option value="sans-serif">Sans</option><option value="monospace">Mono</option></select></label>
+                <button id="theme" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-moon"/></svg><span aria-hidden="true">☀</span></button>
+              </div>
+            </div>
+            <label for="note" class="visually-hidden">Note</label>
+            <textarea id="note" placeholder="Start writing…" disabled></textarea>
+            <footer><span id="status" role="status">Loading draft…</span><span id="count"></span></footer>
+          </div>
+        </div>
       </div>
-      <p class="backup">Download a copy to keep a backup.</p>
+      <p class="about-notepad">Write and manage plain-text notes without an account. Notes save automatically in this browser. Use Download .txt to keep a copy outside the browser.</p>
     </main>
+    <pre id="print-note" hidden></pre>
+    <svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M13 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8M9 15l1-4 8-8 3 3-8 8-4 1Z"/></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M5 16H4V4h12v1"/></symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM6 11h2"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/><path d="M17 3v4m-2-2h4"/></symbol>
+      <symbol id="icon-eraser" viewBox="0 0 24 24"><path d="m8 20-5-5a2 2 0 0 1 0-3l8.5-8.5a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3L13 20H8Zm-2-11 9 9m-2 2h8"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/></symbol>
+    </svg>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

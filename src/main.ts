@@ -1,47 +1,108 @@
 import './style.css'
-import { openStorage, readDraft, saveDraft } from './storage'
+import { Notes, autosaveOn } from './notes'
+import { setupSidebar } from './sidebar'
+import { setupToolbar } from './toolbar'
 
-const note = document.querySelector<HTMLTextAreaElement>('#note')!
-const status = document.querySelector<HTMLParagraphElement>('#status')!
-const download = document.querySelector<HTMLButtonElement>('#download')!
-let database: IDBDatabase | undefined
-let revision = 0
+const editor = document.querySelector<HTMLTextAreaElement>('#note')!
+const status = document.querySelector<HTMLElement>('#status')!
+const count = document.querySelector<HTMLElement>('#count')!
+const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
 
-async function loadDraft() {
-  try {
-    const connection = await openStorage()
-    note.value = await readDraft(connection)
-    database = connection
-    status.textContent = 'Drafts are saved in this browser.'
-  } catch {
-    status.textContent = 'Local storage unavailable. Download your note to keep it.'
-  } finally {
-    note.disabled = false
-  }
+const notes = new Notes(id => {
+  if (notes.active?.id === id) renderStatus()
+  toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
+  editor.readOnly = notes.deleting
+})
+const toolbar = setupToolbar(editor, showStatus)
+const sidebar = setupSidebar(id => {
+  notes.select(id)
+  renderSelection()
+  sidebar.close()
+  editor.focus()
+})
+
+function showStatus(message: string) {
+  if (status.textContent !== message) status.textContent = message
+  status.toggleAttribute('data-autosave', message === autosaveOn)
 }
 
-void loadDraft()
+function renderStatus() {
+  if (notes.status) showStatus(notes.status)
+}
 
-note.addEventListener('input', async () => {
-  if (!database) return
-  const currentRevision = ++revision
-  if (status.textContent !== 'Saving…') status.textContent = 'Saving…'
+function renderEditor() {
+  const text = editor.value
+  const words = text.match(/\S+/gu)?.length ?? 0
+  const characters = Array.from(text).length
+  count.textContent = words + (words === 1 ? ' word · ' : ' words · ') + characters + (characters === 1 ? ' character' : ' characters')
+  toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
+}
 
-  try {
-    await saveDraft(database, note.value)
-    if (currentRevision === revision) status.textContent = 'Saved in this browser.'
-  } catch {
-    if (currentRevision === revision) {
-      status.textContent = 'Save failed. Download your note to keep it.'
-    }
+function renderSelection() {
+  const note = notes.active!
+  editor.value = note.text
+  sidebar.select(note.id)
+  renderStatus()
+  renderEditor()
+}
+
+function edit(text: string) {
+  notes.edit(text)
+  const note = notes.active!
+  if (editor.value !== text) editor.value = text
+  sidebar.update(note)
+  sidebar.select(note.id)
+  renderStatus()
+  renderEditor()
+}
+
+editor.addEventListener('input', () => edit(editor.value))
+
+addNote.addEventListener('click', () => {
+  sidebar.resetSearch()
+  notes.create()
+  const note = notes.active!
+  if (note.id !== notes.placeholder) sidebar.update(note)
+  renderSelection()
+  sidebar.close()
+  editor.focus()
+})
+
+toolbar.clear.addEventListener('click', () => {
+  if (!window.confirm('Clear the text in this note?')) return
+  toolbar.closeMenu()
+  edit('')
+  editor.focus()
+})
+
+toolbar.remove.addEventListener('click', async () => {
+  if (!window.confirm('Permanently delete this note?')) return
+  const result = await notes.removeActive()
+  if (!result) return
+  sidebar.remove(result.id)
+  toolbar.closeMenu()
+  if (result.selectionChanged) {
+    sidebar.resetSearch()
+    renderSelection()
+    editor.focus()
   }
 })
 
-download.addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([note.value], { type: 'text/plain;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'note.txt'
-  link.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') notes.flush()
 })
+window.addEventListener('pagehide', () => notes.flush())
+
+async function start() {
+  await notes.load()
+  sidebar.resetSearch()
+  const recent = notes.items.sort((a, b) => a.updatedAt - b.updatedAt)
+  for (const note of recent) {
+    if (note.id !== notes.placeholder) sidebar.update(note)
+  }
+  renderSelection()
+  addNote.disabled = !notes.canCreate
+  editor.disabled = false
+}
+
+void start()
