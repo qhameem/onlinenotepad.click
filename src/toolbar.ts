@@ -1,5 +1,18 @@
+function downloadFile(file: Blob, filename: string) {
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: string) => void) {
+  const downloads = document.querySelector<HTMLDetailsElement>('.downloads')!
+  const downloadToggle = downloads.querySelector('summary')!
   const download = document.querySelector<HTMLButtonElement>('#download')!
+  const downloadPdf = document.querySelector<HTMLButtonElement>('#download-pdf')!
+  let exportingPdf = false
   const copy = document.querySelector<HTMLButtonElement>('#copy')!
   const print = document.querySelector<HTMLButtonElement>('#print')!
   const clear = document.querySelector<HTMLButtonElement>('#clear')!
@@ -23,26 +36,43 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
 
   mobileLayout.addEventListener('change', placeTextSizeControls)
   placeTextSizeControls()
-  download.addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([editor.value], { type: 'text/plain;charset=utf-8' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'note.txt'
-    link.click()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-  })
-  document.addEventListener('click', (event) => {
-    if (moreTools.open && event.target instanceof Node && !moreTools.contains(event.target)) {
-      moreTools.open = false
-    }
-  })
+  function closeDownloads() {
+    downloads.open = false
+    downloadToggle.focus()
+  }
 
-  moreTools.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && moreTools.open) {
-      moreTools.open = false
-      moreToggle.focus()
+  download.addEventListener('click', () => {
+    closeDownloads()
+    downloadFile(new Blob([editor.value], { type: 'text/plain;charset=utf-8' }), 'note.txt')
+  })
+  downloadPdf.addEventListener('click', async () => {
+    const text = editor.value
+    closeDownloads()
+    exportingPdf = downloadPdf.disabled = true
+    try {
+      const { createNotePdf } = await import('./pdf')
+      downloadFile(await createNotePdf(text), 'note.pdf')
+    } catch {
+      announce('PDF download failed. Try again.')
+    } finally {
+      exportingPdf = false
+      downloadPdf.disabled = !editor.value
     }
   })
+  for (const [menu, toggle] of [[moreTools, moreToggle], [downloads, downloadToggle]] as const) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false
+      }
+    })
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false
+        toggle.focus()
+      }
+    })
+  }
 
   const copyLabel = copy.querySelector('span')!
   copy.addEventListener('click', async () => {
@@ -89,6 +119,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     update(canDelete: boolean, deleting: boolean) {
       const hasText = Boolean(editor.value)
       for (const button of [download, copy, print]) button.disabled = !hasText
+      downloadPdf.disabled = exportingPdf || !hasText
       clear.disabled = deleting || !hasText
       remove.disabled = !canDelete || deleting
     },

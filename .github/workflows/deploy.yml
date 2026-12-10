@@ -1,0 +1,66 @@
+name: Deploy to production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+
+      - name: Upload to OpenLiteSpeed
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          : "${DEPLOY_HOST:?Set the DEPLOY_HOST repository variable}"
+          : "${DEPLOY_USER:?Set the DEPLOY_USER repository variable}"
+          : "${DEPLOY_SSH_KEY:?Set the DEPLOY_SSH_KEY repository secret}"
+          : "${DEPLOY_KNOWN_HOSTS:?Set the DEPLOY_KNOWN_HOSTS repository secret}"
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]]
+
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh_command="ssh -p $DEPLOY_PORT -i $ssh_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ssh_dir/known_hosts -o ConnectTimeout=15"
+          target="$DEPLOY_USER@$DEPLOY_HOST:/www/wwwroot/onlinenotepad.click/"
+
+          rsync -r --checksum --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "$ssh_command" --exclude='/index.html' dist/ "$target"
+          rsync --checksum --chmod=Fu=rw,Fgo=r -e "$ssh_command" dist/index.html "$target"
+
+      - name: Verify the deployed HTML
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 20 \
+            -H 'Cache-Control: no-cache' \
+            "https://onlinenotepad.click/?deploy=$GITHUB_SHA" -o "$RUNNER_TEMP/live-index.html"
+          if ! cmp -s dist/index.html "$RUNNER_TEMP/live-index.html"; then
+            echo '::error::The public URL did not return the deployed index.html. Check the document root and CDN or server caching.'
+            exit 1
+          fi
