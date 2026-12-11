@@ -88,7 +88,7 @@ export function setupAnalytics(sharedNoteKey: string) {
     manage.setAttribute('aria-expanded', 'true')
     choice.hidden = preference === null
     choice.textContent = preference === 'accepted' ? 'Current choice: accepted.' : 'Current choice: rejected.'
-    if (focus) heading.focus()
+    if (focus) heading.focus({ preventScroll: true })
   }
 
   function savePreference(value: Preference) {
@@ -102,7 +102,7 @@ export function setupAnalytics(sharedNoteKey: string) {
     settings.hidden = true
     manage.setAttribute('aria-expanded', 'false')
     if (editor) editor.focus({ preventScroll: true })
-    else manage.focus()
+    else manage.focus({ preventScroll: true })
   }
 
   manage.addEventListener('click', () => showSettings(true))

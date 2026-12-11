@@ -295,20 +295,28 @@ textarea:focus, #font:focus { outline: none; }
 }
 .site-footer a, .legal-content a { color: inherit; text-underline-offset: .15em; }
 .analytics-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem 1.5rem;
-  padding: .75rem var(--gutter);
-  border-bottom: 1px solid var(--line);
+  --notice-right: max(var(--gutter), env(safe-area-inset-right));
+  --notice-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 3;
+  right: var(--notice-right);
+  bottom: var(--notice-bottom);
+  display: grid;
+  gap: .75rem;
+  width: min(24rem, calc(100% - var(--notice-right) - max(var(--gutter), env(safe-area-inset-left))));
+  max-height: calc(100dvh - var(--notice-bottom) - max(var(--gutter), env(safe-area-inset-top)));
+  overflow: auto;
+  padding: .875rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
   background: var(--bar);
+  box-shadow: 0 5px 16px #0002;
   font-size: .875rem;
 }
 .analytics-settings h2 { margin: 0 0 .25rem; font-size: 1rem; }
 .analytics-settings a { color: inherit; }
 #analytics-choice { margin-top: .25rem; color: var(--muted); }
-.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.analytics-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
 .analytics-actions button { min-height: 2.75rem; border-color: var(--control-border); }
 .legal-page { display: flex; flex-direction: column; min-height: 100svh; }
 .legal-content {
@@ -377,6 +385,6 @@ textarea:focus, #font:focus { outline: none; }
 
 @media print {
   :root { background: white; color: black; }
-  main { display: none; }
+  main, .analytics-settings { display: none; }
   #print-note[hidden] { display: block !important; white-space: pre-wrap; overflow-wrap: anywhere; font: 12pt/1.5 Georgia, serif; }
 }
