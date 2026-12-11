@@ -50,10 +50,14 @@ export class Notes {
     if (this.entries.has(id)) this.activeId = id
   }
 
-  create() {
-    if (!this.database || this.activeId === this.placeholderId) return
-    const entry = this.makeEntry(autosaveOn)
+  create(text?: string) {
+    if (this.deletionPending || (text === undefined && (!this.database || this.activeId === this.placeholderId))) return
+    const entry = this.placeholderId
+      ? this.entries.get(this.placeholderId)!
+      : this.makeEntry(this.database ? autosaveOn : unavailable)
+    this.placeholderId = undefined
     this.activeId = entry.note.id
+    if (text !== undefined) entry.note = { ...entry.note, text, updatedAt: Date.now() }
     this.save(entry)
   }
 

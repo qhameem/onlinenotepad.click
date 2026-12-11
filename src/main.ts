@@ -13,7 +13,7 @@ const notes = new Notes(id => {
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
   editor.readOnly = notes.deleting
 })
-const toolbar = setupToolbar(editor, showStatus)
+const toolbar = setupToolbar(editor, showStatus, createNote)
 const sidebar = setupSidebar(id => {
   notes.select(id)
   renderSelection()
@@ -58,15 +58,17 @@ function edit(text: string) {
 
 editor.addEventListener('input', () => edit(editor.value))
 
-addNote.addEventListener('click', () => {
+function createNote(text?: string) {
   sidebar.resetSearch()
-  notes.create()
+  notes.create(text)
   const note = notes.active!
   if (note.id !== notes.placeholder) sidebar.update(note)
   renderSelection()
   sidebar.close()
   editor.focus()
-})
+}
+
+addNote.addEventListener('click', () => createNote())
 
 toolbar.clear.addEventListener('click', () => {
   if (!window.confirm('Clear the text in this note?')) return
@@ -100,9 +102,9 @@ async function start() {
   for (const note of recent) {
     if (note.id !== notes.placeholder) sidebar.update(note)
   }
+  editor.disabled = false
   renderSelection()
   addNote.disabled = !notes.canCreate
-  editor.disabled = false
 }
 
 void start()

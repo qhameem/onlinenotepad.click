@@ -7,12 +7,15 @@ function downloadFile(file: Blob, filename: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: string) => void) {
+export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: string) => void, openNote: (text: string) => void) {
   const downloads = document.querySelector<HTMLDetailsElement>('.downloads')!
   const downloadToggle = downloads.querySelector('summary')!
   const download = document.querySelector<HTMLButtonElement>('#download')!
   const downloadPdf = document.querySelector<HTMLButtonElement>('#download-pdf')!
   let exportingPdf = false
+  const open = document.querySelector<HTMLButtonElement>('#open-file')!
+  const fileInput = document.querySelector<HTMLInputElement>('#note-file')!
+  let openingFile = false
   const copy = document.querySelector<HTMLButtonElement>('#copy')!
   const print = document.querySelector<HTMLButtonElement>('#print')!
   const clear = document.querySelector<HTMLButtonElement>('#clear')!
@@ -75,6 +78,35 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   }
 
   const copyLabel = copy.querySelector('span')!
+  open.addEventListener('click', () => fileInput.click())
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0]
+    fileInput.value = ''
+    if (!file || open.disabled) return
+    if (!/\.(txt|md)$/i.test(file.name)) {
+      announce('Choose a .txt or .md file.')
+      return
+    }
+
+    openingFile = open.disabled = true
+    let text: string
+    try {
+      text = await file.text()
+    } catch {
+      announce('Could not read this file.')
+      return
+    } finally {
+      openingFile = false
+      open.disabled = editor.disabled || editor.readOnly
+    }
+
+    if (open.disabled) {
+      announce('Try opening the file again after deletion finishes.')
+      return
+    }
+    openNote(text.replace(/\r\n?/g, '\n'))
+  })
+
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(editor.value)
@@ -118,6 +150,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     closeMenu() { moreTools.open = false },
     update(canDelete: boolean, deleting: boolean) {
       const hasText = Boolean(editor.value)
+      open.disabled = editor.disabled || deleting || openingFile
       for (const button of [download, copy, print]) button.disabled = !hasText
       downloadPdf.disabled = exportingPdf || !hasText
       clear.disabled = deleting || !hasText
