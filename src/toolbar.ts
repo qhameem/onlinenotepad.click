@@ -64,6 +64,29 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     }
   })
   for (const [menu, toggle] of [[moreTools, moreToggle], [downloads, downloadToggle]] as const) {
+    const panel = menu.querySelector<HTMLElement>('summary + div')!
+    function positionPanel() {
+      if (!menu.open) return
+
+      menu.removeAttribute('data-open-up')
+      const anchor = panel.offsetParent?.getBoundingClientRect()
+      if (!anchor) return
+
+      const viewport = window.visualViewport
+      const viewportTop = viewport?.offsetTop ?? 0
+      const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight)
+      const gap = panel.getBoundingClientRect().top - anchor.bottom
+      const below = viewportBottom - anchor.bottom - gap * 2
+      const above = anchor.top - viewportTop - gap * 2
+      const openUp = panel.scrollHeight > below && above > below
+      menu.toggleAttribute('data-open-up', openUp)
+      panel.style.setProperty('--menu-max-height', `${Math.max(0, openUp ? above : below)}px`)
+    }
+
+    menu.addEventListener('toggle', positionPanel)
+    window.addEventListener('resize', positionPanel)
+    window.visualViewport?.addEventListener('resize', positionPanel)
+
     document.addEventListener('click', (event) => {
       if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
         menu.open = false

@@ -14,19 +14,7 @@
         <h1 class="heading">
           <img class="site-logo" src="/logo.webp" width="480" height="101" alt="Online Notepad">
         </h1>
-        <p class="tagline">Free to use. No signup.</p>
-        <details class="downloads">
-          <summary>
-            <span>Download</span>
-            <span class="download-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <div class="download-panel">
-            <button id="download" type="button" disabled><svg aria-hidden="true"><use href="#icon-file-text"/></svg>Download .txt</button>
-            <button id="download-pdf" type="button" disabled><svg aria-hidden="true"><use href="#icon-file-pdf"/></svg>Download PDF</button>
-          </div>
-        </details>
+        <button id="theme" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-moon"/></svg><span aria-hidden="true">☀</span></button>
       </header>
       <section id="analytics-settings" class="analytics-settings" aria-labelledby="analytics-heading" hidden>
         <div>
@@ -60,6 +48,13 @@
                 <button id="print" class="icon-button" type="button" aria-label="Print" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg></button>
                 <button id="share" class="icon-button" type="button" aria-label="Share as a link" disabled><svg aria-hidden="true"><use href="#icon-link"/></svg></button>
                 <button id="enter-focus" class="icon-button" type="button" aria-label="Focus mode" disabled><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
+                <details class="downloads">
+                  <summary class="icon-button" aria-label="Download"><svg aria-hidden="true"><use href="#icon-download"/></svg></summary>
+                  <div class="download-panel">
+                    <button id="download" type="button" disabled><svg aria-hidden="true"><use href="#icon-file-text"/></svg>Download .txt</button>
+                    <button id="download-pdf" type="button" disabled><svg aria-hidden="true"><use href="#icon-file-pdf"/></svg>Download PDF</button>
+                  </div>
+                </details>
                 <details class="more-tools">
                   <summary class="icon-button" aria-label="More tools"><span aria-hidden="true">•••</span></summary>
                   <div class="more-panel">
@@ -79,7 +74,6 @@
               <div class="tool-group appearance">
                 <button id="toggle-search" class="icon-button" type="button" aria-label="Search notes" aria-expanded="false" aria-controls="search-field"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
                 <label class="font-field"><span aria-hidden="true">Aa</span><select id="font" aria-label="Writing font"><option value="serif">Serif</option><option value="sans-serif">Sans</option><option value="monospace">Mono</option></select></label>
-                <button id="theme" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-moon"/></svg><span aria-hidden="true">☀</span></button>
               </div>
             </div>
             <button id="exit-focus" type="button" hidden>Exit focus mode</button>
