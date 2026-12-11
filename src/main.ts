@@ -7,6 +7,8 @@ const editor = document.querySelector<HTMLTextAreaElement>('#note')!
 const status = document.querySelector<HTMLElement>('#status')!
 const count = document.querySelector<HTMLElement>('#count')!
 const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
+const enterFocus = document.querySelector<HTMLButtonElement>('#enter-focus')!
+const exitFocus = document.querySelector<HTMLButtonElement>('#exit-focus')!
 const sharedNoteKey = 'note'
 const maxShareUrlLength = 32_000
 
@@ -72,6 +74,26 @@ function createNote(text?: string) {
 
 addNote.addEventListener('click', () => createNote())
 
+function setFocusMode(enabled: boolean) {
+  document.documentElement.toggleAttribute('data-focus-mode', enabled)
+  exitFocus.hidden = !enabled
+  if (enabled) {
+    renderStatus()
+    editor.focus()
+  } else {
+    notes.flush()
+    enterFocus.focus()
+  }
+}
+
+enterFocus.addEventListener('click', () => setFocusMode(true))
+exitFocus.addEventListener('click', () => setFocusMode(false))
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.isComposing && !exitFocus.hidden) {
+    setFocusMode(false)
+  }
+})
+
 toolbar.share.addEventListener('click', async () => {
   const url = new URL(window.location.pathname, window.location.origin)
   url.hash = new URLSearchParams([[sharedNoteKey, editor.value]]).toString()
@@ -121,6 +143,7 @@ async function start() {
     if (note.id !== notes.placeholder) sidebar.update(note)
   }
   editor.disabled = false
+  enterFocus.disabled = false
   renderSelection()
   addNote.disabled = !notes.canCreate
 

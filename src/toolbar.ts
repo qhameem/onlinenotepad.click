@@ -26,12 +26,12 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   const mobileLayout = window.matchMedia('(max-width: 44rem)')
   const textSize = moreTools.querySelector<HTMLElement>('.text-size')!
   const morePanel = moreTools.querySelector('.more-panel')!
-  const appearance = document.querySelector('.appearance')!
+  const searchToggle = document.querySelector('#toggle-search')!
 
   function placeTextSizeControls() {
     const focused = document.activeElement
-    const destination = mobileLayout.matches ? morePanel : appearance
-    destination.prepend(textSize)
+    if (mobileLayout.matches) morePanel.prepend(textSize)
+    else searchToggle.after(textSize)
     if (focused instanceof HTMLElement && textSize.contains(focused)) {
       if (mobileLayout.matches && !moreTools.open) moreToggle.focus()
       else focused.focus()
@@ -78,7 +78,6 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     })
   }
 
-  const copyLabel = copy.querySelector('span')!
   open.addEventListener('click', () => fileInput.click())
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0]
@@ -111,8 +110,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(editor.value)
-      copyLabel.textContent = 'Copied'
-      window.setTimeout(() => { copyLabel.textContent = 'Copy all' }, 1200)
+      announce('Text copied.')
     } catch {
       editor.focus()
       editor.select()

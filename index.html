@@ -28,10 +28,6 @@
           <img class="site-logo" src="/logo.webp" width="480" height="101" alt="Online Notepad">
         </h1>
         <p class="tagline">Free to use. No signup.</p>
-        <label class="search-field" hidden>
-          <svg aria-hidden="true"><use href="#icon-search"/></svg>
-          <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
-        </label>
         <details class="downloads">
           <summary>
             <span>Download</span>
@@ -60,13 +56,14 @@
           <div class="editor">
             <div class="tools">
               <div class="tool-group">
-                <button id="open-file" type="button" disabled><svg aria-hidden="true"><use href="#icon-folder-open"/></svg>Open</button>
+                <button id="open-file" class="icon-button" type="button" aria-label="Open" disabled><svg aria-hidden="true"><use href="#icon-folder-open"/></svg></button>
                 <input id="note-file" type="file" accept=".txt,.md" hidden>
-                <button id="copy" type="button" disabled><svg aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy all</span></button>
-                <button id="print" type="button" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg>Print</button>
-                <button id="share" type="button" disabled><svg aria-hidden="true"><use href="#icon-link"/></svg>Share as a link</button>
+                <button id="copy" class="icon-button" type="button" aria-label="Copy all" disabled><svg aria-hidden="true"><use href="#icon-copy"/></svg></button>
+                <button id="print" class="icon-button" type="button" aria-label="Print" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg></button>
+                <button id="share" class="icon-button" type="button" aria-label="Share as a link" disabled><svg aria-hidden="true"><use href="#icon-link"/></svg></button>
+                <button id="enter-focus" class="icon-button" type="button" aria-label="Focus mode" disabled><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
                 <details class="more-tools">
-                  <summary aria-label="More tools" title="More tools"><span aria-hidden="true">•••</span></summary>
+                  <summary class="icon-button" aria-label="More tools"><span aria-hidden="true">•••</span></summary>
                   <div class="more-panel">
                     <div class="text-size">
                       <button id="smaller" type="button" aria-label="Decrease text size">A−</button>
@@ -77,11 +74,17 @@
                   </div>
                 </details>
               </div>
+              <label id="search-field" class="search-field" hidden>
+                <svg aria-hidden="true"><use href="#icon-search"/></svg>
+                <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
+              </label>
               <div class="tool-group appearance">
+                <button id="toggle-search" class="icon-button" type="button" aria-label="Search notes" aria-expanded="false" aria-controls="search-field"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
                 <label class="font-field"><span aria-hidden="true">Aa</span><select id="font" aria-label="Writing font"><option value="serif">Serif</option><option value="sans-serif">Sans</option><option value="monospace">Mono</option></select></label>
                 <button id="theme" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-moon"/></svg><span aria-hidden="true">☀</span></button>
               </div>
             </div>
+            <button id="exit-focus" type="button" hidden>Exit focus mode</button>
             <label for="note" class="visually-hidden">Note</label>
             <textarea id="note" placeholder="Start writing…" disabled></textarea>
             <footer><span id="status" role="status">Loading draft…</span><span id="count"></span></footer>
@@ -99,6 +102,7 @@
       <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M5 16H4V4h12v1"/></symbol>
       <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM6 11h2"/></symbol>
       <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13l4-4m-5 7-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0m2 0 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0" transform="translate(1 0)"/></symbol>
+      <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
       <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h6"/></symbol>
       <symbol id="icon-file-pdf" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/><path d="M8 17v-5h1m-1 3h1a1.5 1.5 0 0 0 0-3m3 5v-5h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1zm4 0v-5h1.5M16 14.5h1.5" stroke-width="1.05"/></symbol>
       <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/><path d="M17 3v4m-2-2h4"/></symbol>
