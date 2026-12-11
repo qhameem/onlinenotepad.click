@@ -7,6 +7,8 @@ const editor = document.querySelector<HTMLTextAreaElement>('#note')!
 const status = document.querySelector<HTMLElement>('#status')!
 const count = document.querySelector<HTMLElement>('#count')!
 const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
+const sharedNoteKey = 'note'
+const maxShareUrlLength = 32_000
 
 const notes = new Notes(id => {
   if (notes.active?.id === id) renderStatus()
@@ -70,6 +72,22 @@ function createNote(text?: string) {
 
 addNote.addEventListener('click', () => createNote())
 
+toolbar.share.addEventListener('click', async () => {
+  const url = new URL(window.location.pathname, window.location.origin)
+  url.hash = new URLSearchParams([[sharedNoteKey, editor.value]]).toString()
+  if (url.href.length > maxShareUrlLength) {
+    showStatus('This note is too long to share as a link. Download a copy instead.')
+    return
+  }
+
+  try {
+    await navigator.clipboard.writeText(url.href)
+    showStatus('Share link copied. Anyone with the link can read this copy.')
+  } catch {
+    window.prompt('Copy this link. Anyone with the link can read this copy.', url.href)
+  }
+})
+
 toolbar.clear.addEventListener('click', () => {
   if (!window.confirm('Clear the text in this note?')) return
   toolbar.closeMenu()
@@ -105,6 +123,23 @@ async function start() {
   editor.disabled = false
   renderSelection()
   addNote.disabled = !notes.canCreate
+
+  const openSharedNote = () => {
+    if (!window.location.hash.startsWith(`#${sharedNoteKey}=`)) return
+    const text = new URLSearchParams(window.location.hash.slice(1)).get(sharedNoteKey)
+    if (!text) return
+    if (notes.deleting) {
+      showStatus('Reload the link after deletion finishes to open the shared note.')
+      return
+    }
+    notes.flush()
+    createNote(text.replace(/\r\n?/g, '\n'))
+    if (notes.canCreate) {
+      history.replaceState(history.state, '', window.location.pathname + window.location.search)
+    }
+  }
+  window.addEventListener('hashchange', openSharedNote)
+  openSharedNote()
 }
 
 void start()

@@ -18,6 +18,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   let openingFile = false
   const copy = document.querySelector<HTMLButtonElement>('#copy')!
   const print = document.querySelector<HTMLButtonElement>('#print')!
+  const share = document.querySelector<HTMLButtonElement>('#share')!
   const clear = document.querySelector<HTMLButtonElement>('#clear')!
   const remove = document.querySelector<HTMLButtonElement>('#delete-note')!
   const moreTools = document.querySelector<HTMLDetailsElement>('.more-tools')!
@@ -145,13 +146,14 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   })
 
   return {
+    share,
     clear,
     remove,
     closeMenu() { moreTools.open = false },
     update(canDelete: boolean, deleting: boolean) {
       const hasText = Boolean(editor.value)
       open.disabled = editor.disabled || deleting || openingFile
-      for (const button of [download, copy, print]) button.disabled = !hasText
+      for (const button of [download, copy, print, share]) button.disabled = !hasText
       downloadPdf.disabled = exportingPdf || !hasText
       clear.disabled = deleting || !hasText
       remove.disabled = !canDelete || deleting

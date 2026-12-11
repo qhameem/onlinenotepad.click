@@ -187,9 +187,9 @@ h2 {
   background: var(--bar);
 }
 .tools { min-height: clamp(3.25rem, 4.95vw, 5.25rem); border-bottom: 1px solid var(--line); }
-.tool-group { gap: clamp(.15rem, .6vw, .65rem); }
+.tool-group { flex-wrap: wrap; gap: clamp(.15rem, .6vw, .65rem); }
 .tools button { font-weight: 600; }
-#open-file, #copy, #print { padding-inline: clamp(.35rem, .65vw, .75rem); }
+#open-file, #copy, #print, #share { padding-inline: clamp(.35rem, .65vw, .75rem); }
 #copy + #print { border-left: 1px solid var(--line); border-radius: 0; }
 .more-tools { position: relative; }
 .more-tools summary { display: flex; align-items: center; list-style: none; min-height: 2.25rem; border-color: var(--line); }
@@ -223,6 +223,7 @@ textarea {
   min-height: 22rem;
   resize: vertical;
   padding: clamp(1.5rem, 4vw, 4.25rem) clamp(1.25rem, 7.5vw, 8rem);
+  padding-left: var(--gutter);
   border: 0;
   background: var(--paper);
   color: inherit;
