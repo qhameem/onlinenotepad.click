@@ -64,3 +64,12 @@ jobs:
             echo '::error::The public URL did not return the deployed index.html. Check the document root and CDN or server caching.'
             exit 1
           fi
+          for page in terms privacy; do
+            curl --fail --silent --show-error --retry 3 --max-time 20 \
+              -H 'Cache-Control: no-cache' \
+              "https://onlinenotepad.click/$page?deploy=$GITHUB_SHA" -o "$RUNNER_TEMP/live-$page.html"
+            if ! cmp -s "dist/$page.html" "$RUNNER_TEMP/live-$page.html"; then
+              echo "::error::/$page did not return the deployed page. Check the OpenLiteSpeed rewrite rules and server caching."
+              exit 1
+            fi
+          done

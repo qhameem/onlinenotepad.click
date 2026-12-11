@@ -1,4 +1,5 @@
 import './style.css'
+import { setupAnalytics } from './analytics'
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
 import { setupToolbar } from './toolbar'
@@ -11,6 +12,8 @@ const enterFocus = document.querySelector<HTMLButtonElement>('#enter-focus')!
 const exitFocus = document.querySelector<HTMLButtonElement>('#exit-focus')!
 const sharedNoteKey = 'note'
 const maxShareUrlLength = 32_000
+
+setupAnalytics(sharedNoteKey)
 
 const notes = new Notes(id => {
   if (notes.active?.id === id) renderStatus()

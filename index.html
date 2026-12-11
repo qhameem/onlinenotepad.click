@@ -2,24 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NB4ZXHLN"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      gtag('js', new Date());
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Write notes in a free online notepad that autosaves in your browser. No signup required. Download your notes as TXT or PDF files.">
     <link rel="canonical" href="https://onlinenotepad.click/">
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
     <title>Free Online Notepad with Autosave | No Signup</title>
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zre0jkogjs");
-    </script>
   </head>
   <body>
     <main>
@@ -41,6 +28,17 @@
           </div>
         </details>
       </header>
+      <section id="analytics-settings" class="analytics-settings" aria-labelledby="analytics-heading" hidden>
+        <div>
+          <h2 id="analytics-heading" tabindex="-1">Optional analytics</h2>
+          <p>We use Google Analytics to understand how people use the site. The notepad works either way. <a href="/privacy">Privacy Policy</a></p>
+          <p id="analytics-choice" hidden></p>
+        </div>
+        <div class="analytics-actions">
+          <button id="analytics-accept" type="button">Accept</button>
+          <button id="analytics-reject" type="button">Reject</button>
+        </div>
+      </section>
       <button id="toggle-notes" type="button" aria-expanded="false" aria-controls="notes-sidebar">Notes</button>
       <div class="workspace">
         <aside id="notes-sidebar" aria-labelledby="notes-heading">
@@ -177,7 +175,13 @@
           <p>The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.</p>
         </article>
       </section>
-      <p class="about-notepad">Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.</p>
+      <footer class="site-footer">
+        <p class="about-notepad">Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.</p>
+        <nav aria-label="Footer">
+          <a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a>
+          <button id="manage-analytics" type="button" aria-controls="analytics-settings" aria-expanded="false">Analytics preferences</button>
+        </nav>
+      </footer>
     </main>
     <pre id="print-note" hidden></pre>
     <svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

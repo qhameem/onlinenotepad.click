@@ -6,3 +6,5 @@ RewriteRule ^/?index\.html$ https://onlinenotepad.click/ [R=301,L]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^onlinenotepad\.click$ [NC]
 RewriteRule ^ https://onlinenotepad.click%{REQUEST_URI} [R=301,L]
+
+RewriteRule ^/?(terms|privacy)/?$ $1.html [L]
