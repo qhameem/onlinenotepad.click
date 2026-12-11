@@ -59,6 +59,7 @@ header {
   flex: 0 0 var(--sidebar-width);
   padding-left: calc(var(--gutter) + var(--sidebar-label-inset));
 }
+.heading a { display: flex; max-width: 100%; }
 .site-logo {
   width: clamp(8.5rem, 15vw, 11rem);
   max-width: 100%;

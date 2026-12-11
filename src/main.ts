@@ -1,7 +1,6 @@
-import './style.css'
-import { setupAnalytics } from './analytics'
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
+import { sharedNoteKey } from './site'
 import { setupToolbar } from './toolbar'
 
 const editor = document.querySelector<HTMLTextAreaElement>('#note')!
@@ -10,10 +9,7 @@ const count = document.querySelector<HTMLElement>('#count')!
 const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
 const enterFocus = document.querySelector<HTMLButtonElement>('#enter-focus')!
 const exitFocus = document.querySelector<HTMLButtonElement>('#exit-focus')!
-const sharedNoteKey = 'note'
 const maxShareUrlLength = 32_000
-
-setupAnalytics(sharedNoteKey)
 
 const notes = new Notes(id => {
   if (notes.active?.id === id) renderStatus()

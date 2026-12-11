@@ -160,12 +160,6 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   font.addEventListener('change', () => {
     editor.style.setProperty('--writing-font', font.value === 'serif' ? 'Georgia, serif' : font.value)
   })
-  const theme = document.querySelector<HTMLButtonElement>('#theme')!
-  theme.addEventListener('click', () => {
-    const dark = document.documentElement.toggleAttribute('data-dark')
-    theme.setAttribute('aria-pressed', String(dark))
-  })
-
   return {
     share,
     clear,

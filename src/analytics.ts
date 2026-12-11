@@ -39,13 +39,14 @@ export function setupAnalytics(sharedNoteKey: string) {
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   }
-  const sharedHash = `#${sharedNoteKey}=`
-  let openedSharedNote = location.hash.startsWith(sharedHash)
+  const editor = document.querySelector<HTMLTextAreaElement>('#note')
+  const sharedHash = editor ? `#${sharedNoteKey}=` : null
+  let openedSharedNote = sharedHash !== null && location.hash.startsWith(sharedHash)
   let preference = readPreference()
   let tagAdded = false
 
   function applyPreference() {
-    const enabled = preference === 'accepted' && !openedSharedNote
+    const enabled = sharedHash !== null && preference === 'accepted' && !openedSharedNote
     analyticsWindow[disabledKey] = !enabled
 
     if (!enabled) {
@@ -100,7 +101,8 @@ export function setupAnalytics(sharedNoteKey: string) {
     applyPreference()
     settings.hidden = true
     manage.setAttribute('aria-expanded', 'false')
-    document.querySelector<HTMLTextAreaElement>('#note')?.focus({ preventScroll: true })
+    if (editor) editor.focus({ preventScroll: true })
+    else manage.focus()
   }
 
   manage.addEventListener('click', () => showSettings(true))
@@ -109,7 +111,7 @@ export function setupAnalytics(sharedNoteKey: string) {
 
   function checkHash() {
     if (location.hash === '#analytics-settings') showSettings(true)
-    if (location.hash.startsWith(sharedHash) && !openedSharedNote) {
+    if (sharedHash !== null && location.hash.startsWith(sharedHash) && !openedSharedNote) {
       openedSharedNote = true
       applyPreference()
     }
@@ -120,10 +122,10 @@ export function setupAnalytics(sharedNoteKey: string) {
     if (event.key !== preferenceKey && event.key !== null) return
     preference = readPreference()
     applyPreference()
-    if (!settings.hidden || preference === null) showSettings()
+    if (!settings.hidden || (editor && preference === null)) showSettings()
   })
 
   applyPreference()
-  if (preference === null) showSettings()
+  if (editor && preference === null) showSettings()
   checkHash()
 }

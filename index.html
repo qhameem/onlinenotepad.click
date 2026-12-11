@@ -10,23 +10,8 @@
   </head>
   <body>
     <main>
-      <header>
-        <h1 class="heading">
-          <img class="site-logo" src="/logo.webp" width="480" height="101" alt="Online Notepad">
-        </h1>
-        <button id="theme" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-moon"/></svg><span aria-hidden="true">☀</span></button>
-      </header>
-      <section id="analytics-settings" class="analytics-settings" aria-labelledby="analytics-heading" hidden>
-        <div>
-          <h2 id="analytics-heading" tabindex="-1">Optional analytics</h2>
-          <p>We use Google Analytics to understand how people use the site. The notepad works either way. <a href="/privacy">Privacy Policy</a></p>
-          <p id="analytics-choice" hidden></p>
-        </div>
-        <div class="analytics-actions">
-          <button id="analytics-accept" type="button">Accept</button>
-          <button id="analytics-reject" type="button">Reject</button>
-        </div>
-      </section>
+      <!-- site-header -->
+      <!-- site-analytics-settings -->
       <button id="toggle-notes" type="button" aria-expanded="false" aria-controls="notes-sidebar">Notes</button>
       <div class="workspace">
         <aside id="notes-sidebar" aria-labelledby="notes-heading">
@@ -169,13 +154,7 @@
           <p>The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.</p>
         </article>
       </section>
-      <footer class="site-footer">
-        <p class="about-notepad">Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.</p>
-        <nav aria-label="Footer">
-          <a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a>
-          <button id="manage-analytics" type="button" aria-controls="analytics-settings" aria-expanded="false">Analytics preferences</button>
-        </nav>
-      </footer>
+      <!-- site-footer -->
     </main>
     <pre id="print-note" hidden></pre>
     <svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -189,7 +168,6 @@
       <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
       <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h6"/></symbol>
       <symbol id="icon-file-pdf" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/><path d="M8 17v-5h1m-1 3h1a1.5 1.5 0 0 0 0-3m3 5v-5h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1zm4 0v-5h1.5M16 14.5h1.5" stroke-width="1.05"/></symbol>
-      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/><path d="M17 3v4m-2-2h4"/></symbol>
       <symbol id="icon-eraser" viewBox="0 0 24 24"><path d="m8 20-5-5a2 2 0 0 1 0-3l8.5-8.5a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3L13 20H8Zm-2-11 9 9m-2 2h8"/></symbol>
       <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/></symbol>
       <symbol id="icon-note-stack" viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="15" rx="1"/><path d="M8 8h4m-4 4h4m8-4v13H8"/></symbol>
