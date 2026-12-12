@@ -93,7 +93,7 @@ button, summary {
 }
 button:enabled:hover, summary:hover { border-color: var(--line); background: var(--sidebar); }
 button:disabled { opacity: .48; cursor: default; }
-button svg, .downloads summary svg, .search-field svg, .local-notice svg, .feature-icon {
+button svg, .tools summary svg, .search-field svg, .local-notice svg, .feature-icon {
   flex: none;
   width: 1.25em;
   height: 1.25em;
@@ -214,8 +214,8 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
 .tools .text-size button, .tools .font-field { font-size: .875rem; }
 .font-field > span { font-family: Georgia, serif; font-weight: 600; }
 select { min-height: calc(2.75rem - 2px); padding-inline: .25rem; border: 0; background: transparent; cursor: pointer; }
-#theme span, :root[data-dark] #theme svg { display: none; }
-:root[data-dark] #theme span { display: inline; }
+#theme .theme-sun, :root[data-dark] #theme .theme-moon { display: none; }
+:root[data-dark] #theme .theme-sun { display: block; }
 
 textarea {
   display: block;
