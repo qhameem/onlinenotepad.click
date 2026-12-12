@@ -223,7 +223,7 @@ textarea {
   background: var(--paper);
   color: inherit;
   font-family: var(--writing-font, Georgia, serif);
-  font-size: var(--writing-size, 14px);
+  font-size: var(--writing-size, 16px);
   line-height: 1.65;
 }
 textarea::placeholder { color: var(--muted); opacity: 1; }

@@ -147,7 +147,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
 
   const smaller = document.querySelector<HTMLButtonElement>('#smaller')!
   const larger = document.querySelector<HTMLButtonElement>('#larger')!
-  const defaultSize = 14
+  const defaultSize = 16
   const minimumSize = 10
   const maximumSize = 42
   const sizeKey = 'online-notepad:writing-size'
