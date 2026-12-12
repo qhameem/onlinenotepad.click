@@ -65,11 +65,9 @@ header {
   max-width: 100%;
   height: auto;
 }
-:root[data-dark] .site-logo {
-  background: #fff;
-  border-radius: .35rem;
-  padding: .2rem .3rem;
-}
+.site-logo-dark,
+:root[data-dark] .site-logo-light { display: none; }
+:root[data-dark] .site-logo-dark { display: block; }
 .search-field {
   flex: 1 1 10rem;
   gap: .75rem;
