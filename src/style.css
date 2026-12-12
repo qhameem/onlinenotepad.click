@@ -163,7 +163,7 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
 .tools button { font-weight: 600; }
 .icon-button, .tools .text-size button { width: 2.75rem; min-height: 2.75rem; padding: .35rem; }
 .icon-button, .text-size button, .font-field { position: relative; }
-:is(.icon-button, .text-size button, .font-field)::after {
+:where(.icon-button, .text-size button, .font-field)::after {
   content: attr(aria-label);
   position: absolute;
   z-index: 2;
