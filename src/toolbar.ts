@@ -147,13 +147,36 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
 
   const smaller = document.querySelector<HTMLButtonElement>('#smaller')!
   const larger = document.querySelector<HTMLButtonElement>('#larger')!
-  let size = 19
-  function resizeText(step: number) {
-    size = Math.max(15, Math.min(31, size + step))
-    editor.style.setProperty('--writing-adjustment', (size - 19) + 'px')
-    smaller.disabled = size === 15
-    larger.disabled = size === 31
+  const defaultSize = 14
+  const minimumSize = 10
+  const maximumSize = 42
+  const sizeKey = 'online-notepad:writing-size'
+  let size = defaultSize
+  try {
+    const savedSize = Number(localStorage.getItem(sizeKey))
+    if (Number.isInteger(savedSize) && savedSize >= minimumSize && savedSize <= maximumSize) {
+      size = savedSize
+    }
+  } catch {
+    // Storage may be unavailable in this browser.
   }
+
+  function applyTextSize() {
+    editor.style.setProperty('--writing-size', `${size}px`)
+    smaller.disabled = size === minimumSize
+    larger.disabled = size === maximumSize
+  }
+
+  function resizeText(step: number) {
+    size = Math.max(minimumSize, Math.min(maximumSize, size + step))
+    applyTextSize()
+    try {
+      localStorage.setItem(sizeKey, String(size))
+    } catch {
+      // The adjustment still works for the current page.
+    }
+  }
+  applyTextSize()
   smaller.addEventListener('click', () => resizeText(-2))
   larger.addEventListener('click', () => resizeText(2))
   const font = document.querySelector<HTMLSelectElement>('#font')!
