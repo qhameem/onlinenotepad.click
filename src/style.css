@@ -17,7 +17,7 @@
   --gutter: clamp(.875rem, 1.6vw, 1.75rem);
   --sidebar-label-inset: .3rem;
   --header-height: clamp(4rem, 5.25vw, 5.5rem);
-  --toolbar-height: clamp(3.25rem, 4.95vw, 5.25rem);
+  --toolbar-height: clamp(3rem, 3.6vw, 3.5rem);
   --editor-footer-height: clamp(3rem, 4.75vw, 5rem);
   --control-height: clamp(2.75rem, 3.25vw, 3.375rem);
   color: var(--ink);
@@ -161,7 +161,8 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
 .tool-group { flex-wrap: wrap; gap: clamp(.15rem, .6vw, .65rem); }
 .appearance { margin-left: auto; }
 .tools button { font-weight: 600; }
-.icon-button { position: relative; width: 2.75rem; min-height: 2.75rem; padding: .35rem; }
+.icon-button, .tools .text-size button { width: 2.75rem; min-height: 2.75rem; padding: .35rem; }
+.icon-button { position: relative; }
 .icon-button::after {
   content: attr(aria-label);
   position: absolute;
@@ -203,11 +204,14 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
 .download-panel { left: auto; right: 0; white-space: nowrap; }
 .more-panel button, .download-panel button { width: 100%; justify-content: flex-start; }
 .appearance .text-size { display: flex; gap: .25rem; }
-.tools .text-size button, #theme { border-color: var(--control-border); }
+.tools .text-size button { justify-content: center; }
+#theme { border-color: var(--control-border); }
 #theme { margin-left: auto; width: 2.75rem; min-height: 2.75rem; padding: .35rem; font-size: 1.125rem; }
-.font-field { padding-inline: .65rem .5rem; border: 1px solid var(--control-border); border-radius: .65rem; }
+.font-field { padding-inline: .35rem .2rem; border: 1px solid transparent; border-radius: .65rem; }
+.font-field:hover { border-color: var(--line); background: var(--sidebar); }
+.tools .text-size button, .tools .font-field { font-size: .875rem; }
 .font-field > span { font-family: Georgia, serif; font-weight: 600; }
-select { min-height: 2.5rem; padding-inline: .4rem .5rem; border: 0; background: transparent; cursor: pointer; }
+select { min-height: calc(2.75rem - 2px); padding-inline: .25rem; border: 0; background: transparent; cursor: pointer; }
 #theme span, :root[data-dark] #theme svg { display: none; }
 :root[data-dark] #theme span { display: inline; }
 
@@ -353,7 +357,7 @@ textarea:focus, #font:focus { outline: none; }
     max-width: calc(100% - 1.2rem);
     white-space: normal;
   }
-  .tools button, .tools summary, select { min-height: 2.75rem; padding-inline: .35rem; }
+  .tools button, .tools summary { min-height: 2.75rem; padding-inline: .35rem; }
   textarea { --writing-min-height: 45svh; }
 }
 
