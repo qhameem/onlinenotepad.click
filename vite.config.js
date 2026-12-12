@@ -9,7 +9,7 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const brandTag = basename(filename) === 'index.html' ? 'h1' : 'div'
-        return html.replace(/<!-- site-(header|analytics-settings|footer) -->/g, (_, name) => {
+        return html.replace(/<!-- site-(header|analytics-settings|footer|icons) -->/g, (_, name) => {
           const partial = new URL(`./src/partials/${name}.html`, import.meta.url)
           return readFileSync(partial, 'utf8').trimEnd().replaceAll('BRAND_TAG', brandTag)
         })
