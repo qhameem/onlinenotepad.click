@@ -52,7 +52,7 @@ header {
   min-height: var(--header-height);
   padding-right: var(--gutter);
   gap: var(--gutter);
-  background: var(--bar);
+  background: var(--sidebar);
   border-bottom: 1px solid var(--line);
 }
 .heading {
