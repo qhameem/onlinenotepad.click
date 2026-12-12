@@ -162,8 +162,8 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
 .appearance { margin-left: auto; }
 .tools button { font-weight: 600; }
 .icon-button, .tools .text-size button { width: 2.75rem; min-height: 2.75rem; padding: .35rem; }
-.icon-button { position: relative; }
-.icon-button::after {
+.icon-button, .text-size button, .font-field { position: relative; }
+:is(.icon-button, .text-size button, .font-field)::after {
   content: attr(aria-label);
   position: absolute;
   z-index: 2;
@@ -179,9 +179,11 @@ button svg, .downloads summary svg, .search-field svg, .local-notice svg, .featu
   pointer-events: none;
   visibility: hidden;
 }
-.icon-button:focus-visible::after { visibility: visible; }
+.font-field::after { content: attr(data-tooltip); }
+:is(.icon-button, .text-size button):focus-visible::after,
+.font-field:has(select:focus-visible)::after { visibility: visible; }
 @media (hover: hover) {
-  .icon-button:hover::after { visibility: visible; }
+  :is(.icon-button, .text-size button, .font-field):hover::after { visibility: visible; }
 }
 .more-tools, .downloads { position: relative; }
 .tools summary { display: flex; align-items: center; list-style: none; }
@@ -358,6 +360,12 @@ textarea:focus, #font:focus { outline: none; }
     white-space: normal;
   }
   .tools button, .tools summary { min-height: 2.75rem; padding-inline: .35rem; }
+  .more-panel .text-size button::after {
+    top: calc(100% + .15rem);
+    bottom: auto;
+    left: 0;
+    transform: none;
+  }
   textarea { --writing-min-height: 45svh; }
 }
 
