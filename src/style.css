@@ -240,7 +240,7 @@ main:has(.workspace) header { border-bottom: 0; }
 .more-panel button, .download-panel button { width: 100%; justify-content: flex-start; }
 .appearance .text-size { display: flex; gap: .25rem; }
 .tools .text-size button { justify-content: center; }
-#theme { border-color: var(--control-border); }
+#theme { border: none; }
 #theme { margin-left: auto; width: 2.75rem; min-height: 2.75rem; padding: .35rem; font-size: 1.125rem; }
 .font-field { padding-inline: .35rem .2rem; border: 1px solid transparent; border-radius: .65rem; }
 .font-field:hover { border-color: var(--line); background: var(--sidebar); }
