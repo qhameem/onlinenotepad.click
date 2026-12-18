@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "flag-icons": "^7.9.0",
     "parse5": "^8.1.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.0"

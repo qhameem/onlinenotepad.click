@@ -8,7 +8,7 @@ function write(file, data) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, data)
 }
-const languages = { en: { language: 'English' } }
+const languages = { en: { language: 'English', flag: 'us' } }
 for (const file of readdirSync('locales').filter(file => file.endsWith('.json'))) {
   const code = file.slice(0, -5)
   if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code) || code === 'en') throw Error(file)
@@ -118,13 +118,18 @@ function localize(html, path, code, routes) {
     const href = origin + urlFor(lang === 'x-default' ? 'en' : lang, path)
     head.childNodes.push(...fragment('<link rel="alternate" hreflang="' + lang + '" href="' + href + '">'))
   }
-  const languageLinks = codes.map(lang => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + urlFor(lang, path) + '"' +
-    (lang === code ? ' aria-current="page"' : '') + '>' + escape(languages[lang].language) + '</a>').join('')
+  const flag = lang => `<img src="/flags/${languages[lang].flag}.svg" width="24" height="18" alt="">`
+  const languageLinks = showFlags => codes.map(lang => {
+    const current = lang === code ? ' aria-current="page"' : ''
+    const label = escape(languages[lang].language)
+    return `<a lang="${lang}" hreflang="${lang}" href="${urlFor(lang, path)}"${current}>${showFlags ? flag(lang) : ''}${label}</a>`
+  }).join('')
   const header = tag('header')
+  const label = escape(t('Languages') + ' — ' + languages[code].language)
   header.childNodes.splice(header.childNodes.indexOf(tag('button')), 0, ...fragment(
-    '<details class="languages"><summary aria-label="' + escape(t('Languages')) + '">' + code.toUpperCase() + '</summary><nav>' + languageLinks + '</nav></details>'))
+    `<details class="languages"><summary aria-label="${label}" title="${label}">${flag(code)}</summary><nav>${languageLinks(true)}</nav></details>`))
   const footerLanguages = nodes.find(n => attr(n, 'class') === 'footer-languages')
-  footerLanguages.childNodes = fragment(languageLinks)
+  footerLanguages.childNodes = fragment(languageLinks(false))
   const result = serialize(doc)
   verify(result, code, path, routes)
   return result
@@ -183,7 +188,10 @@ export function multilingualSite(files) {
       routes.set(route, { file, path, code })
     }
   }
-  for (const [code, { messages, content }] of Object.entries(languages)) {
+  assets.set('/flags/license.txt', read('node_modules/flag-icons/LICENSE'))
+  for (const [code, { messages, content, flag }] of Object.entries(languages)) {
+    if (!/^[a-z]{2}$/.test(flag)) throw Error('Invalid flag for ' + code)
+    assets.set('/flags/' + flag + '.svg', read('node_modules/flag-icons/flags/4x3/' + flag + '.svg'))
     if (code === 'en') continue
     for (const key of runtimeKeys) if (!messages[key]?.trim()) throw Error(code + ' missing ' + key)
     const manifest = JSON.parse(read('public/site.webmanifest'))
@@ -201,7 +209,8 @@ export function multilingualSite(files) {
       server.middlewares.use(async (req, res, next) => {
         const route = req.url.split('?')[0]
         if (assets.has(route)) {
-          res.setHeader('Content-Type', route.endsWith('.xml') ? 'application/xml' : 'application/manifest+json')
+          const types = { xml: 'application/xml', svg: 'image/svg+xml', txt: 'text/plain', webmanifest: 'application/manifest+json' }
+          res.setHeader('Content-Type', types[route.split('.').pop()])
           return res.end(assets.get(route))
         }
         if (!routes.has(route)) return next()

@@ -1,5 +1,6 @@
 {
   "language": "Español",
+  "flag": "es",
   "messages": {
     "New note": "Nueva nota",
     "Download PDF": "Descargar PDF",

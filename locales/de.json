@@ -1,5 +1,6 @@
 {
   "language": "Deutsch",
+  "flag": "de",
   "messages": {
     "New note": "Neue Notiz",
     "Download PDF": "PDF speichern",

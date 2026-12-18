@@ -535,7 +535,24 @@ textarea:focus, #font:focus { outline: none; }
 
 .languages { position: relative; margin-left: auto; z-index: 4; }
 .languages + #theme { margin-left: 0; }
-.languages summary { border-color: var(--control-border); padding: .55rem .7rem; }
+.languages summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: none;
+  list-style: none;
+}
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after {
+  content: '';
+  width: .35rem;
+  height: .35rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.languages[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.languages img { border-radius: 2px; outline: 1px solid var(--line); }
 .languages nav {
   position: absolute;
   right: 0;
@@ -547,6 +564,6 @@ textarea:focus, #font:focus { outline: none; }
   background: var(--paper);
   box-shadow: 0 .4rem 1.5rem #0002;
 }
-.languages a { display: block; padding: .6rem; text-decoration: none; color: inherit; }
+.languages a { display: flex; align-items: center; gap: .65rem; padding: .6rem; text-decoration: none; color: inherit; }
 .languages a:hover, .languages a[aria-current] { background: var(--active); text-decoration: underline; }
 :where(.features, .legal-content, .note-guide, .tool-links, .tool-panel) { overflow-wrap: anywhere; }

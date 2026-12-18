@@ -1,5 +1,6 @@
 {
   "language": "한국어",
+  "flag": "kr",
   "messages": {
     "New note": "새 메모",
     "Download PDF": "PDF 다운로드",
