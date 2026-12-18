@@ -37,13 +37,23 @@
       <button id="toggle-notes" type="button" aria-expanded="false" aria-controls="notes-sidebar">Notes</button>
       <div class="workspace">
         <aside id="notes-sidebar" aria-labelledby="notes-heading">
-          <button id="new-note" type="button" disabled><svg aria-hidden="true"><use href="#icon-edit"/></svg> Create a new note</button>
-          <h2 id="notes-heading">Your notes</h2>
-          <p id="list-empty" hidden></p>
-          <ul id="note-list"></ul>
-          <p class="local-notice" title="Download a copy for backup.">
-            <svg aria-hidden="true"><use href="#icon-lock"/></svg> Local to this browser
+          <button id="new-note" type="button" aria-keyshortcuts="Control+Enter Meta+Enter" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+            New note <kbd>Ctrl Enter</kbd>
+          </button>
+          <label id="search-field" class="search-field">
+            <svg aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
+          </label>
+          <h2 id="notes-heading" class="visually-hidden">Your notes</h2>
+          <div id="note-list">
+            <p id="list-empty" hidden></p>
+          </div>
+          <p class="local-notice">
+            <svg aria-hidden="true"><use href="#icon-lock"/></svg>
+            <span>Saved in this browser only.<br>Clearing site data deletes your notes.</span>
           </p>
+          <button id="backup" type="button" disabled><svg aria-hidden="true"><use href="#icon-download"/></svg> Back up all notes</button>
         </aside>
         <div class="writing-area">
           <div class="editor">
@@ -74,12 +84,8 @@
                   </div>
                 </details>
               </div>
-              <label id="search-field" class="search-field" hidden>
-                <svg aria-hidden="true"><use href="#icon-search"/></svg>
-                <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
-              </label>
               <div class="tool-group appearance">
-                <button id="toggle-search" class="icon-button" type="button" aria-label="Search notes" aria-expanded="false" aria-controls="search-field"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
+                <button id="toggle-search" class="icon-button" type="button" aria-label="Search notes" aria-controls="search"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
                 <label class="font-field" data-tooltip="Writing font"><span aria-hidden="true">Aa</span><select id="font" aria-label="Writing font"><option value="serif">Serif</option><option value="sans-serif">Sans</option><option value="monospace">Mono</option></select></label>
               </div>
             </div>
@@ -90,6 +96,7 @@
           </div>
         </div>
       </div>
+      <!-- site-tool-links -->
       <section class="features" aria-labelledby="features-heading">
         <div class="features-intro">
           <h2 id="features-heading">Online Notepad Features</h2>
@@ -176,6 +183,7 @@
           <p>The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.</p>
         </article>
       </section>
+      <!-- site-guide -->
       <!-- site-footer -->
     </main>
     <pre id="print-note" hidden></pre>
@@ -233,6 +241,9 @@
       <symbol id="icon-eraser" viewBox="0 0 24 24">
         <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" />
         <path d="m5.082 11.09 8.828 8.828" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="m15 3 6 6-3 1-4 5-1 5-9-9 5-1 5-4zM9 15l-6 6"/>
       </symbol>
       <symbol id="icon-trash" viewBox="0 0 24 24">
         <path d="M10 11v6" />

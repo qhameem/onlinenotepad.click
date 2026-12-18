@@ -1,18 +1,32 @@
 import type { Note } from './storage'
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+const dateFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', day: 'numeric' })
+type Action = (id: string) => void
 
-export function setupSidebar(select: (id: string) => void) {
+export function setupSidebar(select: Action, pin: Action, remove: Action) {
   const sidebar = document.querySelector<HTMLElement>('#notes-sidebar')!
   const toggle = document.querySelector<HTMLButtonElement>('#toggle-notes')!
-  const list = document.querySelector<HTMLUListElement>('#note-list')!
+  const list = document.querySelector<HTMLElement>('#note-list')!
   const empty = document.querySelector<HTMLParagraphElement>('#list-empty')!
   const search = document.querySelector<HTMLInputElement>('#search')!
-  const searchField = document.querySelector<HTMLLabelElement>('#search-field')!
   const searchToggle = document.querySelector<HTMLButtonElement>('#toggle-search')!
   const mobile = window.matchMedia('(max-width: 44rem)')
   const rows = new Map<string, ReturnType<typeof makeRow>>()
   let active: string | undefined
+
+  function group(name: string) {
+    const section = document.createElement('section')
+    const heading = document.createElement('h3')
+    heading.textContent = name
+    const items = document.createElement('ul')
+    section.append(heading, items)
+    list.append(section)
+    return items
+  }
+
+  const pinned = group('Pinned')
+  const week = group('This week')
+  const earlier = group('Earlier')
 
   function setOpen(open: boolean) {
     toggle.setAttribute('aria-expanded', String(open))
@@ -21,59 +35,57 @@ export function setupSidebar(select: (id: string) => void) {
 
   function makeRow(id: string) {
     const row = document.createElement('li')
-    const button = document.createElement('button')
-    const title = document.createElement('span')
-    const date = document.createElement('span')
-    title.className = 'note-title'
-    date.className = 'note-date'
-    button.type = 'button'
-    button.addEventListener('click', () => select(id))
-    button.append(title, date)
-    row.append(button)
-    return { row, button, title, date, searchable: '' }
+    row.innerHTML = `
+      <button class="open-note">
+        <span class="note-title"></span>
+        <span class="note-preview"></span>
+        <span class="note-date"></span>
+      </button>
+      <button class="pin"><svg aria-hidden="true"><use href="#icon-pin"/></svg></button>
+      <button class="trash" aria-label="Delete note" title="Delete note"><svg aria-hidden="true"><use href="#icon-trash"/></svg></button>`
+    const [button, pinButton, trash] = row.querySelectorAll('button')
+    const [title, preview, date] = row.querySelectorAll('span')
+    button.onclick = () => select(id)
+    pinButton.onclick = () => {
+      pin(id)
+      pinButton.focus({ preventScroll: true })
+      row.scrollIntoView({ block: 'nearest' })
+    }
+    trash.onclick = () => remove(id)
+    return { row, button, pinButton, title, preview, date, searchable: '' }
   }
 
   function updateVisibility() {
-    empty.hidden = Boolean(list.querySelector('li:not([hidden])'))
+    for (const items of [pinned, week, earlier]) {
+      items.parentElement!.hidden = !items.querySelector('li:not([hidden])')
+    }
+    empty.hidden = !!list.querySelector('li:not([hidden])')
     empty.textContent = search.value.trim() ? 'No matching notes.' : 'Your first note appears here as you write.'
+  }
+
+  function filter() {
+    const query = search.value.trim().toLowerCase()
+    for (const item of rows.values()) item.row.hidden = !item.searchable.includes(query)
+    updateVisibility()
   }
 
   function resetSearch() {
     search.value = ''
-    for (const row of rows.values()) row.row.hidden = false
-    updateVisibility()
+    filter()
   }
 
-  function setSearchOpen(open: boolean) {
-    searchField.hidden = !open
-    searchToggle.setAttribute('aria-expanded', String(open))
-    if (open) search.focus()
-    else {
-      resetSearch()
-      searchToggle.focus()
-    }
-  }
-
-  function matches(row: ReturnType<typeof makeRow>) {
-    const query = search.value.trim().toLowerCase()
-    return !query || row.searchable.includes(query) || row.title.textContent!.toLowerCase().includes(query)
-  }
-
-  search.addEventListener('input', () => {
+  search.addEventListener('input', filter)
+  searchToggle.onclick = () => {
     if (mobile.matches) setOpen(true)
-    for (const row of rows.values()) row.row.hidden = !matches(row)
-    updateVisibility()
-  })
-  searchToggle.addEventListener('click', () => setSearchOpen(searchField.hidden))
-  search.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !event.isComposing) {
-      event.preventDefault()
-      setSearchOpen(false)
-    }
-  })
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+    search.focus()
+  }
+  toggle.onclick = () => setOpen(!sidebar.classList.contains('is-open'))
   sidebar.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (event.key !== 'Escape' || event.isComposing) return
+    if (search.value) {
+      event.preventDefault()
+      resetSearch()
+    } else if (mobile.matches) {
       setOpen(false)
       toggle.focus()
     }
@@ -83,14 +95,32 @@ export function setupSidebar(select: (id: string) => void) {
     close: () => setOpen(false),
     resetSearch,
     update(note: Note) {
-      const row = rows.get(note.id) ?? makeRow(note.id)
-      rows.set(note.id, row)
-      const firstLine = note.text.trimStart().split('\n', 1)[0]
-      row.title.textContent = firstLine.trim().slice(0, 100) || 'Untitled note'
-      row.date.textContent = dateFormat.format(note.updatedAt)
-      row.searchable = note.text.toLowerCase()
-      row.row.hidden = !matches(row)
-      if (row.row !== list.firstElementChild) list.prepend(row.row)
+      const item = rows.get(note.id) ?? makeRow(note.id)
+      rows.set(note.id, item)
+      const text = note.text.trim()
+      const first = text.split(/\r?\n/, 1)[0]
+      item.title.textContent = first.slice(0, 100) || 'New note'
+      const preview = text ? text.slice(first.length).trimStart().slice(0, 150) : 'Empty'
+      item.preview.textContent = preview
+      item.preview.hidden = !preview
+      const words = text.match(/\S+/gu)?.length ?? 0
+      const today = new Date()
+      today.setHours(0, 0, 0, 0)
+      const date = note.updatedAt >= today.getTime() ? 'Today' : dateFormat.format(note.updatedAt)
+      item.date.textContent = date + ' · ' + words + (words === 1 ? ' word' : ' words')
+      item.searchable = text.toLowerCase() || 'new note'
+      item.row.hidden = !item.searchable.includes(search.value.trim().toLowerCase())
+      item.pinButton.title = note.pinned ? 'Unpin note' : 'Pin note'
+      item.pinButton.setAttribute('aria-label', item.pinButton.title)
+      const monday = today.setDate(today.getDate() - (today.getDay() + 6) % 7)
+      const target = note.pinned ? pinned : note.updatedAt >= monday ? week : earlier
+      const row = item.row
+      if (row.parentElement !== target || Number(row.dataset.time) !== note.updatedAt) {
+        row.dataset.time = String(note.updatedAt)
+        let next = target.firstElementChild as HTMLElement | null
+        while (next && Number(next.dataset.time) > note.updatedAt) next = next.nextElementSibling as HTMLElement | null
+        if (next !== row) target.insertBefore(row, next)
+      }
       updateVisibility()
     },
     remove(id: string) {

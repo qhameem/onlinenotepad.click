@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text to PDF Converter | Online Notepad</title>
+    <meta name="description" content="Convert plain text or TXT files to PDF in your browser. Choose A4 or US Letter, adjust margins and fonts, and name your download.">
+    <link rel="canonical" href="https://onlinenotepad.click/text-to-pdf">
+    <meta property="og:title" content="Text to PDF Converter">
+    <meta property="og:description" content="Convert plain text or TXT files to PDF in your browser. Choose A4 or US Letter, adjust margins and fonts, and name your download.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinenotepad.click/text-to-pdf">
+    <!-- site-icons -->
+  </head>
+  <body class="tool-page" data-tool="text-to-pdf">
+    <!-- site-header -->
+    <!-- site-analytics-settings -->
+    <main>
+      <h1>Text to PDF Converter</h1>
+      <div class="tool-layout">
+        <!-- site-tool-editor -->
+        <section class="tool-panel">
+          <h2>PDF settings</h2>
+          <label>Paper size<select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label>
+          <label>Margins<select id="margin"><option value="48">Standard</option><option value="24">Narrow</option><option value="72">Wide</option></select></label>
+          <label>Font<select id="font"><option value="sans-serif">Sans serif</option><option value="serif">Serif</option><option value="monospace">Monospace</option></select></label>
+          <label>Text size<select id="size"><option value="10">10 pt</option><option value="12" selected>12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option></select></label>
+          <label>File name<input id="filename" placeholder="document" maxlength="100"></label>
+          <button id="export" disabled>Download PDF</button>
+          <small>Image-based PDF. Text won’t be selectable.</small>
+        </section>
+      </div>
+      <!-- site-tool-links -->
+      <div class="note-guide">
+        <section>
+          <h2>How to convert a TXT file to PDF</h2>
+          <p>Choose Open file and select a .txt or .md file. Check the text before downloading. Markdown symbols stay visible. Choose US Letter for 8.5 × 11 inch paper or A4 for 210 × 297 mm paper.</p>
+          <h2>Can I edit the PDF later?</h2>
+          <p>Each PDF page is an image, so you can’t select or search the text directly. Keep the original text file for edits. If a few lines spill onto another page, try smaller type or narrower margins.</p>
+        </section>
+      </div>
+    </main>
+    <!-- site-footer -->
+    <script type="module" src="/src/tools.ts"></script>
+  </body>
+</html>

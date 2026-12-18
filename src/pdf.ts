@@ -1,12 +1,12 @@
-const pageWidth = 595
-const pageHeight = 842
-const margin = 48
-const lineHeight = 18
-const linesPerPage = Math.floor((pageHeight - 2 * margin) / lineHeight)
+interface PdfOptions {
+  paper?: string
+  margin?: number
+  fontSize?: number
+  font?: string
+}
 const scale = 3
 
-function* wrapText(text: string, context: CanvasRenderingContext2D) {
-  const width = pageWidth - 2 * margin
+function* wrapText(text: string, context: CanvasRenderingContext2D, width: number) {
   const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
   const fits = (value: string) => context.measureText(value).width <= width
 
@@ -35,7 +35,11 @@ function* wrapText(text: string, context: CanvasRenderingContext2D) {
   }
 }
 
-export async function createNotePdf(text: string) {
+export async function createNotePdf(text: string, options: PdfOptions = {}) {
+  const { paper = 'A4', margin = 48, fontSize = 12, font = 'sans-serif' } = options
+  const [pageWidth, pageHeight] = paper === 'Letter' ? [612, 792] : [595, 842]
+  const lineHeight = fontSize * 1.5
+  const linesPerPage = Math.floor((pageHeight - 2 * margin) / lineHeight)
   // Canvas uses browser font fallback and shaping for multilingual notes.
   const canvas = document.createElement('canvas')
   canvas.width = pageWidth * scale
@@ -43,7 +47,7 @@ export async function createNotePdf(text: string) {
   const context = canvas.getContext('2d', { alpha: false })
   if (!context) throw new Error('Canvas unavailable')
   context.scale(scale, scale)
-  context.font = '12px sans-serif'
+  context.font = `${fontSize}px ${font}`
   context.textAlign = 'left'
 
   const encoder = new TextEncoder()
@@ -97,7 +101,7 @@ export async function createNotePdf(text: string) {
   writeObject(1, '<< /Type /Catalog /Pages 2 0 R >>')
   clearPage(context)
   let row = 0
-  for (const line of wrapText(text, context)) {
+  for (const line of wrapText(text, context, pageWidth - 2 * margin)) {
     if (row === linesPerPage) {
       await writePage()
       clearPage(context)

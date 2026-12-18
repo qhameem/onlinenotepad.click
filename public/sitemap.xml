@@ -3,4 +3,7 @@
   <url>
     <loc>https://onlinenotepad.click/</loc>
   </url>
+  <url><loc>https://onlinenotepad.click/word-counter</loc></url>
+  <url><loc>https://onlinenotepad.click/character-counter</loc></url>
+  <url><loc>https://onlinenotepad.click/text-to-pdf</loc></url>
 </urlset>

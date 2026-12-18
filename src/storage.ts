@@ -2,6 +2,7 @@ export interface Note {
   id: string
   text: string
   updatedAt: number
+  pinned?: boolean
 }
 
 export interface StoredNote extends Note {

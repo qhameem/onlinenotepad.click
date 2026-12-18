@@ -1,0 +1,42 @@
+.tool-page { display: flex; flex-direction: column; min-height: 100svh; }
+.tool-page main { flex: 1; min-height: 0; }
+.tool-page h1, .tool-layout { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+.tool-page h1 { margin-block: 1.25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.tool-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+.tool-input, .tool-panel { display: flex; flex-direction: column; }
+.tool-actions, #feedback { padding: .6rem 1rem; background: var(--bar); }
+.tool-actions { display: flex; gap: .4rem; border-bottom: 1px solid var(--line); }
+.tool-actions button { border-color: var(--line); background: var(--paper); }
+.tool-actions button:last-child { margin-left: auto; }
+#source { min-height: 24rem; padding: 1.25rem; }
+#source:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+#feedback { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); }
+.tool-panel { padding: 1.25rem; gap: .8rem; background: var(--sidebar); }
+.tool-panel h2 { font-size: 1.25rem; }
+#total { font-size: 1.65rem; }
+.tool-panel label, .tool-panel dl div { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.tool-panel :is(input, select) { width: 52%; min-width: 0; padding: .45rem; border: 1px solid var(--control-border); border-radius: .45rem; background: var(--paper); }
+.tool-panel dl { margin: 0; }
+.tool-panel dl div { border-top: 1px solid var(--line); padding: .8rem 0; }
+.tool-panel dd { margin: 0; font-weight: 600; }
+.tool-panel progress { width: 100%; accent-color: var(--focus); }
+#remaining:empty { display: none; }
+#export { background: var(--accent); color: #171714; font-weight: 600; }
+#export:enabled:hover { filter: brightness(1.06); }
+.tool-page .tool-links { margin-top: 1.5rem; }
+.tool-page .note-guide section { border: none; }
+.tool-page p + h2 { margin-top: 1.5rem; }
+@media (max-width: 45rem) {
+  .tool-layout { grid-template-columns: minmax(0, 1fr); }
+  #source { min-height: 12rem; height: 30svh; flex: auto; }
+  .tool-actions { padding: .5rem; font-size: .875rem; }
+  .tool-panel { padding: 1rem; }
+}
+.tool-page .about-notepad { display: none; }
+.tool-page .site-footer { justify-content: center; }

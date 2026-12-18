@@ -51,7 +51,7 @@ export class Notes {
   }
 
   create(text?: string) {
-    if (this.deletionPending || (text === undefined && (!this.database || this.activeId === this.placeholderId))) return
+    if (this.deletionPending || (text === undefined && (!this.database))) return
     const entry = this.placeholderId
       ? this.entries.get(this.placeholderId)!
       : this.makeEntry(this.database ? autosaveOn : unavailable)
@@ -77,8 +77,15 @@ export class Notes {
     }
   }
 
-  async removeActive() {
-    const id = this.activeId
+  togglePin(id: string) {
+    const entry = this.entries.get(id)
+    if (!entry || this.deletionPending) return
+    entry.note = { ...entry.note, pinned: !entry.note.pinned }
+    this.save(entry)
+    return entry.note
+  }
+
+  async remove(id: string) {
     if (!id || id === this.placeholderId || this.deletionPending) return
     const entry = this.entries.get(id)!
     this.deletionPending = true

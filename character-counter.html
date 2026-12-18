@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Character Counter Online | Online Notepad</title>
+    <meta name="description" content="Count characters with or without spaces, check a custom character limit and see UTF-8 bytes and UTF-16 units as you type.">
+    <link rel="canonical" href="https://onlinenotepad.click/character-counter">
+    <meta property="og:title" content="Character Counter Online">
+    <meta property="og:description" content="Count characters with or without spaces, check a custom character limit and see UTF-8 bytes and UTF-16 units as you type.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinenotepad.click/character-counter">
+    <!-- site-icons -->
+  </head>
+  <body class="tool-page" data-tool="character-counter">
+    <!-- site-header -->
+    <!-- site-analytics-settings -->
+    <main>
+      <h1>Character Counter Online</h1>
+      <div class="tool-layout">
+        <!-- site-tool-editor -->
+        <section class="tool-panel">
+          <h2><span id="total">0</span> characters</h2>
+          <label>Character limit<input id="target" type="number" min="1" step="1" placeholder="Optional"></label>
+          <progress id="progress" aria-label="Character limit" hidden></progress>
+          <p id="remaining" role="status"></p>
+          <dl>
+            <div><dt>Without whitespace</dt><dd>0</dd></div>
+            <div><dt>Line breaks</dt><dd>0</dd></div>
+            <div><dt>UTF-8 bytes</dt><dd>0</dd></div>
+            <div><dt>UTF-16 units</dt><dd>0</dd></div>
+          </dl>
+        </section>
+      </div>
+      <!-- site-tool-links -->
+      <div class="note-guide">
+        <section>
+          <h2>Why do character counts differ?</h2>
+          <p>A family emoji can look like one character but take several UTF-16 units. The main count treats each visible group as one character. It includes spaces and line breaks. The second count skips spaces, tabs and other whitespace.</p>
+          <h2>Which count should I use?</h2>
+          <p>For a short bio, enter the limit from the form and watch the remaining count. For a database field that limits UTF-8 storage, check the byte count. A site that gives links a fixed length may report a different total.</p>
+        </section>
+      </div>
+    </main>
+    <!-- site-footer -->
+    <script type="module" src="/src/tools.ts"></script>
+  </body>
+</html>

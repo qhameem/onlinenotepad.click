@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Word Counter | Online Notepad</title>
+    <meta name="description" content="Count words, sentences and paragraphs online. Set a word goal and estimate how long your draft takes to read or say aloud.">
+    <link rel="canonical" href="https://onlinenotepad.click/word-counter">
+    <meta property="og:title" content="Free Word Counter">
+    <meta property="og:description" content="Count words, sentences and paragraphs online. Set a word goal and estimate how long your draft takes to read or say aloud.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinenotepad.click/word-counter">
+    <!-- site-icons -->
+  </head>
+  <body class="tool-page" data-tool="word-counter">
+    <!-- site-header -->
+    <!-- site-analytics-settings -->
+    <main>
+      <h1>Free Word Counter</h1>
+      <div class="tool-layout">
+        <!-- site-tool-editor -->
+        <section class="tool-panel">
+          <h2><span id="total">0</span> words</h2>
+          <label>Word goal<input id="target" type="number" min="1" step="1" placeholder="Optional"></label>
+          <progress id="progress" aria-label="Word goal" hidden></progress>
+          <p id="remaining" role="status"></p>
+          <dl>
+            <div><dt>Sentences</dt><dd>0</dd></div>
+            <div><dt>Paragraphs</dt><dd>0</dd></div>
+            <div><dt>Reading time</dt><dd>0</dd></div>
+            <div><dt>Speaking time</dt><dd>0</dd></div>
+          </dl>
+        </section>
+      </div>
+      <!-- site-tool-links -->
+      <div class="note-guide">
+        <section>
+          <h2>How long will my speech take?</h2>
+          <p>A 600-word draft takes about four minutes to deliver at 150 words per minute. Reading time assumes 200 words per minute. Both estimates round up to the next minute. Allow extra time for pauses and questions.</p>
+          <h2>How the word count works</h2>
+          <p>The counter uses your browser’s language rules to identify words and sentences. Numbers count as words. Punctuation on its own doesn’t count. Leave a blank line between paragraphs.</p>
+        </section>
+      </div>
+    </main>
+    <!-- site-footer -->
+    <script type="module" src="/src/tools.ts"></script>
+  </body>
+</html>

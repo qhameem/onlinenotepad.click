@@ -1,20 +1,27 @@
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
 import { sharedNoteKey } from './site'
-import { setupToolbar } from './toolbar'
+import { downloadFile, setupToolbar } from './toolbar'
 
 const editor = document.querySelector<HTMLTextAreaElement>('#note')!
 const status = document.querySelector<HTMLElement>('#status')!
 const count = document.querySelector<HTMLElement>('#count')!
+const backup = document.querySelector<HTMLButtonElement>('#backup')!
 const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
 const enterFocus = document.querySelector<HTMLButtonElement>('#enter-focus')!
 const exitFocus = document.querySelector<HTMLButtonElement>('#exit-focus')!
 const maxShareUrlLength = 32_000
 
+if (/^(Mac|iPhone|iPad|iPod)/.test(navigator.platform)) {
+  addNote.querySelector('kbd')!.textContent = 'Cmd Enter'
+}
+
 const notes = new Notes(id => {
   if (notes.active?.id === id) renderStatus()
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
   editor.readOnly = notes.deleting
+  addNote.disabled = !notes.canCreate || notes.deleting
+  backup.disabled = notes.deleting || !!notes.placeholder
 })
 const toolbar = setupToolbar(editor, showStatus, createNote)
 const sidebar = setupSidebar(id => {
@@ -22,6 +29,14 @@ const sidebar = setupSidebar(id => {
   renderSelection()
   sidebar.close()
   editor.focus()
+}, id => {
+  const note = notes.togglePin(id)
+  if (note) sidebar.update(note)
+}, deleteNote)
+
+backup.addEventListener('click', () => {
+  const data = notes.items.map(({ id, text, updatedAt, pinned }) => ({ id, text, updatedAt, pinned: !!pinned }))
+  downloadFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'notes-backup.json')
 })
 
 function showStatus(message: string) {
@@ -34,6 +49,7 @@ function renderStatus() {
 }
 
 function renderEditor() {
+  backup.disabled = notes.deleting || !!notes.placeholder
   const text = editor.value
   const words = text.match(/\S+/gu)?.length ?? 0
   const characters = Array.from(text).length
@@ -88,6 +104,10 @@ function setFocusMode(enabled: boolean) {
 enterFocus.addEventListener('click', () => setFocusMode(true))
 exitFocus.addEventListener('click', () => setFocusMode(false))
 document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing && !addNote.disabled) {
+    event.preventDefault()
+    if (!event.repeat) createNote()
+  }
   if (event.key === 'Escape' && !event.isComposing && !exitFocus.hidden) {
     setFocusMode(false)
   }
@@ -116,10 +136,15 @@ toolbar.clear.addEventListener('click', () => {
   editor.focus()
 })
 
-toolbar.remove.addEventListener('click', async () => {
+toolbar.remove.addEventListener('click', () => deleteNote(notes.active!.id))
+
+async function deleteNote(id: string) {
   if (!window.confirm('Permanently delete this note?')) return
-  const result = await notes.removeActive()
-  if (!result) return
+  const result = await notes.remove(id)
+  if (!result) {
+    showStatus('Could not delete this note. Check for changes in other tabs.')
+    return
+  }
   sidebar.remove(result.id)
   toolbar.closeMenu()
   if (result.selectionChanged) {
@@ -127,7 +152,7 @@ toolbar.remove.addEventListener('click', async () => {
     renderSelection()
     editor.focus()
   }
-})
+}
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') notes.flush()
