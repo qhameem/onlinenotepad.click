@@ -1,4 +1,5 @@
 import './site'
+import { convertCase, countWords, duration, sortLines } from './text-tools'
 import './tools.css'
 import { downloadFile } from './toolbar'
 
@@ -9,7 +10,15 @@ const button = (id: string) => document.querySelector<HTMLButtonElement>('#' + i
 const field = (id: string) => document.querySelector<HTMLInputElement | HTMLSelectElement>('#' + id)!
 const file = document.querySelector<HTMLInputElement>('#source-file')!
 const tool = document.body.dataset.tool
-const render = tool === 'text-to-pdf' ? setupPdf() : setupCounter(tool === 'word-counter')
+const setups: Record<string, () => () => void> = {
+  'text-to-pdf': setupPdf,
+  'word-counter': () => setupCounter(true),
+  'character-counter': () => setupCounter(false),
+  'reading-time-calculator': setupTiming,
+  'case-converter': setupTransform,
+  alphabetizer: setupTransform,
+}
+const render = setups[tool!]()
 
 function update() {
   feedback.textContent = hint
@@ -60,7 +69,7 @@ function setupCounter(words: boolean) {
   const remaining = document.querySelector<HTMLElement>('#remaining')!
   const total = document.querySelector<HTMLElement>('#total')!
   const stats = document.querySelectorAll('dd')
-  const segments = new Intl.Segmenter(undefined, { granularity: words ? 'word' : 'grapheme' })
+  const segments = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
   const sentences = new Intl.Segmenter(undefined, { granularity: 'sentence' })
   let count = 0
 
@@ -80,15 +89,15 @@ function setupCounter(words: boolean) {
   target.oninput = compare
   return () => {
     const text = source.value
-    count = 0
+    count = words ? countWords(text) : 0
     let nonSpace = 0
-    for (const item of segments.segment(text)) {
-      if (words && !item.isWordLike) continue
-      count++
-      if (!words && /\S/u.test(item.segment)) nonSpace++
+    if (!words) {
+      for (const item of segments.segment(text)) {
+        count++
+        if (/\S/u.test(item.segment)) nonSpace++
+      }
     }
-    total.textContent = count.toLocaleString()
-    total.nextSibling!.textContent = ' ' + (words ? 'word' : 'character') + (count === 1 ? '' : 's')
+    showCount(total, count, words ? 'word' : 'character')
     let sentenceCount = 0
     if (words) {
       for (const { segment } of sentences.segment(text)) {
@@ -139,4 +148,67 @@ function setupPdf() {
     }
   }
   return refresh
+}
+
+function showCount(total: HTMLElement, count: number, unit: string) {
+  total.textContent = count.toLocaleString()
+  total.nextSibling!.textContent = ' ' + unit + (count === 1 ? '' : 's')
+}
+
+function setupTransform() {
+  const restore = button('restore')
+  const actions = document.querySelectorAll<HTMLButtonElement>('[data-case], #sort')
+  let original = ''
+  function display(text: string, message: string) {
+    source.value = text
+    restore.disabled = text === original
+    feedback.textContent = message
+  }
+  restore.onclick = () => display(original, 'Original text restored.')
+  actions.forEach(action => {
+    action.onclick = () => {
+      const mode = action.dataset.case
+      if (mode) {
+        display(convertCase(original, mode), 'Converted from the original text. Choose Copy to use it.')
+      } else {
+        const checked = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!.checked
+        const lines = sortLines(original, field('order').value, checked('sensitive'), checked('unique'))
+        display(lines.join('\n'), lines.length + (lines.length === 1 ? ' item' : ' items') + ' in the list.')
+      }
+    }
+  })
+  return () => {
+    original = source.value
+    restore.disabled = true
+    actions.forEach(action => action.disabled = !original.trim())
+  }
+}
+
+function setupTiming() {
+  const input = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!
+  const output = (id: string, value: string) => document.getElementById(id)!.textContent = value
+  const total = document.getElementById('total')!
+  let count = 0
+  function calculate() {
+    const [read, speak, pauses, minutes] = ['reading', 'speaking', 'pauses', 'minutes'].map(id => {
+      const control = input(id)
+      return control.validity.valid ? control.valueAsNumber : NaN
+    })
+    const speech = count * 60 / speak
+    const format = (seconds: number) => Number.isFinite(seconds) ? duration(seconds) : '—'
+    output('read-time', format(count * 60 / read))
+    output('speech-time', format(speech))
+    output('presentation-time', format(speech + pauses))
+    const available = Math.max(0, minutes * 60 - pauses)
+    const budget = Math.floor(available * speak / 60 + 1e-9)
+    output('budget', Number.isFinite(budget)
+      ? budget.toLocaleString() + (budget === 1 ? ' spoken word' : ' spoken words') + ' after pauses'
+      : 'Enter a valid speaking speed, pause length and time.')
+  }
+  document.querySelector('.tool-panel')!.addEventListener('input', calculate)
+  return () => {
+    count = countWords(source.value)
+    showCount(total, count, 'word')
+    calculate()
+  }
 }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reading Time Calculator | Online Notepad</title>
+    <meta name="description" content="Estimate reading time, speech length and presentation duration at your own pace. Convert minutes to a word count and allow time for pauses.">
+    <link rel="canonical" href="https://onlinenotepad.click/reading-time-calculator/">
+    <meta property="og:title" content="Reading Time Calculator">
+    <meta property="og:description" content="Estimate reading time, speech length and presentation duration at your own pace. Convert minutes to a word count and allow time for pauses.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinenotepad.click/reading-time-calculator/">
+    <meta property="og:image" content="https://onlinenotepad.click/og-image.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Reading Time Calculator",
+        "url": "https://onlinenotepad.click/reading-time-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <!-- site-icons -->
+  </head>
+  <body class="tool-page" data-tool="reading-time-calculator">
+    <!-- site-header -->
+    <!-- site-analytics-settings -->
+    <main>
+      <h1>Reading Time Calculator</h1>
+      <div class="tool-layout">
+        <!-- site-tool-editor -->
+        <section class="tool-panel">
+          <h2><span id="total">0</span> words</h2>
+          <small>Speed in words per minute</small>
+          <label>Reading<input id="reading" type="number" min="1" max="5000" value="200"></label>
+          <label>Speaking<input id="speaking" type="number" min="1" max="5000" value="150"></label>
+          <label>Pauses (sec)<input id="pauses" type="number" min="0" max="86400" value="0"></label>
+          <dl>
+            <div><dt>Reading time</dt><dd id="read-time"></dd></div>
+            <div><dt>Speech</dt><dd id="speech-time"></dd></div>
+            <div><dt>Presentation</dt><dd id="presentation-time"></dd></div>
+          </dl>
+          <h2>Minutes to words</h2>
+          <label>Minutes<input id="minutes" type="number" min="0.01" max="1440" step="any" value="5"></label>
+          <output id="budget"></output>
+        </section>
+      </div>
+      <!-- site-tool-links -->
+      <div class="note-guide">
+        <section>
+          <h2>How many words fit in a five-minute speech?</h2>
+          <p>At 150 words a minute, you’ve got room for 750 words. Then you remember the chart on slide three. You’ll want to give people half a minute to read it.</p>
+          <p>Enter 5 under <strong>Minutes to words</strong> and 30 under <strong>Pauses</strong>. That leaves you 675 words. If your draft is already 750 words, the presentation will run about five minutes and 30 seconds.</p>
+          <h2>How fast do you actually speak?</h2>
+          <p>Read a minute of your script aloud. Stop the timer at 60 seconds and paste the part you finished into the box. Use that word count as your speaking speed, then paste the whole script to estimate its length.</p>
+          <h2>Why are the three times different?</h2>
+          <p>Reading time uses your silent reading speed. Speech time uses your speaking speed. Presentation time adds the seconds you set aside for pauses, demonstrations or questions. If you’ve already timed those breaks during rehearsal, leave pauses at zero.</p>
+          <p>For a written assignment with a fixed word limit, set a goal in the <a href="/word-counter">Word Counter</a>.</p>
+        </section>
+      </div>
+    </main>
+    <!-- site-footer -->
+    <script type="module" src="/src/tools.ts"></script>
+  </body>
+</html>

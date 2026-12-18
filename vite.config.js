@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -8,7 +8,7 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'pre',
       handler(html, { filename }) {
-        const brandTag = basename(filename) === 'index.html' ? 'h1' : 'div'
+        const brandTag = filename === resolve('index.html') ? 'h1' : 'div'
         return html.replace(/<!-- site-(header|analytics-settings|guide|tool-editor|tool-links|footer|icons) -->/g, (_, name) => {
           const partial = new URL(`./src/partials/${name}.html`, import.meta.url)
           return readFileSync(partial, 'utf8').trimEnd().replaceAll('BRAND_TAG', brandTag)
@@ -18,7 +18,13 @@ export default defineConfig({
   }],
   build: {
     rollupOptions: {
-      input: ['index.html', 'terms.html', 'privacy.html', 'word-counter.html', 'character-counter.html', 'text-to-pdf.html'],
+      input: [
+        'index.html', 'terms.html', 'privacy.html', 'word-counter.html', 'character-counter.html', 'text-to-pdf.html',
+        'case-converter/index.html', 'alphabetizer/index.html', 'reading-time-calculator/index.html',
+        ...readdirSync('blog', { withFileTypes: true })
+          .filter(entry => entry.isDirectory())
+          .map(entry => `blog/${entry.name}/index.html`),
+      ],
     },
   },
 })

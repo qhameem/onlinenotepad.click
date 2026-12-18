@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alphabetizer | Online Notepad</title>
+    <meta name="description" content="Put a list in alphabetical order, sort numbers or reverse the original order. Remove duplicates and choose whether uppercase and lowercase count as different.">
+    <link rel="canonical" href="https://onlinenotepad.click/alphabetizer/">
+    <meta property="og:title" content="Alphabetizer">
+    <meta property="og:description" content="Put a list in alphabetical order, sort numbers or reverse the original order. Remove duplicates and choose whether uppercase and lowercase count as different.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlinenotepad.click/alphabetizer/">
+    <meta property="og:image" content="https://onlinenotepad.click/og-image.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Alphabetizer",
+        "url": "https://onlinenotepad.click/alphabetizer/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <!-- site-icons -->
+  </head>
+  <body class="tool-page" data-tool="alphabetizer">
+    <!-- site-header -->
+    <!-- site-analytics-settings -->
+    <main>
+      <h1>Alphabetizer</h1>
+      <div class="tool-layout">
+        <!-- site-tool-editor -->
+        <section class="tool-panel">
+          <h2>Sort your list</h2>
+          <label>Order<select id="order">
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+            <option value="asc">Numbers ↑</option>
+            <option value="desc">Numbers ↓</option>
+            <option value="reverse">Reverse lines</option>
+            <option value="keep">Keep order</option>
+          </select></label>
+          <label>Case sensitive<input type="checkbox" id="sensitive"></label>
+          <label>Remove duplicates<input type="checkbox" id="unique"></label>
+          <button id="sort" class="primary-action">Apply</button>
+          <button id="restore">Restore original</button>
+          <small>One item per line. Blank lines and extra space at either end are removed.</small>
+        </section>
+      </div>
+      <!-- site-tool-links -->
+      <div class="note-guide">
+        <section>
+          <h2>How do I alphabetize a list of names?</h2>
+          <p>Imagine you’re checking people in at a workshop. Your registration list runs from the first person who signed up to the last. Someone walks in and gives you a surname. Where do you look?</p>
+          <p>Put each person on a separate line, surname first, like “Patel, Mira”. Choose <strong>A to Z</strong> and select <strong>Apply</strong>. The alphabetizer sorts from the start of each line. If you enter “Mira Patel”, you’ll find her under M.</p>
+          <h2>How do I keep the first copy of each item?</h2>
+          <p>Choose <strong>Keep order</strong> and check <strong>Remove duplicates</strong>. If your list contains “Apple” and “apple”, the first spelling wins. Turn on <strong>Case sensitive</strong> to keep both. Leave duplicates alone on a guest list unless you’ve checked that two people don’t share a name.</p>
+          <h2>Why does 10 come before 2?</h2>
+          <p>Alphabetical order compares the first character, so “10” starts with a 1. Choose <strong>Numbers ↑</strong> to put 2 before 10. For a countdown, use <strong>Numbers ↓</strong>. To flip the list exactly as you entered it, choose <strong>Reverse lines</strong> with duplicate removal off.</p>
+        </section>
+      </div>
+    </main>
+    <!-- site-footer -->
+    <script type="module" src="/src/tools.ts"></script>
+  </body>
+</html>

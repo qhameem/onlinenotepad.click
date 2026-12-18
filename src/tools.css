@@ -27,8 +27,8 @@
 .tool-panel dd { margin: 0; font-weight: 600; }
 .tool-panel progress { width: 100%; accent-color: var(--focus); }
 #remaining:empty { display: none; }
-#export { background: var(--accent); color: #171714; font-weight: 600; }
-#export:enabled:hover { filter: brightness(1.06); }
+:is(#export, .primary-action) { background: var(--accent); color: #171714; font-weight: 600; }
+:is(#export, .primary-action):enabled:hover { filter: brightness(1.06); }
 .tool-page .tool-links { margin-top: 1.5rem; }
 .tool-page .note-guide section { border: none; }
 .tool-page p + h2 { margin-top: 1.5rem; }
@@ -40,3 +40,14 @@
 }
 .tool-page .about-notepad { display: none; }
 .tool-page .site-footer { justify-content: center; }
+
+.tool-panel :is([data-case], #restore) {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.tool-panel :is([data-case], #restore):enabled:hover { background: var(--active); border-color: var(--focus); }
+.case-options { display: grid; gap: .5rem; }
+.tool-panel input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--focus); }
+.tool-panel small { color: var(--muted); }
+.tool-panel output { font-weight: 600; }
+.tool-panel input:invalid { border-color: var(--focus); }

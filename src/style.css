@@ -468,3 +468,20 @@ textarea:focus, #font:focus { outline: none; }
 .tool-links a { color: inherit; text-underline-offset: .2em; }
 .tool-links a:hover { color: var(--focus); }
 [data-focus-mode] .tool-links { display: none; }
+
+.features a { color: inherit; text-underline-offset: .15em; }
+.writing-guide { line-height: 1.7; overflow-wrap: anywhere; }
+.writing-guide h1 { margin-bottom: 1rem; }
+.writing-guide ol { padding-left: 1.5rem; }
+.writing-guide li + li { margin-top: .5rem; }
+.writing-guide .guide-action {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .65rem 1rem;
+  border-radius: .65rem;
+  background: var(--accent);
+  color: #171714;
+  font-weight: 600;
+  text-decoration: none;
+}
+.writing-guide .guide-action:hover { text-decoration: underline; }
