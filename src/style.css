@@ -347,6 +347,8 @@ textarea:focus, #font:focus { outline: none; }
   font-size: .875rem;
 }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.footer-languages { flex-basis: 100%; justify-content: center; }
+.footer-languages a[aria-current] { font-weight: 700; text-decoration: none; }
 .site-footer nav button {
   display: inline;
   min-height: 0;

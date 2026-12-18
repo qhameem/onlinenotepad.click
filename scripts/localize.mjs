@@ -118,11 +118,13 @@ function localize(html, path, code, routes) {
     const href = origin + urlFor(lang === 'x-default' ? 'en' : lang, path)
     head.childNodes.push(...fragment('<link rel="alternate" hreflang="' + lang + '" href="' + href + '">'))
   }
-  const options = codes.map(lang => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + urlFor(lang, path) + '"' +
-    (lang === code ? ' aria-current="page"' : '') + '>' + escape(languages[lang].language) + '</a>')
+  const languageLinks = codes.map(lang => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + urlFor(lang, path) + '"' +
+    (lang === code ? ' aria-current="page"' : '') + '>' + escape(languages[lang].language) + '</a>').join('')
   const header = tag('header')
   header.childNodes.splice(header.childNodes.indexOf(tag('button')), 0, ...fragment(
-    '<details class="languages"><summary aria-label="' + escape(t('Languages')) + '">' + code.toUpperCase() + '</summary><nav>' + options.join('') + '</nav></details>'))
+    '<details class="languages"><summary aria-label="' + escape(t('Languages')) + '">' + code.toUpperCase() + '</summary><nav>' + languageLinks + '</nav></details>'))
+  const footerLanguages = nodes.find(n => attr(n, 'class') === 'footer-languages')
+  footerLanguages.childNodes = fragment(languageLinks)
   const result = serialize(doc)
   verify(result, code, path, routes)
   return result
@@ -139,6 +141,14 @@ function verify(html, code, path, routes) {
   check(nodes.filter(n => n.tagName === 'h1').length === 1, 'h1')
   const canonicals = nodes.filter(n => attr(n, 'rel') === 'canonical')
   check(canonicals.length === 1 && attr(canonicals[0], 'href') === expected, 'canonical')
+  const footer = nodes.find(n => attr(n, 'class') === 'footer-languages')
+  const links = footer.childNodes.filter(n => n.tagName === 'a')
+  check(links.length === codes.length, 'footer language count')
+  for (const lang of codes) {
+    const link = links.find(n => attr(n, 'hreflang') === lang)
+    check(link && attr(link, 'href') === urlFor(lang, path), 'footer link ' + lang)
+    check((attr(link, 'aria-current') === 'page') === (lang === code), 'current language')
+  }
   const alternates = nodes.filter(n => attr(n, 'rel') === 'alternate')
   for (const lang of [...codes, 'x-default']) {
     const target = origin + urlFor(lang === 'x-default' ? 'en' : lang, path)
