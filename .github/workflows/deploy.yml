@@ -64,7 +64,8 @@ jobs:
             echo '::error::The public URL did not return the deployed index.html. Check the document root and CDN or server caching.'
             exit 1
           fi
-          for file in dist/*.html dist/*/index.html dist/blog/*/index.html; do
+          shopt -s globstar
+          for file in dist/**/*.html; do
             [[ "$file" == dist/index.html ]] && continue
             page=${file#dist/}
             page=${page%index.html}

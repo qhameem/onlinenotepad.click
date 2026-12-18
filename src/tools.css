@@ -73,3 +73,7 @@
   border: 1px solid var(--line);
   border-radius: .55rem;
 }
+
+.tool-heading { flex-wrap: wrap; }
+.tool-heading h1 { max-width: 100%; overflow-wrap: anywhere; }
+.tool-actions { flex-wrap: wrap; }

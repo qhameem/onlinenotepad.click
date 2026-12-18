@@ -1,3 +1,4 @@
+import { t } from './i18n'
 const measurementId = 'G-HW77TMEV4J'
 const disabledKey = `ga-disable-${measurementId}` as const
 const preferenceKey = 'onlinenotepad.analytics'
@@ -87,7 +88,7 @@ export function setupAnalytics(sharedNoteKey: string) {
     settings.hidden = false
     manage.setAttribute('aria-expanded', 'true')
     choice.hidden = preference === null
-    choice.textContent = preference === 'accepted' ? 'Current choice: accepted.' : 'Current choice: rejected.'
+    choice.textContent = preference === 'accepted' ? t('Current choice: accepted.') : t('Current choice: rejected.')
     if (focus) heading.focus({ preventScroll: true })
   }
 

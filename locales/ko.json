@@ -1,0 +1,417 @@
+{
+  "language": "한국어",
+  "messages": {
+    "New note": "새 메모",
+    "Download PDF": "PDF 다운로드",
+    "Delete note": "메모 삭제",
+    "Replace note": "메모 교체",
+    "characters": "자",
+    "document": "문서",
+    "words": "단어",
+    "word": "단어",
+    "character": "자",
+    "Autosave is on.": "자동 저장 켜짐",
+    "Local storage unavailable. Download your note to keep it.": "로컬 저장 불가. 메모를 다운로드하세요.",
+    "This note changed in another tab. Download your copy to keep it.": "다른 탭에서 수정됨. 사본을 다운로드하세요.",
+    "Could not delete this note.": "삭제 실패",
+    "Save failed. Download your note to keep it.": "저장 실패. 메모를 다운로드하세요.",
+    "This note is too long to share as a link. Download a copy instead.": "링크로 공유하기엔 너무 깁니다. 사본을 다운로드하세요.",
+    "Share link copied. Anyone with the link can read this copy.": "링크 복사 완료. 링크가 있으면 누구나 읽을 수 있습니다.",
+    "Copy this link. Anyone with the link can read this copy.": "링크를 복사하세요. 링크가 있으면 누구나 읽을 수 있습니다.",
+    "Clear the text in this note?": "내용을 지울까요?",
+    "Permanently delete this note?": "메모를 영구 삭제할까요?",
+    "Could not delete this note. Check for changes in other tabs.": "삭제 실패. 다른 탭을 확인하세요.",
+    "Some notes may be unsaved. Leave this page anyway?": "저장되지 않은 메모가 있을 수 있습니다. 나갈까요?",
+    "Reload the link after deletion finishes to open the shared note.": "삭제 후 링크를 새로고침하세요.",
+    "Pinned": "고정됨",
+    "This week": "이번 주",
+    "Earlier": "이전",
+    "Today": "오늘",
+    "Empty": "비어 있음",
+    "No matching notes.": "검색 결과 없음",
+    "Your first note appears here as you write.": "입력하면 여기에 메모가 표시됩니다.",
+    "Unpin note": "고정 해제",
+    "Pin note": "메모 고정",
+    "PDF download failed. Try again.": "PDF 다운로드 실패. 다시 시도하세요.",
+    "Choose a .txt or .md file.": ".txt 또는 .md 파일을 선택하세요.",
+    "Could not read this file.": "파일 읽기 실패",
+    "Try opening the file again after deletion finishes.": "삭제 후 다시 여세요.",
+    "Text copied.": "복사 완료",
+    "Text selected. Use your copy shortcut.": "선택됨. 복사 단축키를 사용하세요.",
+    "No text to keep. Try another option.": "결과가 없습니다. 다른 옵션을 선택하세요.",
+    "No changes needed.": "변경 없음",
+    "Replace selection": "선택 영역 교체",
+    "Replace your current text with this file?": "현재 텍스트를 이 파일로 바꿀까요?",
+    "Clear all text?": "모든 내용을 지울까요?",
+    "remaining": "남음",
+    "Goal reached": "목표 달성",
+    "At limit": "한도 도달",
+    "above goal": "목표 초과",
+    "over limit": "한도 초과",
+    "Creating PDF…": "PDF 생성 중…",
+    "Could not create the PDF. Try a shorter document or reload after copying your text.": "PDF 생성 실패. 글을 줄이거나 복사 후 새로고침하세요.",
+    "Original text restored.": "원본 복원 완료",
+    "Converted from the original text. Choose Copy to use it.": "변환 완료. 복사를 누르세요.",
+    "Changes applied. Copy the text or choose another action.": "적용 완료. 복사하거나 다른 작업을 선택하세요.",
+    "item in the list.": "개 항목",
+    "items in the list.": "개 항목",
+    "after pauses": "휴식 제외",
+    "Enter a valid speaking speed, pause length and time.": "속도, 휴식, 시간을 확인하세요.",
+    "Current choice: accepted.": "분석 동의함",
+    "Current choice: rejected.": "분석 거부함",
+    "min": "분",
+    "sec": "초"
+  },
+  "content": {
+    "Online Notepad": "온라인 메모장",
+    "Dark mode": "다크 모드",
+    "Optional analytics": "선택적 방문 분석",
+    "We use Google Analytics to understand how people use the site. The notepad works either way.": "Google Analytics로 사이트 이용 방식을 분석합니다. 거부해도 메모장은 정상 작동합니다.",
+    "Privacy Policy": "개인정보 처리방침",
+    "Accept": "동의",
+    "Reject": "거부",
+    "Notes": "메모",
+    "Search notes": "메모 검색",
+    "Your notes": "내 메모",
+    "Saved in this browser only.": "이 브라우저에만 저장됩니다.",
+    "Clearing site data deletes your notes.": "사이트 데이터를 지우면 메모가 삭제됩니다.",
+    "Back up all notes": "전체 백업",
+    "Open": "열기",
+    "Copy all": "전체 복사",
+    "Print": "인쇄",
+    "Share as a link": "링크 공유",
+    "Focus mode": "집중 모드",
+    "Download": "다운로드",
+    "Download .txt": "TXT 다운로드",
+    "Clean Up": "텍스트 정리",
+    "More tools": "더 많은 도구",
+    "Decrease text size": "글자 작게",
+    "Increase text size": "글자 크게",
+    "Clear note": "내용 지우기",
+    "Writing font": "글꼴",
+    "Serif": "명조체",
+    "Sans": "고딕체",
+    "Mono": "고정폭",
+    "Exit focus mode": "집중 모드 종료",
+    "Note": "메모",
+    "Start writing…": "입력하세요…",
+    "Loading draft…": "불러오는 중…",
+    "Writing tools": "글쓰기 도구",
+    "Word Counter": "단어 수 세기",
+    "Character Counter": "글자 수 세기",
+    "Text to PDF": "텍스트 PDF 변환",
+    "Case Converter": "대소문자 변환기",
+    "Alphabetizer": "가나다순 정렬",
+    "Reading Time Calculator": "읽기 시간 계산기",
+    "Text Cleaner": "텍스트 정리 도구",
+    "Online Notepad Features": "메모장 기능",
+    "Quick and easy to use. Free, with no sign-up.": "가입 없이 무료로 이용하세요.",
+    "Free plain-text editor": "일반 텍스트 편집기",
+    "Jot down a quick thought or write a longer draft. Just open the page and start typing. No signup needed.": "서식 없이 아이디어나 초안을 작성하세요.",
+    "Multiple notes": "여러 메모",
+    "Keep your lists, ideas, and drafts in their own notes. The sidebar uses each note’s first line as its title.": "사이드바에서 목록과 프로젝트를 구분하세요.",
+    "Local autosave": "로컬 자동 저장",
+    "Your notes save in this browser as you type. When you come back, the notepad opens your most recent note.": "같은 브라우저에서 이어 쓰세요.",
+    "Save status": "저장 상태",
+    "Check the status to see if autosave is on. It also lets you know if a save failed or the note changed in another tab.": "하단에서 저장 상태를 확인하세요.",
+    "Click the search icon and type a word you remember. The sidebar shows notes with that word in the title or text.": "검색어로 목록을 필터링하세요.",
+    "Open files": "파일 열기",
+    "Open a TXT or Markdown file in a new note.": "TXT 또는 Markdown을 새 메모로 여세요.",
+    "How to edit TXT files online": "온라인 TXT 파일 편집 방법",
+    "Download notes": "메모 다운로드",
+    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "기기에 TXT 또는 PDF 사본을 저장하세요.",
+    "Copy the whole note with one click, then paste it into an email, a message, or another app.": "클릭 한 번으로 전부 복사하세요.",
+    "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "중복 줄과 공백을 정리하려면",
+    "before you apply them.": "를 사용하세요.",
+    "Open your browser’s print window with just the note text. You can preview the pages before you print.": "메모 본문만 인쇄하세요.",
+    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "링크가 있는 사람은 누구나 사본을 읽을 수 있습니다.",
+    "Hide the toolbar and sidebar while keeping your counts and save status in view.": "도구 모음을 숨겨도 글자 수가 표시됩니다.",
+    "How Focus mode works": "집중 모드 사용법",
+    "Live word and character counts": "실시간 집계",
+    "See how many words and characters are in your note. Both counts update as you type.": "입력하면서 단어와 글자 수를 확인하세요.",
+    "Font controls": "글꼴 설정",
+    "Make the text bigger or smaller. Choose a serif, sans serif, or fixed-width font.": "글꼴과 크기를 선택하세요.",
+    "Light and dark modes": "라이트 및 다크 모드",
+    "Switch between a light and dark background, whichever is easier on your eyes.": "상단 버튼으로 배경을 바꾸세요.",
+    "Clear or delete notes": "비우기와 삭제",
+    "Clear the text to start over, or delete the whole note. The notepad asks you to confirm either action.": "내용만 지우거나 메모 전체를 삭제하세요.",
+    "Responsive, keyboard-accessible toolbar": "키보드 사용",
+    "The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.": "Tab 키로 도구를 이동하세요.",
+    "Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.": "가입 없이 메모하고 TXT 또는 PDF로 보관하세요.",
+    "Footer": "바닥글",
+    "Terms of Service": "이용약관",
+    "Analytics preferences": "분석 설정",
+    "Action": "작업",
+    "Collapse repeated spaces and tabs, and trim each line.": "연속 공백과 탭을 줄이고 양끝 공백을 지웁니다.",
+    "Remove extra spaces": "불필요한 공백 제거",
+    "Join wrapped lines and keep paragraphs separated by a blank line.": "문단 구분을 유지하며 줄을 합칩니다.",
+    "Remove unnecessary line breaks": "불필요한 줄바꿈 제거",
+    "Keep the first copy of each line. Capitalization matters.": "대소문자를 구분해 첫 줄만 남깁니다.",
+    "Remove duplicate lines": "중복 줄 제거",
+    "Remove common menu, cookie and ad labels on separate lines.": "일반적인 영어 메뉴, 쿠키, 광고 문구를 제거합니다.",
+    "Remove webpage clutter": "웹 문구 제거",
+    "Capitalize the start of lines and sentences. Keep existing capitals.": "줄과 문장의 첫 글자를 대문자로 바꿉니다.",
+    "Fix capitalization": "대문자 교정",
+    "Check the matches before saving. Dates and numbers can look alike.": "저장 전 날짜와 번호를 확인하세요.",
+    "Extract information": "정보 추출",
+    "Turn each item into a bullet point.": "각 항목에 글머리표를 추가합니다.",
+    "Organize into a list": "목록 만들기",
+    "Extract": "추출",
+    "All matches": "모든 결과",
+    "Email addresses": "이메일 주소",
+    "Web links": "웹 링크",
+    "Dates": "날짜",
+    "Phone numbers": "전화번호",
+    "Split items at": "구분 기준",
+    "Commas, semicolons and line breaks": "쉼표, 세미콜론, 줄바꿈",
+    "Line breaks only": "줄바꿈만",
+    "Preview": "미리보기",
+    "Cleanup preview": "변경 사항 미리보기",
+    "Cancel": "취소",
+    "Save as new note": "새 메모로 저장",
+    "Count characters with or without spaces and track your character limit.": "공백 포함 및 제외 글자 수와 남은 글자 수를 확인하세요.",
+    "Open file": "파일 열기",
+    "Copy": "복사",
+    "Clear": "지우기",
+    "Your text": "내 텍스트",
+    "Type, paste or open a TXT or Markdown file…": "입력하거나 붙여넣거나 TXT 또는 Markdown 파일을 여세요…",
+    "Text stays in this tab. No autosave.": "이 탭에서만 유지됩니다. 자동 저장되지 않습니다.",
+    "Character limit": "글자 수 제한",
+    "Optional": "선택 사항",
+    "Without whitespace": "공백 제외",
+    "Line breaks": "줄바꿈",
+    "UTF-8 bytes": "UTF-8 바이트",
+    "UTF-16 units": "UTF-16 단위",
+    "Turn plain text into a PDF with custom fonts, margins and paper sizes.": "텍스트나 TXT 파일을 PDF로 변환하세요. 글꼴, 여백, 용지 크기를 설정할 수 있습니다.",
+    "PDF settings": "PDF 설정",
+    "Paper size": "용지 크기",
+    "US Letter": "미국 레터",
+    "Margins": "여백",
+    "Standard": "표준",
+    "Narrow": "좁게",
+    "Wide": "넓게",
+    "Text size": "글자 크기",
+    "File name": "파일 이름",
+    "Image-based PDF. Text won’t be selectable.": "이미지 PDF로 텍스트 선택이 불가능합니다.",
+    "Count words, sentences and paragraphs as you type.": "입력하면서 단어, 문장, 문단 수를 세고 목표를 설정하세요.",
+    "Word goal": "목표 단어 수",
+    "Sentences": "문장",
+    "Paragraphs": "문단",
+    "Reading time": "읽기 시간",
+    "Speaking time": "발표 시간",
+    "Sort lists alphabetically or numerically and remove duplicates.": "목록을 가나다순이나 숫자순으로 정렬하고 중복을 제거하세요.",
+    "Sort your list": "목록 정렬",
+    "Order": "순서",
+    "A to Z": "가나다순",
+    "Z to A": "가나다 역순",
+    "Numbers ↑": "숫자 ↑",
+    "Numbers ↓": "숫자 ↓",
+    "Reverse lines": "줄 순서 뒤집기",
+    "Keep order": "순서 유지",
+    "Case sensitive": "대소문자 구분",
+    "Remove duplicates": "중복 제거",
+    "Apply": "적용",
+    "Restore original": "원본 복원",
+    "One item per line. Blank lines and extra space at either end are removed.": "한 줄에 한 항목씩 입력하세요. 빈 줄과 양끝 공백은 무시됩니다.",
+    "Switch between uppercase, lowercase, title case and other text styles.": "영문 텍스트를 대문자, 소문자, 제목 또는 문장 형식으로 변환하세요.",
+    "Change case": "대소문자 변경",
+    "UPPERCASE": "대문자",
+    "lowercase": "소문자",
+    "Sentence case": "문장 첫 글자",
+    "Title Case": "단어 첫 글자",
+    "aLtErNaTiNg CaSe": "번갈아 변환",
+    "iNVERSE cASE": "대소문자 반전",
+    "Estimate how long your text takes to read or speak aloud.": "읽기, 낭독, 휴식 포함 발표 시간을 계산하세요.",
+    "Speed in words per minute": "분당 단어 수",
+    "Reading": "읽기",
+    "Speaking": "말하기",
+    "Pauses (sec)": "휴식 (초)",
+    "Speech": "낭독",
+    "Presentation": "발표",
+    "Minutes to words": "시간별 단어 수",
+    "Minutes": "분",
+    "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "불필요한 공백, 줄바꿈, 중복 줄을 제거하거나 정보를 추출하세요.",
+    "Apply changes": "변경 적용",
+    "Languages": "언어",
+    "Last updated December 12, 2026": "2026년 12월 12일 업데이트",
+    "Google Privacy Policy": "Google 개인정보처리방침",
+    "Character Counter Online": "글자 수 세기",
+    "Text to PDF Converter": "텍스트 PDF 변환",
+    "Font": "글꼴",
+    "Sans serif": "고딕체",
+    "Monospace": "고정폭",
+    "Free Word Counter": "단어 수 세기",
+    "Free Online Text Cleaner": "텍스트 정리 도구",
+    "Clean up text": "텍스트 정리"
+  },
+  "pages": {
+    "/": {
+      "title": "무료 온라인 메모장 – 회원가입 없이 자동 저장",
+      "description": "가입 없이 무료로 메모하세요. 브라우저에 자동 저장하고 TXT 또는 PDF로 다운로드할 수 있습니다.",
+      "sections": [
+        [
+          "메모장 사용법",
+          "첫 줄에 제목을 쓰세요. Ctrl + Enter(Mac은 ⌘ + Enter)로 새 메모를 만드세요. 중요한 메모를 고정하고 본문 단어로 검색할 수 있습니다."
+        ],
+        [
+          "메모는 어디에 저장되나요?",
+          "메모는 브라우저 프로필의 IndexedDB에 저장되며 동기화되지 않습니다. 저장 실패 시 탭을 닫지 말고 복사하거나 다운로드하세요. 데이터 삭제나 비공개 창 종료 전에 TXT를 보관하세요. 휴지통은 없습니다."
+        ],
+        [
+          "누가 내 메모를 읽을 수 있나요?",
+          "브라우저 프로필을 보호하세요. 공유 링크에 포함된 사본은 원본 삭제 후에도 읽을 수 있습니다. 긴 글은 파일로 보내세요."
+        ]
+      ],
+      "faq": {
+        "title": "자주 묻는 질문",
+        "items": [
+          [
+            "오프라인에서도 쓸 수 있나요?",
+            "열려 있는 탭에서는 계속 쓸 수 있습니다. 페이지를 다시 불러오려면 인터넷이 필요할 수 있습니다."
+          ],
+          [
+            "다른 기기로 어떻게 옮기나요?",
+            "TXT를 다운로드해 다른 기기로 옮긴 뒤 폴더 아이콘으로 여세요. 사본을 편집해도 원본 파일은 바뀌지 않습니다."
+          ],
+          [
+            "삭제한 메모를 복구할 수 있나요?",
+            "메모장에서 복구할 수 없습니다. 다운로드한 사본이나 이전에 공유한 링크를 확인하세요."
+          ]
+        ]
+      }
+    },
+    "/word-counter": {
+      "sections": [
+        [
+          "단어 수 계산 방법",
+          "숫자는 포함하고 단독 문장 부호는 제외합니다. 문단은 빈 줄로 구분하세요. 600단어를 분당 200단어로 읽으면 3분, 분당 150단어로 쉬지 않고 낭독하면 4분입니다."
+        ]
+      ]
+    },
+    "/character-counter": {
+      "sections": [
+        [
+          "글자 수가 다른 이유는 무엇인가요?",
+          "이모지 한 글자도 여러 UTF-16 단위와 UTF-8 바이트를 차지할 수 있습니다. 양식의 제한을 입력하고 공백 포함 여부를 확인하세요."
+        ]
+      ]
+    },
+    "/text-to-pdf": {
+      "sections": [
+        [
+          "TXT를 PDF로 변환하는 방법",
+          "TXT나 Markdown을 열고 내용을 확인한 후 용지를 설정하고 PDF를 다운로드하세요. 각 페이지는 이미지입니다. 편집과 검색을 위해 TXT를 보관하세요."
+        ]
+      ]
+    },
+    "/alphabetizer/": {
+      "sections": [
+        [
+          "왜 10이 2보다 먼저 나오나요?",
+          "문자순은 첫 글자인 1과 2부터 비교합니다. 값으로 정렬하려면 숫자 오름차순을 선택하세요. 첫 항목만 남기려면 순서를 유지하고 중복을 제거하세요."
+        ]
+      ]
+    },
+    "/case-converter/": {
+      "sections": [
+        [
+          "제목에는 어떤 형식을 쓰나요?",
+          "영문 제목 형식은 단어마다, 문장 형식은 문장마다 첫 글자만 대문자로 만듭니다. 한글에는 대소문자가 없습니다. 고유명사와 약어를 확인하고 추가 입력 전에 원본을 복원하세요."
+        ]
+      ]
+    },
+    "/reading-time-calculator/": {
+      "sections": [
+        [
+          "5분 동안 몇 단어를 말할 수 있나요?",
+          "분당 150단어라면 총 750단어, 30초를 쉬면 675단어입니다. 1분 동안 소리 내어 읽고 실제 단어 수를 말하기 속도로 입력하세요."
+        ]
+      ]
+    },
+    "/text-cleaner/": {
+      "sections": [
+        [
+          "PDF에서 복사한 글을 어떻게 정리하나요?",
+          "붙여넣고 불필요한 줄바꿈을 제거하세요. 빈 줄은 문단을 구분합니다. 미리보기 확인 후 적용하고 중복 공백을 지우세요. 닫기 전에 복사하세요."
+        ]
+      ]
+    },
+    "/privacy": {
+      "heading": "개인정보 처리방침",
+      "description": "onlinenotepad.click의 메모 및 방문 정보 처리 방식입니다. 계정은 필요하지 않습니다.",
+      "sections": [
+        [
+          "메모 및 파일",
+          "초안은 브라우저의 IndexedDB에 저장됩니다. TXT와 Markdown 열기, 가져오기, 자동 저장, 다운로드는 브라우저에서 처리하며 메모 저장 서버로 내용을 보내지 않습니다.",
+          "메모를 개별 삭제하거나 사이트 데이터를 지워 모두 삭제할 수 있습니다. 다운로드한 파일은 유지됩니다."
+        ],
+        [
+          "공유 링크",
+          "메모는 URL의 # 뒤에 있으며 페이지 요청 시 서버로 전송되지 않습니다. 전체 링크가 있으면 누구나 읽을 수 있고 사용자와 앱이 사본을 보관할 수 있습니다."
+        ],
+        [
+          "방문 및 분석",
+          "사이트 제공을 위해 호스팅 업체가 요청 페이지와 IP 주소 등을 수신하며 서버 로그에 기록될 수 있습니다.",
+          "Google Analytics는 동의 후에만 로드하며 공유 메모를 열 때는 시작하지 않습니다. 이용 분석을 위해 _ga 등의 쿠키를 사용하고 페이지, 브라우저, 기기, 상호작용 정보를 처리할 수 있습니다.",
+          "거부해도 메모와 자동 저장은 정상 작동합니다. 선택은 브라우저에 저장되며 하단에서 변경할 수 있습니다. 동의 철회 시 이후 수집이 중단되고 사이트의 Analytics 쿠키가 삭제되지만 이미 전송된 정보는 삭제되지 않습니다."
+        ],
+        [
+          "브라우저 설정",
+          "쿠키와 사이트 데이터를 차단하거나 삭제할 수 있습니다. 데이터 삭제 시 메모도 지워지므로 먼저 다운로드하세요.",
+          "이 문서는 변경될 수 있습니다. 최신 버전과 날짜를 여기에 게시합니다."
+        ]
+      ]
+    },
+    "/terms": {
+      "heading": "이용약관",
+      "description": "onlinenotepad.click의 온라인 메모장을 사용하면 이 약관에 동의하게 됩니다.",
+      "sections": [
+        [
+          "메모장 이용",
+          "브라우저에서 계정 없이 일반 텍스트를 무료로 작성, 저장, 공유할 수 있습니다. 법과 타인의 권리를 존중하세요. 불법 자료 공유와 서비스 방해는 금지됩니다."
+        ],
+        [
+          "소유권 및 백업",
+          "메모 소유권은 사용자에게 있습니다. 데이터 삭제, 브라우저나 기기 변경, 접근 권한 상실 시 로컬 초안을 열 수 없게 될 수 있습니다. TXT나 PDF로 백업하세요."
+        ],
+        [
+          "공유 링크",
+          "허가된 메모만 공유하세요. 링크에는 생성 당시의 사본이 포함되며 누구나 링크로 읽고 저장하고 전달할 수 있습니다. 원본 수정이나 삭제는 사본에 영향을 주지 않습니다."
+        ],
+        [
+          "가용성 및 책임",
+          "서비스는 제공 가능한 범위에서 운영됩니다. 기능이 변경되거나 종료될 수 있으며 지속적 접속이나 메모 복구를 보장하지 않습니다. 관련 법상 포기할 수 없는 권리와 구제 수단은 제한되지 않습니다.",
+          "이 문서는 변경될 수 있습니다. 최신 버전과 날짜를 여기에 게시합니다."
+        ]
+      ]
+    },
+    "/blog/how-to-edit-txt-files-online/": {
+      "heading": "온라인에서 무료로 TXT 파일 열고 편집하기",
+      "description": "휴대폰이나 컴퓨터에서 TXT 파일을 편집하고 원본을 변경하지 않고 사본을 다운로드하세요.",
+      "sections": [
+        [
+          "온라인 TXT 파일 편집 방법",
+          "첨부 파일을 기기에 저장하세요. 메모장에서 폴더를 누르고 .txt 또는 .md를 선택하면 새 메모가 열립니다. 편집 후 .txt로 다운로드하고 이름을 바꿔 보내기 전에 확인하세요."
+        ],
+        [
+          "파일이 이상하게 보이나요?",
+          "글자가 깨지면 원래 앱에서 UTF-8로 저장하세요. DOCX는 Word에서 일반 텍스트로 내보내세요. 확장자만 바꾸면 변환되지 않습니다. 자동 저장은 원본을 변경하지 않습니다."
+        ]
+      ]
+    },
+    "/distraction-free-writing/": {
+      "heading": "집중 모드로 방해 없이 글 쓰기",
+      "description": "초안을 작성할 때 도구와 메모 목록을 숨기고 필요할 때 다시 표시하는 방법을 알아보세요.",
+      "sections": [
+        [
+          "한 문단부터 쓰기",
+          "메일을 쓸 때 할 일 목록에 눈이 가나요? 구형 휴대폰의 결제 테스트에 일주일이 더 필요하다는 요청부터 쓰세요. 인사말과 날짜는 그다음에 확인하세요."
+        ],
+        [
+          "집중 모드 사용법",
+          "메모를 열거나 새로 만드세요. 글꼴과 크기를 정한 뒤 공유 옆 네 모서리 아이콘을 누르세요. 글자 수와 저장 상태는 유지됩니다. Esc로 도구를 다시 표시하세요. 탭과 알림은 그대로입니다."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,218 @@
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { parse, parseFragment, serialize } from 'parse5'
+
+const origin = 'https://onlinenotepad.click'
+const read = file => readFileSync(file, 'utf8')
+function write(file, data) {
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, data)
+}
+const languages = { en: { language: 'English' } }
+for (const file of readdirSync('locales').filter(file => file.endsWith('.json'))) {
+  const code = file.slice(0, -5)
+  if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code) || code === 'en') throw Error(file)
+  languages[code] = JSON.parse(read('locales/' + file))
+}
+const codes = Object.keys(languages)
+const urlFor = (code, path) => code === 'en' ? path : '/' + code + path.replace(/\/?$/, '/')
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+const attr = (node, key) => node.attrs?.find(a => a.name === key)?.value
+const fragment = html => parseFragment(html).childNodes
+function* walk(node) {
+  yield node
+  for (const child of node.childNodes ?? []) yield* walk(child)
+}
+const shared = new Set(['Ctrl Enter', 'A−', 'A+', 'Aa', 'A4', '10 pt', '12 pt', '14 pt', '16 pt', '18 pt'])
+const translatable = new Set(['placeholder', 'title', 'aria-label', 'alt', 'data-tooltip', 'data-hint'])
+
+function localize(html, path, code, routes) {
+  const doc = parse(html)
+  const nodes = [...walk(doc)]
+  const tag = name => nodes.find(n => n.tagName === name)
+  const head = tag('head')
+  const url = origin + urlFor(code, path)
+  const { messages, content, pages } = languages[code]
+  const strings = { ...messages, ...content }
+  function t(key) {
+    if (code === 'en' || shared.has(key)) return key
+    if (!Object.hasOwn(strings, key) || !strings[key].trim()) throw Error(code + path + ' missing ' + key)
+    return strings[key]
+  }
+  if (code !== 'en') {
+    const page = pages[path]
+    if (!page?.sections?.length) throw Error('Missing page ' + code + path)
+    const tool = attr(tag('body'), 'data-tool')
+    const guide = nodes.find(n => attr(n, 'class') === 'note-guide') ?? tag('article') ?? tag('main')
+    const heading = tool ? t(tag('h1').childNodes[0].value) : page.heading
+    const title = page.title ?? heading + ' | Online Notepad'
+    const description = page.description ?? t(nodes.find(n => attr(n, 'class') === 'tool-heading').childNodes.find(n => n.tagName === 'p').childNodes[0].value)
+    const link = (href, key) => {
+      const target = new URL(href, origin)
+      const route = target.origin === origin ? urlFor(code, target.pathname) + target.hash : href
+      return '<a href="' + escape(route) + '">' + escape(t(key)) + '</a>'
+    }
+    const links = {
+      '/': [link('/privacy', 'Privacy Policy')],
+      '/privacy': [link('/#analytics-settings', 'Analytics preferences'), link('https://policies.google.com/privacy', 'Google Privacy Policy')],
+      '/word-counter': [link('/reading-time-calculator/', 'Reading Time Calculator')],
+      '/reading-time-calculator/': [link('/word-counter', 'Word Counter')],
+      '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
+      '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
+    }
+    const intro = page.heading ? '<h1>' + escape(heading) + '</h1>' +
+      (guide === tag('main') ? '<p class="legal-date">' + escape(t('Last updated December 12, 2026')) + '</p>' : '') +
+      '<p>' + escape(description) + '</p>' : ''
+    const sections = page.sections.map(([name, ...body]) =>
+      '<section><h2>' + escape(name) + '</h2>' + body.map(p => '<p>' + escape(p) + '</p>').join('') + '</section>')
+    if (page.faq) {
+      const items = page.faq.items.map(([question, answer]) =>
+        '<details><summary>' + escape(question) + '</summary><p>' + escape(answer) + '</p></details>')
+      sections.push('<section><h2>' + escape(page.faq.title) + '</h2>' + items.join('') + '</section>')
+    }
+    if (links[path]) sections.push('<p>' + links[path].join(' · ') + '</p>')
+    guide.childNodes = []
+    tag('title').childNodes[0].value = title
+    const metadata = {
+      description, 'og:title': title, 'og:description': description, 'og:url': url,
+      'og:image:alt': t('Online Notepad'), 'twitter:image:alt': t('Online Notepad'),
+      'apple-mobile-web-app-title': t('Online Notepad'),
+    }
+    for (const node of walk(doc)) {
+      if (node.nodeName === '#text' && !['script', 'title', 'style'].includes(node.parentNode.tagName)) {
+        const text = node.value.trim()
+        if (/[a-z]/i.test(text)) node.value = node.value.replace(text, () => t(text.replace(/\s+/g, ' ')))
+      }
+      for (const a of node.attrs ?? []) {
+        if (translatable.has(a.name)) a.value = t(a.value)
+        if (node.tagName === 'html' && a.name === 'lang') a.value = code
+        if (a.name === 'href') {
+          if (attr(node, 'rel') === 'canonical') a.value = url
+          if (attr(node, 'rel') === 'manifest') a.value = '/' + code + '/site.webmanifest'
+          if (node.tagName === 'a' && a.value.startsWith('/')) {
+            const target = new URL(a.value, origin)
+            a.value = urlFor(code, target.pathname) + target.search + target.hash
+          }
+        }
+        if (a.name === 'content') {
+          const key = attr(node, 'name') ?? attr(node, 'property')
+          a.value = metadata[key] ?? a.value
+        }
+      }
+      if (attr(node, 'type') === 'application/ld+json') {
+        const data = JSON.parse(node.childNodes[0].value)
+        data.inLanguage = code
+        if (data.url) data.url = url
+        if (data.mainEntityOfPage) data.mainEntityOfPage = url
+        if (data.headline) data.headline = heading
+        if (data.alternateName) data.alternateName = t('Online Notepad')
+        if (tool) data.name = heading
+        node.childNodes[0].value = JSON.stringify(data).replaceAll('<', '\\u003c')
+      }
+    }
+    guide.childNodes = fragment(intro + sections.join('\n'))
+    if (!nodes.some(n => attr(n, 'name') === 'description')) head.childNodes.push(...fragment('<meta name="description" content="' + escape(description) + '">'))
+    head.childNodes.push(...fragment('<script type="application/json" id="messages">' + JSON.stringify(messages).replaceAll('<', '\\u003c') + '</script>'))
+  }
+  for (const lang of [...codes, 'x-default']) {
+    const href = origin + urlFor(lang === 'x-default' ? 'en' : lang, path)
+    head.childNodes.push(...fragment('<link rel="alternate" hreflang="' + lang + '" href="' + href + '">'))
+  }
+  const options = codes.map(lang => '<a lang="' + lang + '" hreflang="' + lang + '" href="' + urlFor(lang, path) + '"' +
+    (lang === code ? ' aria-current="page"' : '') + '>' + escape(languages[lang].language) + '</a>')
+  const header = tag('header')
+  header.childNodes.splice(header.childNodes.indexOf(tag('button')), 0, ...fragment(
+    '<details class="languages"><summary aria-label="' + escape(t('Languages')) + '">' + code.toUpperCase() + '</summary><nav>' + options.join('') + '</nav></details>'))
+  const result = serialize(doc)
+  verify(result, code, path, routes)
+  return result
+}
+
+function verify(html, code, path, routes) {
+  const nodes = [...walk(parse(html))]
+  const expected = origin + urlFor(code, path)
+  const check = (condition, label) => {
+    if (!condition) throw Error(expected + ' invalid ' + label)
+  }
+  check(attr(nodes.find(n => n.tagName === 'html'), 'lang') === code, 'lang')
+  check(nodes.some(n => attr(n, 'name') === 'description' && attr(n, 'content')?.trim()), 'description')
+  check(nodes.filter(n => n.tagName === 'h1').length === 1, 'h1')
+  const canonicals = nodes.filter(n => attr(n, 'rel') === 'canonical')
+  check(canonicals.length === 1 && attr(canonicals[0], 'href') === expected, 'canonical')
+  const alternates = nodes.filter(n => attr(n, 'rel') === 'alternate')
+  for (const lang of [...codes, 'x-default']) {
+    const target = origin + urlFor(lang === 'x-default' ? 'en' : lang, path)
+    const matches = alternates.filter(n => attr(n, 'hreflang') === lang)
+    check(matches.length === 1 && attr(matches[0], 'href') === target, 'alternate ' + lang)
+  }
+  for (const node of nodes) {
+    if (node.tagName !== 'a') continue
+    const href = new URL(attr(node, 'href'), expected)
+    if (href.origin !== origin) continue
+    const lang = attr(node, 'hreflang') ?? code
+    check(routes.get(href.pathname)?.code === lang, href.href)
+  }
+}
+
+function pathFor(file) {
+  return '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
+}
+
+const runtimeKeys = new Set(['word', 'words', 'character', 'characters'])
+for (const file of readdirSync('src').filter(name => name.endsWith('.ts'))) {
+  for (const [, key] of read('src/' + file).matchAll(/\bt\('([^']+)'\)/g)) runtimeKeys.add(key)
+}
+export function multilingualSite(files) {
+  const routes = new Map()
+  const assets = new Map()
+  for (const file of files) {
+    const path = pathFor(file)
+    for (const code of codes) {
+      const route = urlFor(code, path)
+      if (routes.has(route)) throw Error('Duplicate route ' + route)
+      routes.set(route, { file, path, code })
+    }
+  }
+  for (const [code, { messages, content }] of Object.entries(languages)) {
+    if (code === 'en') continue
+    for (const key of runtimeKeys) if (!messages[key]?.trim()) throw Error(code + ' missing ' + key)
+    const manifest = JSON.parse(read('public/site.webmanifest'))
+    assets.set('/' + code + '/site.webmanifest', JSON.stringify({
+      ...manifest, lang: code, name: content['Online Notepad'], short_name: content.Notes, start_url: '/' + code + '/',
+    }))
+  }
+  assets.set('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    [...routes.keys()].map(route => '  <url><loc>' + origin + route + '</loc></url>').join('\n') + '\n</urlset>\n')
+
+  return {
+    name: 'multilingual-site',
+    enforce: 'post',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const route = req.url.split('?')[0]
+        if (assets.has(route)) {
+          res.setHeader('Content-Type', route.endsWith('.xml') ? 'application/xml' : 'application/manifest+json')
+          return res.end(assets.get(route))
+        }
+        if (!routes.has(route)) return next()
+        try {
+          const { file, path, code } = routes.get(route)
+          const html = await server.transformIndexHtml('/' + file, read(file))
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(localize(html, path, code, routes))
+        } catch (error) {
+          next(error)
+        }
+      })
+    },
+    writeBundle({ dir }) {
+      const templates = new Map(files.map(file => [file, read(dir + '/' + file)]))
+      for (const [route, { file, path, code }] of routes) {
+        const output = code === 'en' ? '/' + file : route + 'index.html'
+        write(dir + output, localize(templates.get(file), path, code, routes))
+      }
+      for (const [route, value] of assets) write(dir + route, value)
+      console.log('Generated ' + routes.size + ' pages in ' + codes.length + ' languages')
+    },
+  }
+}

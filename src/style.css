@@ -530,3 +530,21 @@ textarea:focus, #font:focus { outline: none; }
 #new-cleanup { border-color: var(--line); }
 #apply-cleanup { color: #171714; background: var(--accent); }
 #apply-cleanup:enabled:hover { filter: brightness(1.06); }
+
+.languages { position: relative; margin-left: auto; z-index: 4; }
+.languages + #theme { margin-left: 0; }
+.languages summary { border-color: var(--control-border); padding: .55rem .7rem; }
+.languages nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .35rem);
+  padding: .35rem;
+  min-width: 10rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--paper);
+  box-shadow: 0 .4rem 1.5rem #0002;
+}
+.languages a { display: block; padding: .6rem; text-decoration: none; color: inherit; }
+.languages a:hover, .languages a[aria-current] { background: var(--active); text-decoration: underline; }
+:where(.features, .legal-content, .note-guide, .tool-links, .tool-panel) { overflow-wrap: anywhere; }

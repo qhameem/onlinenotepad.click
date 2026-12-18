@@ -1,8 +1,9 @@
+import { t } from './i18n'
 import { NoteConflictError, noteRevision, openStorage, readNotes, writeNote, type Note } from './storage'
 
-export const autosaveOn = 'Autosave is on.'
-const unavailable = 'Local storage unavailable. Download your note to keep it.'
-const conflict = 'This note changed in another tab. Download your copy to keep it.'
+export const autosaveOn = t('Autosave is on.')
+const unavailable = t('Local storage unavailable. Download your note to keep it.')
+const conflict = t('This note changed in another tab. Download your copy to keep it.')
 
 interface NoteState {
   note: Note
@@ -112,7 +113,7 @@ export class Notes {
       if (selectionChanged) this.selectMostRecent()
       return { id, selectionChanged }
     } catch (error) {
-      entry.status = error instanceof NoteConflictError ? conflict : 'Could not delete this note.'
+      entry.status = error instanceof NoteConflictError ? conflict : t('Could not delete this note.')
       if (pending && !(error instanceof NoteConflictError)) this.save(entry)
     } finally {
       entry.deleting = false
@@ -161,7 +162,7 @@ export class Notes {
       },
       (error: unknown) => {
         if (entry.note === note && !entry.deleting) {
-          entry.status = error instanceof NoteConflictError ? conflict : 'Save failed. Download your note to keep it.'
+          entry.status = error instanceof NoteConflictError ? conflict : t('Save failed. Download your note to keep it.')
         }
       },
     ).finally(() => {

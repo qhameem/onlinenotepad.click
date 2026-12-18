@@ -1,0 +1,417 @@
+{
+  "language": "Português",
+  "messages": {
+    "New note": "Nova nota",
+    "Download PDF": "Baixar PDF",
+    "Delete note": "Excluir nota",
+    "Replace note": "Substituir nota",
+    "characters": "caracteres",
+    "document": "documento",
+    "words": "palavras",
+    "word": "palavra",
+    "character": "caractere",
+    "Autosave is on.": "Salvamento automático ativo.",
+    "Local storage unavailable. Download your note to keep it.": "Sem armazenamento local. Baixe a nota.",
+    "This note changed in another tab. Download your copy to keep it.": "Outra aba alterou a nota. Baixe sua cópia.",
+    "Could not delete this note.": "Falha ao excluir.",
+    "Save failed. Download your note to keep it.": "Erro ao salvar. Baixe a nota.",
+    "This note is too long to share as a link. Download a copy instead.": "Nota longa demais para um link. Baixe uma cópia.",
+    "Share link copied. Anyone with the link can read this copy.": "Link copiado. Quem tiver o link poderá ler a cópia.",
+    "Copy this link. Anyone with the link can read this copy.": "Copie o link. Quem tiver o link poderá ler a cópia.",
+    "Clear the text in this note?": "Limpar o texto da nota?",
+    "Permanently delete this note?": "Excluir a nota permanentemente?",
+    "Could not delete this note. Check for changes in other tabs.": "Erro ao excluir. Confira outras abas.",
+    "Some notes may be unsaved. Leave this page anyway?": "Pode haver notas não salvas. Sair?",
+    "Reload the link after deletion finishes to open the shared note.": "Após excluir, recarregue o link.",
+    "Pinned": "Fixadas",
+    "This week": "Esta semana",
+    "Earlier": "Anteriores",
+    "Today": "Hoje",
+    "Empty": "Vazia",
+    "No matching notes.": "Nenhuma nota encontrada.",
+    "Your first note appears here as you write.": "Ao digitar, sua nota aparecerá aqui.",
+    "Unpin note": "Desafixar nota",
+    "Pin note": "Fixar nota",
+    "PDF download failed. Try again.": "Falha ao baixar PDF. Tente novamente.",
+    "Choose a .txt or .md file.": "Escolha um arquivo .txt ou .md.",
+    "Could not read this file.": "Erro ao ler o arquivo.",
+    "Try opening the file again after deletion finishes.": "Abra novamente após a exclusão.",
+    "Text copied.": "Texto copiado.",
+    "Text selected. Use your copy shortcut.": "Texto selecionado. Use o atalho de cópia.",
+    "No text to keep. Try another option.": "Sem texto. Tente outra opção.",
+    "No changes needed.": "Sem alterações.",
+    "Replace selection": "Substituir seleção",
+    "Replace your current text with this file?": "Substituir o texto pelo arquivo?",
+    "Clear all text?": "Limpar todo o texto?",
+    "remaining": "restantes",
+    "Goal reached": "Meta atingida",
+    "At limit": "Limite atingido",
+    "above goal": "acima da meta",
+    "over limit": "acima do limite",
+    "Creating PDF…": "Criando PDF…",
+    "Could not create the PDF. Try a shorter document or reload after copying your text.": "Erro de PDF. Encurte o texto ou copie e recarregue.",
+    "Original text restored.": "Original restaurado.",
+    "Converted from the original text. Choose Copy to use it.": "Texto convertido. Selecione Copiar.",
+    "Changes applied. Copy the text or choose another action.": "Alterações aplicadas. Copie ou escolha outra ação.",
+    "item in the list.": "item.",
+    "items in the list.": "itens.",
+    "after pauses": "após as pausas",
+    "Enter a valid speaking speed, pause length and time.": "Verifique velocidade, pausas e tempo.",
+    "Current choice: accepted.": "Análise aceita.",
+    "Current choice: rejected.": "Análise recusada.",
+    "min": "min",
+    "sec": "s"
+  },
+  "content": {
+    "Online Notepad": "Bloco de notas online",
+    "Dark mode": "Modo escuro",
+    "Optional analytics": "Análise opcional",
+    "We use Google Analytics to understand how people use the site. The notepad works either way.": "Usamos o Google Analytics para entender o uso do site. O bloco funciona mesmo se você recusar.",
+    "Privacy Policy": "Política de privacidade",
+    "Accept": "Aceitar",
+    "Reject": "Recusar",
+    "Notes": "Notas",
+    "Search notes": "Buscar notas",
+    "Your notes": "Suas notas",
+    "Saved in this browser only.": "Só neste navegador.",
+    "Clearing site data deletes your notes.": "Limpar os dados do site apaga as notas.",
+    "Back up all notes": "Baixar todas",
+    "Open": "Abrir",
+    "Copy all": "Copiar tudo",
+    "Print": "Imprimir",
+    "Share as a link": "Compartilhar link",
+    "Focus mode": "Modo foco",
+    "Download": "Baixar",
+    "Download .txt": "Baixar .txt",
+    "Clean Up": "Limpar texto",
+    "More tools": "Mais ferramentas",
+    "Decrease text size": "Diminuir fonte",
+    "Increase text size": "Aumentar fonte",
+    "Clear note": "Limpar nota",
+    "Writing font": "Fonte",
+    "Serif": "Com serifa",
+    "Sans": "Sem serifa",
+    "Mono": "Monoespaçada",
+    "Exit focus mode": "Sair do modo foco",
+    "Note": "Nota",
+    "Start writing…": "Comece a escrever…",
+    "Loading draft…": "Carregando…",
+    "Writing tools": "Ferramentas de escrita",
+    "Word Counter": "Contador de palavras",
+    "Character Counter": "Contador de caracteres",
+    "Text to PDF": "Texto para PDF",
+    "Case Converter": "Conversor de maiúsculas e minúsculas",
+    "Alphabetizer": "Ordenar em ordem alfabética",
+    "Reading Time Calculator": "Calculadora de tempo de leitura",
+    "Text Cleaner": "Limpador de texto",
+    "Online Notepad Features": "Recursos do bloco de notas",
+    "Quick and easy to use. Free, with no sign-up.": "Grátis e sem cadastro.",
+    "Free plain-text editor": "Editor de texto simples",
+    "Jot down a quick thought or write a longer draft. Just open the page and start typing. No signup needed.": "Anote ideias ou rascunhos sem formatação.",
+    "Multiple notes": "Várias notas",
+    "Keep your lists, ideas, and drafts in their own notes. The sidebar uses each note’s first line as its title.": "Separe listas e projetos na barra lateral.",
+    "Local autosave": "Salvamento automático local",
+    "Your notes save in this browser as you type. When you come back, the notepad opens your most recent note.": "Volte ao mesmo navegador para continuar.",
+    "Save status": "Estado do salvamento",
+    "Check the status to see if autosave is on. It also lets you know if a save failed or the note changed in another tab.": "Confira abaixo se as alterações foram salvas.",
+    "Click the search icon and type a word you remember. The sidebar shows notes with that word in the title or text.": "Digite uma palavra para filtrar a lista.",
+    "Open files": "Abrir arquivos",
+    "Open a TXT or Markdown file in a new note.": "Abra TXT ou Markdown como nova nota.",
+    "How to edit TXT files online": "Como editar arquivos TXT online",
+    "Download notes": "Baixar notas",
+    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "Guarde uma cópia TXT ou PDF no dispositivo.",
+    "Copy the whole note with one click, then paste it into an email, a message, or another app.": "Copie todo o texto com um clique.",
+    "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "Revise espaços e linhas repetidas com a ferramenta",
+    "before you apply them.": "antes de salvar.",
+    "Open your browser’s print window with just the note text. You can preview the pages before you print.": "Imprima apenas o texto da nota.",
+    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "Quem tiver o link poderá ler a cópia.",
+    "Hide the toolbar and sidebar while keeping your counts and save status in view.": "Oculte as barras e mantenha os contadores.",
+    "How Focus mode works": "Como usar o modo foco",
+    "Live word and character counts": "Contagem em tempo real",
+    "See how many words and characters are in your note. Both counts update as you type.": "Conte palavras e caracteres ao digitar.",
+    "Font controls": "Tipografia",
+    "Make the text bigger or smaller. Choose a serif, sans serif, or fixed-width font.": "Escolha fonte e tamanho.",
+    "Light and dark modes": "Tema claro ou escuro",
+    "Switch between a light and dark background, whichever is easier on your eyes.": "Alterne o fundo pelo botão superior.",
+    "Clear or delete notes": "Limpar ou excluir",
+    "Clear the text to start over, or delete the whole note. The notepad asks you to confirm either action.": "Limpe o conteúdo ou exclua a nota inteira.",
+    "Responsive, keyboard-accessible toolbar": "Acesso por teclado",
+    "The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.": "Use Tab para percorrer as ferramentas.",
+    "Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.": "Notas sem cadastro. Guarde uma cópia em TXT ou PDF.",
+    "Footer": "Rodapé",
+    "Terms of Service": "Termos de uso",
+    "Analytics preferences": "Preferências de análise",
+    "Action": "Ação",
+    "Collapse repeated spaces and tabs, and trim each line.": "Reduz espaços e tabulações e limpa as pontas.",
+    "Remove extra spaces": "Remover espaços extras",
+    "Join wrapped lines and keep paragraphs separated by a blank line.": "Une linhas e mantém os parágrafos separados.",
+    "Remove unnecessary line breaks": "Remover quebras de linha extras",
+    "Keep the first copy of each line. Capitalization matters.": "Mantém a primeira ocorrência e diferencia maiúsculas.",
+    "Remove duplicate lines": "Remover linhas duplicadas",
+    "Remove common menu, cookie and ad labels on separate lines.": "Filtra rótulos comuns de menus, cookies e anúncios em inglês.",
+    "Remove webpage clutter": "Limpar texto da web",
+    "Capitalize the start of lines and sentences. Keep existing capitals.": "Usa maiúsculas no início de linhas e frases.",
+    "Fix capitalization": "Corrigir maiúsculas",
+    "Check the matches before saving. Dates and numbers can look alike.": "Confira datas e números antes de salvar.",
+    "Extract information": "Extrair dados",
+    "Turn each item into a bullet point.": "Adiciona um marcador por item.",
+    "Organize into a list": "Criar lista",
+    "Extract": "Extrair",
+    "All matches": "Todos os resultados",
+    "Email addresses": "Endereços de e-mail",
+    "Web links": "Links da web",
+    "Dates": "Datas",
+    "Phone numbers": "Telefones",
+    "Split items at": "Separar por",
+    "Commas, semicolons and line breaks": "Vírgulas, ponto e vírgula e quebras de linha",
+    "Line breaks only": "Só quebras de linha",
+    "Preview": "Prévia",
+    "Cleanup preview": "Prévia das mudanças",
+    "Cancel": "Cancelar",
+    "Save as new note": "Salvar como nova nota",
+    "Count characters with or without spaces and track your character limit.": "Conte caracteres com e sem espaços e acompanhe o limite de texto.",
+    "Open file": "Abrir arquivo",
+    "Copy": "Copiar",
+    "Clear": "Limpar",
+    "Your text": "Seu texto",
+    "Type, paste or open a TXT or Markdown file…": "Digite, cole ou abra um TXT ou Markdown…",
+    "Text stays in this tab. No autosave.": "Texto só nesta aba. Sem salvamento automático.",
+    "Character limit": "Limite de caracteres",
+    "Optional": "Opcional",
+    "Without whitespace": "Sem espaços",
+    "Line breaks": "Quebras de linha",
+    "UTF-8 bytes": "Bytes UTF-8",
+    "UTF-16 units": "Unidades UTF-16",
+    "Turn plain text into a PDF with custom fonts, margins and paper sizes.": "Converta texto ou arquivos TXT em PDF. Escolha fonte, margens e papel.",
+    "PDF settings": "Opções de PDF",
+    "Paper size": "Papel",
+    "US Letter": "Carta (EUA)",
+    "Margins": "Margens",
+    "Standard": "Normal",
+    "Narrow": "Estreitas",
+    "Wide": "Largas",
+    "Text size": "Tamanho da fonte",
+    "File name": "Nome do arquivo",
+    "Image-based PDF. Text won’t be selectable.": "PDF de imagens. Texto não selecionável.",
+    "Count words, sentences and paragraphs as you type.": "Conte palavras, frases e parágrafos ao digitar e defina uma meta.",
+    "Word goal": "Meta de palavras",
+    "Sentences": "Frases",
+    "Paragraphs": "Parágrafos",
+    "Reading time": "Tempo de leitura",
+    "Speaking time": "Tempo de fala",
+    "Sort lists alphabetically or numerically and remove duplicates.": "Ordene listas por letras ou números e remova duplicatas.",
+    "Sort your list": "Ordenar lista",
+    "Order": "Ordem",
+    "A to Z": "De A a Z",
+    "Z to A": "De Z a A",
+    "Numbers ↑": "Números ↑",
+    "Numbers ↓": "Números ↓",
+    "Reverse lines": "Inverter linhas",
+    "Keep order": "Manter ordem",
+    "Case sensitive": "Diferenciar maiúsculas",
+    "Remove duplicates": "Remover duplicatas",
+    "Apply": "Aplicar",
+    "Restore original": "Restaurar original",
+    "One item per line. Blank lines and extra space at either end are removed.": "Um item por linha. Ignora linhas vazias e espaços nas pontas.",
+    "Switch between uppercase, lowercase, title case and other text styles.": "Converta texto para maiúsculas, minúsculas ou formato de título e frase.",
+    "Change case": "Alterar caixa",
+    "UPPERCASE": "MAIÚSCULAS",
+    "lowercase": "minúsculas",
+    "Sentence case": "Tipo frase",
+    "Title Case": "Tipo Título",
+    "aLtErNaTiNg CaSe": "Alternar",
+    "iNVERSE cASE": "Inverter",
+    "Estimate how long your text takes to read or speak aloud.": "Calcule o tempo de leitura, fala e apresentação com pausas.",
+    "Speed in words per minute": "Palavras por minuto",
+    "Reading": "Leitura",
+    "Speaking": "Fala",
+    "Pauses (sec)": "Pausas (s)",
+    "Speech": "Discurso",
+    "Presentation": "Apresentação",
+    "Minutes to words": "De minutos a palavras",
+    "Minutes": "Minutos",
+    "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "Remova espaços, quebras e linhas repetidas ou extraia dados do texto.",
+    "Apply changes": "Aplicar mudanças",
+    "Languages": "Idiomas",
+    "Last updated December 12, 2026": "Atualizado em 12 de dezembro de 2026",
+    "Google Privacy Policy": "Privacidade do Google",
+    "Character Counter Online": "Contador de caracteres",
+    "Text to PDF Converter": "Texto para PDF",
+    "Font": "Fonte",
+    "Sans serif": "Sem serifa",
+    "Monospace": "Monoespaçada",
+    "Free Word Counter": "Contador de palavras",
+    "Free Online Text Cleaner": "Limpador de texto",
+    "Clean up text": "Limpar texto"
+  },
+  "pages": {
+    "/": {
+      "title": "Bloco de notas online grátis com salvamento automático",
+      "description": "Escreva notas grátis sem cadastro. O navegador salva tudo automaticamente. Baixe em TXT ou PDF.",
+      "sections": [
+        [
+          "Como usar o bloco de notas",
+          "Use a primeira linha como título. Pressione Ctrl + Enter (⌘ + Enter no Mac) para criar outra nota. Fixe as importantes e pesquise pelo conteúdo."
+        ],
+        [
+          "Onde ficam minhas notas?",
+          "O IndexedDB salva as notas no perfil do navegador, sem sincronização. Se falhar, mantenha a aba aberta e copie ou baixe o texto. Baixe um TXT antes de limpar os dados ou fechar uma janela privada. Não há lixeira."
+        ],
+        [
+          "Quem pode ler minhas notas?",
+          "Proteja seu perfil. O link contém uma cópia que continua legível mesmo após excluir a nota. Para textos longos, envie um arquivo."
+        ]
+      ],
+      "faq": {
+        "title": "Perguntas frequentes",
+        "items": [
+          [
+            "Posso escrever sem internet?",
+            "Sim, com a aba aberta. Para recarregar o site, pode ser necessário reconectar."
+          ],
+          [
+            "Como transferir uma nota para outro dispositivo?",
+            "Baixe o TXT, transfira para o outro dispositivo e abra pelo ícone de pasta. Editar a cópia não altera o arquivo original."
+          ],
+          [
+            "Posso recuperar uma nota excluída?",
+            "Não pelo bloco. Procure uma cópia baixada ou um link compartilhado antes."
+          ]
+        ]
+      }
+    },
+    "/word-counter": {
+      "sections": [
+        [
+          "Como as palavras são contadas",
+          "Números contam, pontuação isolada não. Separe parágrafos com uma linha vazia. A 200 palavras por minuto, ler 600 leva 3 minutos. A 150 em voz alta, leva 4 sem pausas."
+        ]
+      ]
+    },
+    "/character-counter": {
+      "sections": [
+        [
+          "Por que os números variam?",
+          "Um emoji pode ocupar várias unidades UTF-16 e vários bytes UTF-8 mesmo parecendo um caractere. Informe o limite do formulário e confira se inclui espaços."
+        ]
+      ]
+    },
+    "/text-to-pdf": {
+      "sections": [
+        [
+          "Como converter TXT em PDF",
+          "Abra um TXT ou Markdown, confira o texto, ajuste o papel e baixe o PDF. Cada página é uma imagem. Guarde o TXT para editar ou buscar palavras."
+        ]
+      ]
+    },
+    "/alphabetizer/": {
+      "sections": [
+        [
+          "Por que 10 vem antes de 2?",
+          "A ordem alfabética compara primeiro 1 com 2. Escolha números crescentes para ordenar por valor. Para manter a primeira ocorrência, preserve a ordem e remova duplicatas."
+        ]
+      ]
+    },
+    "/case-converter/": {
+      "sections": [
+        [
+          "Qual formato usar em títulos?",
+          "O formato de título inicia cada palavra com maiúscula. O de frase deixa apenas a inicial da frase em maiúscula. Revise nomes e siglas. Restaure o original antes de digitar mais."
+        ]
+      ]
+    },
+    "/reading-time-calculator/": {
+      "sections": [
+        [
+          "Quantas palavras cabem em cinco minutos?",
+          "A 150 palavras por minuto cabem 750 palavras. Com 30 segundos de pausas sobram 675. Leia em voz alta por um minuto e use a contagem como velocidade de fala."
+        ]
+      ]
+    },
+    "/text-cleaner/": {
+      "sections": [
+        [
+          "Como limpar texto de um PDF?",
+          "Cole o texto e remova quebras extras. Linhas vazias separam parágrafos. Confira a prévia, aplique e remova espaços repetidos. Copie antes de fechar."
+        ]
+      ]
+    },
+    "/privacy": {
+      "heading": "Política de privacidade",
+      "description": "Como o Online Notepad trata notas e dados de visitas em onlinenotepad.click. Não é preciso ter conta.",
+      "sections": [
+        [
+          "Notas e arquivos",
+          "Rascunhos ficam no IndexedDB. Abrir TXT ou Markdown, importar, salvar automaticamente e baixar são operações locais do navegador, sem enviar conteúdo a um servidor de notas.",
+          "Exclua uma nota ou limpe os dados do site para apagar todas. Os arquivos baixados permanecem."
+        ],
+        [
+          "Links compartilhados",
+          "O texto fica após # na URL. O navegador não envia essa parte ao servidor na solicitação. Quem tiver o link completo pode ler. Pessoas e aplicativos podem guardar cópias."
+        ],
+        [
+          "Visitas e análise",
+          "Para exibir o site, a hospedagem recebe a página solicitada e o IP, que podem aparecer nos registros do servidor.",
+          "O Google Analytics é opcional. Só carrega com aceite e não inicia ao abrir uma nota compartilhada. Para analisar o uso pode usar cookies como _ga e processar páginas, navegador, dispositivo e interações.",
+          "Recusar mantém a análise desativada sem afetar notas ou salvamento automático. A escolha fica no navegador e pode ser alterada no rodapé. Revogar interrompe novas coletas e apaga cookies do Analytics do site, mas não dados já enviados."
+        ],
+        [
+          "Controles do navegador",
+          "Você pode bloquear ou limpar cookies e dados do site. Baixe antes as notas, pois também serão apagadas.",
+          "Podemos atualizar este documento. A versão vigente e sua data aparecerão aqui."
+        ]
+      ]
+    },
+    "/terms": {
+      "heading": "Termos de uso",
+      "description": "Ao usar o Online Notepad em onlinenotepad.click você aceita estes termos.",
+      "sections": [
+        [
+          "Uso do bloco",
+          "Escreva, salve e compartilhe texto simples grátis no navegador sem conta. Respeite a lei e os direitos de terceiros. Não compartilhe material ilegal nem interfira no serviço."
+        ],
+        [
+          "Propriedade e cópias",
+          "As notas continuam suas. Rascunhos locais podem ficar inacessíveis ao limpar dados, trocar de navegador ou dispositivo ou perder acesso. Guarde cópias TXT ou PDF."
+        ],
+        [
+          "Links compartilhados",
+          "Compartilhe apenas com permissão. O link contém uma cópia do momento da criação que qualquer pessoa com o link pode ler, salvar ou repassar. Editar ou excluir o original não altera a cópia."
+        ],
+        [
+          "Disponibilidade e responsabilidade",
+          "O serviço depende de disponibilidade. Podemos alterar ou retirar funções. Não garantimos acesso contínuo nem recuperação de notas. Direitos e recursos legais irrenunciáveis ficam preservados.",
+          "Podemos atualizar este documento. A versão vigente e sua data aparecerão aqui."
+        ]
+      ]
+    },
+    "/blog/how-to-edit-txt-files-online/": {
+      "heading": "Como abrir e editar arquivos TXT online grátis",
+      "description": "Edite TXT no celular ou computador e baixe uma cópia sem alterar o arquivo original.",
+      "sections": [
+        [
+          "Como editar arquivos TXT online",
+          "Salve o anexo no dispositivo. Abra o bloco e toque na pasta. Escolha um .txt ou .md para abrir uma nova nota. Edite e baixe como .txt. Renomeie e confira a cópia antes de enviar."
+        ],
+        [
+          "Problemas com o arquivo?",
+          "Se aparecerem símbolos estranhos, salve o original em UTF-8 no aplicativo de origem. Para DOCX, exporte texto simples no Word. Trocar a extensão não converte o arquivo. O salvamento local não altera o original."
+        ]
+      ]
+    },
+    "/distraction-free-writing/": {
+      "heading": "Como escrever sem distrações com o modo foco",
+      "description": "Oculte ferramentas e notas enquanto escreve um rascunho. Saiba quando voltar à barra lateral.",
+      "sections": [
+        [
+          "Tente um parágrafo",
+          "A lista de tarefas atrapalha ao escrever um e-mail? Comece pelo pedido. Por exemplo, peça mais uma semana para testar o pagamento em celulares antigos. Acrescente a saudação e confirme a data depois."
+        ],
+        [
+          "Como usar o modo foco",
+          "Abra ou crie uma nota. Escolha fonte e tamanho e clique nos quatro cantos ao lado de compartilhar. Contadores e estado continuam visíveis. Esc restaura as barras. Abas e notificações não mudam."
+        ]
+      ]
+    }
+  }
+}

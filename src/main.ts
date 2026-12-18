@@ -1,3 +1,4 @@
+import { t, quantity } from './i18n'
 import { setupCleanup } from './cleanup'
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
@@ -58,7 +59,7 @@ function renderEditor() {
   const text = editor.value
   const words = text.match(/\S+/gu)?.length ?? 0
   const characters = Array.from(text).length
-  count.textContent = words + (words === 1 ? ' word · ' : ' words · ') + characters + (characters === 1 ? ' character' : ' characters')
+  count.textContent = quantity(words, 'word') + ' · ' + quantity(characters, 'character')
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
 }
 
@@ -122,20 +123,20 @@ toolbar.share.addEventListener('click', async () => {
   const url = new URL(window.location.pathname, window.location.origin)
   url.hash = new URLSearchParams([[sharedNoteKey, editor.value]]).toString()
   if (url.href.length > maxShareUrlLength) {
-    showStatus('This note is too long to share as a link. Download a copy instead.')
+    showStatus(t('This note is too long to share as a link. Download a copy instead.'))
     return
   }
 
   try {
     await navigator.clipboard.writeText(url.href)
-    showStatus('Share link copied. Anyone with the link can read this copy.')
+    showStatus(t('Share link copied. Anyone with the link can read this copy.'))
   } catch {
-    window.prompt('Copy this link. Anyone with the link can read this copy.', url.href)
+    window.prompt(t('Copy this link. Anyone with the link can read this copy.'), url.href)
   }
 })
 
 toolbar.clear.addEventListener('click', () => {
-  if (!window.confirm('Clear the text in this note?')) return
+  if (!window.confirm(t('Clear the text in this note?'))) return
   toolbar.closeMenu()
   edit('')
   editor.focus()
@@ -144,10 +145,10 @@ toolbar.clear.addEventListener('click', () => {
 toolbar.remove.addEventListener('click', () => deleteNote(notes.active!.id))
 
 async function deleteNote(id: string) {
-  if (!window.confirm('Permanently delete this note?')) return
+  if (!window.confirm(t('Permanently delete this note?'))) return
   const result = await notes.remove(id)
   if (!result) {
-    showStatus('Could not delete this note. Check for changes in other tabs.')
+    showStatus(t('Could not delete this note. Check for changes in other tabs.'))
     return
   }
   sidebar.remove(result.id)
@@ -164,7 +165,7 @@ document.addEventListener('click', async event => {
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
   if (!link || link.target || link.origin !== location.origin || link.pathname === location.pathname) return
   event.preventDefault()
-  if (await notes.readyToLeave() || window.confirm('Some notes may be unsaved. Leave this page anyway?')) {
+  if (await notes.readyToLeave() || window.confirm(t('Some notes may be unsaved. Leave this page anyway?'))) {
     location.assign(link.href)
   }
 })
@@ -191,7 +192,7 @@ async function start() {
     const text = new URLSearchParams(window.location.hash.slice(1)).get(sharedNoteKey)
     if (!text) return
     if (notes.deleting) {
-      showStatus('Reload the link after deletion finishes to open the shared note.')
+      showStatus(t('Reload the link after deletion finishes to open the shared note.'))
       return
     }
     notes.flush()

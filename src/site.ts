@@ -29,3 +29,16 @@ theme.addEventListener('click', () => {
 })
 
 setupAnalytics(sharedNoteKey)
+
+const languages = document.querySelector<HTMLDetailsElement>('.languages')
+if (languages) {
+  document.addEventListener('click', event => {
+    if (!languages.contains(event.target as Node)) languages.open = false
+  })
+  languages.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      languages.open = false
+      languages.querySelector('summary')?.focus()
+    }
+  })
+}

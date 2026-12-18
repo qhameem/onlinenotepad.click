@@ -1,6 +1,7 @@
+import { t, quantity, locale } from './i18n'
 import type { Note } from './storage'
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', day: 'numeric' })
+const dateFormat = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' })
 type Action = (id: string) => void
 
 export function setupSidebar(select: Action, pin: Action, remove: Action) {
@@ -24,9 +25,9 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
     return items
   }
 
-  const pinned = group('Pinned')
-  const week = group('This week')
-  const earlier = group('Earlier')
+  const pinned = group(t('Pinned'))
+  const week = group(t('This week'))
+  const earlier = group(t('Earlier'))
 
   function setOpen(open: boolean) {
     toggle.setAttribute('aria-expanded', String(open))
@@ -42,9 +43,11 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
         <span class="note-date"></span>
       </button>
       <button class="pin"><svg aria-hidden="true"><use href="#icon-pin"/></svg></button>
-      <button class="trash" aria-label="Delete note" title="Delete note"><svg aria-hidden="true"><use href="#icon-trash"/></svg></button>`
+      <button class="trash"><svg aria-hidden="true"><use href="#icon-trash"/></svg></button>`
     const [button, pinButton, trash] = row.querySelectorAll('button')
     const [title, preview, date] = row.querySelectorAll('span')
+    trash.title = t('Delete note')
+    trash.setAttribute('aria-label', trash.title)
     button.onclick = () => select(id)
     pinButton.onclick = () => {
       pin(id)
@@ -60,7 +63,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
       items.parentElement!.hidden = !items.querySelector('li:not([hidden])')
     }
     empty.hidden = !!list.querySelector('li:not([hidden])')
-    empty.textContent = search.value.trim() ? 'No matching notes.' : 'Your first note appears here as you write.'
+    empty.textContent = search.value.trim() ? t('No matching notes.') : t('Your first note appears here as you write.')
   }
 
   function filter() {
@@ -99,18 +102,18 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
       rows.set(note.id, item)
       const text = note.text.trim()
       const first = text.split(/\r?\n/, 1)[0]
-      item.title.textContent = first.slice(0, 100) || 'New note'
-      const preview = text ? text.slice(first.length).trimStart().slice(0, 150) : 'Empty'
+      item.title.textContent = first.slice(0, 100) || t('New note')
+      const preview = text ? text.slice(first.length).trimStart().slice(0, 150) : t('Empty')
       item.preview.textContent = preview
       item.preview.hidden = !preview
       const words = text.match(/\S+/gu)?.length ?? 0
       const today = new Date()
       today.setHours(0, 0, 0, 0)
-      const date = note.updatedAt >= today.getTime() ? 'Today' : dateFormat.format(note.updatedAt)
-      item.date.textContent = date + ' · ' + words + (words === 1 ? ' word' : ' words')
-      item.searchable = text.toLowerCase() || 'new note'
+      const date = note.updatedAt >= today.getTime() ? t('Today') : dateFormat.format(note.updatedAt)
+      item.date.textContent = date + ' · ' + quantity(words, 'word')
+      item.searchable = text.toLowerCase() || t('New note').toLowerCase()
       item.row.hidden = !item.searchable.includes(search.value.trim().toLowerCase())
-      item.pinButton.title = note.pinned ? 'Unpin note' : 'Pin note'
+      item.pinButton.title = note.pinned ? t('Unpin note') : t('Pin note')
       item.pinButton.setAttribute('aria-label', item.pinButton.title)
       const monday = today.setDate(today.getDate() - (today.getDay() + 6) % 7)
       const target = note.pinned ? pinned : note.updatedAt >= monday ? week : earlier

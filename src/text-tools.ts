@@ -1,5 +1,6 @@
-const words = new Intl.Segmenter(undefined, { granularity: 'word' })
-const sentences = new Intl.Segmenter(undefined, { granularity: 'sentence' })
+import { t, locale } from './i18n'
+const words = new Intl.Segmenter(locale, { granularity: 'word' })
+const sentences = new Intl.Segmenter(locale, { granularity: 'sentence' })
 
 export function countWords(text: string) {
   let count = 0
@@ -43,7 +44,7 @@ export function sortLines(text: string, order: string, sensitive: boolean, uniqu
   if (order === 'keep') return lines
   const numeric = order === 'asc' || order === 'desc'
   const direction = order === 'desc' || order === 'za' ? -1 : 1
-  const collator = new Intl.Collator(undefined, {
+  const collator = new Intl.Collator(locale, {
     sensitivity: sensitive ? 'variant' : 'accent',
     caseFirst: 'upper',
     numeric,
@@ -61,5 +62,5 @@ export function sortLines(text: string, order: string, sensitive: boolean, uniqu
 
 export function duration(seconds: number) {
   const rounded = Math.ceil(seconds)
-  return Math.floor(rounded / 60) + ' min ' + rounded % 60 + ' sec'
+  return Math.floor(rounded / 60) + ' ' + t('min') + ' ' + rounded % 60 + ' ' + t('sec')
 }

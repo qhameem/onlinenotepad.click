@@ -1,3 +1,4 @@
+import { t } from './i18n'
 const clutter = /^(?:skip to (?:main )?content|open menu|menu|advertisements?|sponsored content|accept (?:all )?cookies|reject (?:all )?cookies|manage (?:cookie )?preferences|cookie settings|sign (?:in|up)|log in|subscribe(?: now| to our newsletter)?|share (?:this (?:post|article)|on (?:facebook|twitter|linkedin))|follow us|related (?:posts|articles)|read more|back to top|privacy policy|terms of (?:use|service)|©.*all rights reserved)[.!]?$/i
 const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)'
 const day = '\\d{1,2}(?:st|nd|rd|th)?'
@@ -74,8 +75,8 @@ export function setupCleanupPreview(root: HTMLElement, getInput: () => string) {
     preview.textContent = result
     apply.disabled = !result.trim() || result === input
     message.textContent = !input ? action.selectedOptions[0].dataset.hint!
-      : !result.trim() ? 'No text to keep. Try another option.'
-      : result === input ? 'No changes needed.' : action.selectedOptions[0].dataset.hint!
+      : !result.trim() ? t('No text to keep. Try another option.')
+      : result === input ? t('No changes needed.') : action.selectedOptions[0].dataset.hint!
     return result
   }
   return { refresh, apply, preview }
@@ -105,7 +106,7 @@ export function setupCleanup(editor: HTMLTextAreaElement, createNote: (text: str
       start = 0
       end = original.length
     }
-    apply.textContent = selected ? 'Replace selection' : 'Replace note'
+    apply.textContent = selected ? t('Replace selection') : t('Replace note')
     updatePreview()
     dialog.showModal()
   }

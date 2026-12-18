@@ -1,3 +1,4 @@
+import { t, quantity, unitLabel, locale } from './i18n'
 import './site'
 import { setupCleanupPreview } from './cleanup'
 import { convertCase, countWords, duration, sortLines } from './text-tools'
@@ -35,21 +36,21 @@ file.onchange = async () => {
   file.value = ''
   if (!selected) return
   if (!/\.(txt|md)$/i.test(selected.name)) {
-    feedback.textContent = 'Choose a TXT or Markdown file.'
+    feedback.textContent = t('Choose a .txt or .md file.')
     return
   }
   try {
     const text = await selected.text()
-    if (source.value && !confirm('Replace your current text with this file?')) return
+    if (source.value && !confirm(t('Replace your current text with this file?'))) return
     source.value = text
     if (tool === 'text-to-pdf') field('filename').value = selected.name.replace(/\.[^.]+$/, '')
     update()
   } catch {
-    feedback.textContent = 'Could not read this file.'
+    feedback.textContent = t('Could not read this file.')
   }
 }
 button('clear-text').onclick = () => {
-  if (!confirm('Clear all text?')) return
+  if (!confirm(t('Clear all text?'))) return
   source.value = ''
   update()
   source.focus()
@@ -57,10 +58,10 @@ button('clear-text').onclick = () => {
 button('copy-text').onclick = async () => {
   try {
     await navigator.clipboard.writeText(source.value)
-    feedback.textContent = 'Text copied.'
+    feedback.textContent = t('Text copied.')
   } catch {
     source.select()
-    feedback.textContent = 'Copy the selected text using your device’s copy command.'
+    feedback.textContent = t('Text selected. Use your copy shortcut.')
   }
 }
 update()
@@ -71,8 +72,8 @@ function setupCounter(words: boolean) {
   const remaining = document.querySelector<HTMLElement>('#remaining')!
   const total = document.querySelector<HTMLElement>('#total')!
   const stats = document.querySelectorAll('dd')
-  const segments = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-  const sentences = new Intl.Segmenter(undefined, { granularity: 'sentence' })
+  const segments = new Intl.Segmenter(locale, { granularity: 'grapheme' })
+  const sentences = new Intl.Segmenter(locale, { granularity: 'sentence' })
   let count = 0
 
   function compare() {
@@ -83,9 +84,9 @@ function setupCounter(words: boolean) {
     progress.max = limit
     progress.value = count
     const difference = limit - count
-    remaining.textContent = difference > 0 ? difference + ' remaining'
-      : difference === 0 ? (words ? 'Goal reached' : 'At limit')
-      : -difference + (words ? ' above goal' : ' over limit')
+    remaining.textContent = difference > 0 ? difference + ' ' + t('remaining')
+      : difference === 0 ? (words ? t('Goal reached') : t('At limit'))
+      : -difference + ' ' + (words ? t('above goal') : t('over limit'))
   }
 
   target.oninput = compare
@@ -109,8 +110,8 @@ function setupCounter(words: boolean) {
     const values = words ? [
       sentenceCount,
       text.trim().split(/\n\s*\n/).filter(Boolean).length,
-      Math.ceil(count / 200) + ' min',
-      Math.ceil(count / 150) + ' min',
+      Math.ceil(count / 200) + ' ' + t('min'),
+      Math.ceil(count / 150) + ' ' + t('min'),
     ] : [
       nonSpace, text.match(/\n/g)?.length ?? 0, new Blob([text]).size, text.length,
     ]
@@ -134,27 +135,27 @@ function setupPdf() {
       paper: field('paper').value, margin: Number(field('margin').value),
       font: field('font').value, fontSize: Number(field('size').value),
     }
-    const name = field('filename').value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '-') || 'document'
+    const name = field('filename').value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '-') || t('document')
     busy = true
     refresh()
-    save.textContent = 'Creating PDF…'
+    save.textContent = t('Creating PDF…')
     try {
       const { createNotePdf } = await import('./pdf')
       downloadFile(await createNotePdf(text, options), name + '.pdf')
     } catch {
-      feedback.textContent = 'Could not create the PDF. Try a shorter document or reload after copying your text.'
+      feedback.textContent = t('Could not create the PDF. Try a shorter document or reload after copying your text.')
     } finally {
       busy = false
-      save.textContent = 'Download PDF'
+      save.textContent = t('Download PDF')
       refresh()
     }
   }
   return refresh
 }
 
-function showCount(total: HTMLElement, count: number, unit: string) {
-  total.textContent = count.toLocaleString()
-  total.nextSibling!.textContent = ' ' + unit + (count === 1 ? '' : 's')
+function showCount(total: HTMLElement, count: number, unit: 'word' | 'character') {
+  total.textContent = count.toLocaleString(locale)
+  total.nextSibling!.textContent = ' ' + unitLabel(count, unit)
 }
 
 function setupTransform() {
@@ -166,16 +167,16 @@ function setupTransform() {
     restore.disabled = text === original
     feedback.textContent = message
   }
-  restore.onclick = () => display(original, 'Original text restored.')
+  restore.onclick = () => display(original, t('Original text restored.'))
   actions.forEach(action => {
     action.onclick = () => {
       const mode = action.dataset.case
       if (mode) {
-        display(convertCase(original, mode), 'Converted from the original text. Choose Copy to use it.')
+        display(convertCase(original, mode), t('Converted from the original text. Choose Copy to use it.'))
       } else {
         const checked = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!.checked
         const lines = sortLines(original, field('order').value, checked('sensitive'), checked('unique'))
-        display(lines.join('\n'), lines.length + (lines.length === 1 ? ' item' : ' items') + ' in the list.')
+        display(lines.join('\n'), lines.length + ' ' + (lines.length === 1 ? t('item in the list.') : t('items in the list.')))
       }
     }
   })
@@ -204,8 +205,8 @@ function setupTiming() {
     const available = Math.max(0, minutes * 60 - pauses)
     const budget = Math.floor(available * speak / 60 + 1e-9)
     output('budget', Number.isFinite(budget)
-      ? budget.toLocaleString() + (budget === 1 ? ' spoken word' : ' spoken words') + ' after pauses'
-      : 'Enter a valid speaking speed, pause length and time.')
+      ? quantity(budget, 'word') + ' ' + t('after pauses')
+      : t('Enter a valid speaking speed, pause length and time.'))
   }
   document.querySelector('.tool-panel')!.addEventListener('input', calculate)
   return () => {
@@ -224,7 +225,7 @@ function setupCleaner() {
   function display(text: string) {
     source.value = text
     restore.disabled = text === original
-    feedback.textContent = restore.disabled ? 'Original text restored.' : 'Changes applied. Copy the text or choose another action.'
+    feedback.textContent = restore.disabled ? t('Original text restored.') : t('Changes applied. Copy the text or choose another action.')
     refresh()
   }
 

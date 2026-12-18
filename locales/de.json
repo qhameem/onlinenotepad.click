@@ -1,0 +1,417 @@
+{
+  "language": "Deutsch",
+  "messages": {
+    "New note": "Neue Notiz",
+    "Download PDF": "PDF speichern",
+    "Delete note": "Notiz löschen",
+    "Replace note": "Notiz ersetzen",
+    "characters": "Zeichen",
+    "document": "Dokument",
+    "words": "Wörter",
+    "word": "Wort",
+    "character": "Zeichen",
+    "Autosave is on.": "Automatisches Speichern aktiv.",
+    "Local storage unavailable. Download your note to keep it.": "Lokaler Speicher fehlt. Notiz herunterladen.",
+    "This note changed in another tab. Download your copy to keep it.": "In anderem Tab geändert. Kopie herunterladen.",
+    "Could not delete this note.": "Löschen fehlgeschlagen.",
+    "Save failed. Download your note to keep it.": "Speichern fehlgeschlagen. Notiz herunterladen.",
+    "This note is too long to share as a link. Download a copy instead.": "Notiz zu lang für einen Link. Kopie herunterladen.",
+    "Share link copied. Anyone with the link can read this copy.": "Link kopiert. Alle mit dem Link können die Kopie lesen.",
+    "Copy this link. Anyone with the link can read this copy.": "Link kopieren. Alle mit dem Link können die Kopie lesen.",
+    "Clear the text in this note?": "Notiz leeren?",
+    "Permanently delete this note?": "Notiz endgültig löschen?",
+    "Could not delete this note. Check for changes in other tabs.": "Löschen fehlgeschlagen. Andere Tabs prüfen.",
+    "Some notes may be unsaved. Leave this page anyway?": "Eventuell ungespeicherte Notizen. Trotzdem verlassen?",
+    "Reload the link after deletion finishes to open the shared note.": "Link nach dem Löschen neu laden.",
+    "Pinned": "Angeheftet",
+    "This week": "Diese Woche",
+    "Earlier": "Früher",
+    "Today": "Heute",
+    "Empty": "Leer",
+    "No matching notes.": "Keine Treffer.",
+    "Your first note appears here as you write.": "Beim Schreiben erscheint hier deine Notiz.",
+    "Unpin note": "Notiz lösen",
+    "Pin note": "Notiz anheften",
+    "PDF download failed. Try again.": "PDF-Download fehlgeschlagen. Erneut versuchen.",
+    "Choose a .txt or .md file.": "TXT- oder MD-Datei wählen.",
+    "Could not read this file.": "Datei nicht lesbar.",
+    "Try opening the file again after deletion finishes.": "Nach dem Löschen erneut öffnen.",
+    "Text copied.": "Text kopiert.",
+    "Text selected. Use your copy shortcut.": "Text markiert. Tastenkürzel zum Kopieren nutzen.",
+    "No text to keep. Try another option.": "Kein Text. Andere Option wählen.",
+    "No changes needed.": "Keine Änderungen.",
+    "Replace selection": "Auswahl ersetzen",
+    "Replace your current text with this file?": "Text durch Datei ersetzen?",
+    "Clear all text?": "Gesamten Text leeren?",
+    "remaining": "übrig",
+    "Goal reached": "Ziel erreicht",
+    "At limit": "Limit erreicht",
+    "above goal": "über Ziel",
+    "over limit": "über Limit",
+    "Creating PDF…": "PDF wird erstellt…",
+    "Could not create the PDF. Try a shorter document or reload after copying your text.": "PDF-Fehler. Text kürzen oder kopieren und neu laden.",
+    "Original text restored.": "Original wiederhergestellt.",
+    "Converted from the original text. Choose Copy to use it.": "Text umgewandelt. Kopieren wählen.",
+    "Changes applied. Copy the text or choose another action.": "Änderungen angewendet. Kopieren oder weitere Aktion wählen.",
+    "item in the list.": "Eintrag.",
+    "items in the list.": "Einträge.",
+    "after pauses": "nach Pausen",
+    "Enter a valid speaking speed, pause length and time.": "Tempo, Pausen und Zeit prüfen.",
+    "Current choice: accepted.": "Analyse akzeptiert.",
+    "Current choice: rejected.": "Analyse abgelehnt.",
+    "min": "Min.",
+    "sec": "Sek."
+  },
+  "content": {
+    "Online Notepad": "Online-Notizblock",
+    "Dark mode": "Dunkelmodus",
+    "Optional analytics": "Optionale Analyse",
+    "We use Google Analytics to understand how people use the site. The notepad works either way.": "Google Analytics hilft uns, die Nutzung zu verstehen. Der Notizblock funktioniert auch bei Ablehnung.",
+    "Privacy Policy": "Datenschutzerklärung",
+    "Accept": "Akzeptieren",
+    "Reject": "Ablehnen",
+    "Notes": "Notizen",
+    "Search notes": "Notizen suchen",
+    "Your notes": "Deine Notizen",
+    "Saved in this browser only.": "Nur in diesem Browser.",
+    "Clearing site data deletes your notes.": "Beim Löschen der Websitedaten gehen die Notizen verloren.",
+    "Back up all notes": "Alle sichern",
+    "Open": "Öffnen",
+    "Copy all": "Alles kopieren",
+    "Print": "Drucken",
+    "Share as a link": "Link teilen",
+    "Focus mode": "Fokusmodus",
+    "Download": "Herunterladen",
+    "Download .txt": "TXT speichern",
+    "Clean Up": "Bereinigen",
+    "More tools": "Weitere Werkzeuge",
+    "Decrease text size": "Schrift verkleinern",
+    "Increase text size": "Schrift vergrößern",
+    "Clear note": "Notiz leeren",
+    "Writing font": "Schriftart",
+    "Serif": "Serifen",
+    "Sans": "Serifenlos",
+    "Mono": "Festbreite",
+    "Exit focus mode": "Fokusmodus beenden",
+    "Note": "Notiz",
+    "Start writing…": "Hier schreiben…",
+    "Loading draft…": "Wird geladen…",
+    "Writing tools": "Schreibwerkzeuge",
+    "Word Counter": "Wortzähler",
+    "Character Counter": "Zeichenzähler",
+    "Text to PDF": "Text in PDF",
+    "Case Converter": "Groß- und Kleinschreibung",
+    "Alphabetizer": "Alphabetisch sortieren",
+    "Reading Time Calculator": "Lesezeit berechnen",
+    "Text Cleaner": "Text bereinigen",
+    "Online Notepad Features": "Funktionen des Notizblocks",
+    "Quick and easy to use. Free, with no sign-up.": "Kostenlos ohne Anmeldung.",
+    "Free plain-text editor": "Texteditor",
+    "Jot down a quick thought or write a longer draft. Just open the page and start typing. No signup needed.": "Ideen und Entwürfe ohne Formatierung festhalten.",
+    "Multiple notes": "Mehrere Notizen",
+    "Keep your lists, ideas, and drafts in their own notes. The sidebar uses each note’s first line as its title.": "Listen und Projekte in der Seitenleiste trennen.",
+    "Local autosave": "Automatisch lokal speichern",
+    "Your notes save in this browser as you type. When you come back, the notepad opens your most recent note.": "Im selben Browser weiterschreiben.",
+    "Save status": "Speicherstatus",
+    "Check the status to see if autosave is on. It also lets you know if a save failed or the note changed in another tab.": "Unten prüfen, ob Änderungen gespeichert wurden.",
+    "Click the search icon and type a word you remember. The sidebar shows notes with that word in the title or text.": "Liste nach einem Wort filtern.",
+    "Open files": "Dateien öffnen",
+    "Open a TXT or Markdown file in a new note.": "TXT oder Markdown als neue Notiz öffnen.",
+    "How to edit TXT files online": "TXT-Dateien online bearbeiten",
+    "Download notes": "Notizen herunterladen",
+    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "TXT oder PDF auf dem Gerät sichern.",
+    "Copy the whole note with one click, then paste it into an email, a message, or another app.": "Den ganzen Text mit einem Klick kopieren.",
+    "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "Leerzeichen und doppelte Zeilen prüfen mit",
+    "before you apply them.": "vor dem Speichern.",
+    "Open your browser’s print window with just the note text. You can preview the pages before you print.": "Nur den Notiztext drucken.",
+    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "Alle mit dem Link können die Kopie lesen.",
+    "Hide the toolbar and sidebar while keeping your counts and save status in view.": "Leisten ausblenden und Zähler im Blick behalten.",
+    "How Focus mode works": "Ungestört schreiben",
+    "Live word and character counts": "Live-Zähler",
+    "See how many words and characters are in your note. Both counts update as you type.": "Wörter und Zeichen beim Schreiben zählen.",
+    "Font controls": "Schrift einstellen",
+    "Make the text bigger or smaller. Choose a serif, sans serif, or fixed-width font.": "Schriftart und Größe wählen.",
+    "Light and dark modes": "Hell oder dunkel",
+    "Switch between a light and dark background, whichever is easier on your eyes.": "Hintergrund oben umschalten.",
+    "Clear or delete notes": "Leeren oder löschen",
+    "Clear the text to start over, or delete the whole note. The notepad asks you to confirm either action.": "Text entfernen oder ganze Notiz löschen.",
+    "Responsive, keyboard-accessible toolbar": "Tastaturbedienung",
+    "The toolbar fits smaller screens. Hover over an icon or use Tab to see what it does.": "Mit Tab zwischen Werkzeugen wechseln.",
+    "Write and manage plain-text notes without an account. Notes save automatically in this browser. Download a TXT or PDF copy to keep outside the browser.": "Notizen ohne Konto erstellen und als TXT oder PDF sichern.",
+    "Footer": "Fußzeile",
+    "Terms of Service": "Nutzungsbedingungen",
+    "Analytics preferences": "Analyseeinstellungen",
+    "Action": "Aktion",
+    "Collapse repeated spaces and tabs, and trim each line.": "Mehrfache Leerzeichen, Tabs und Randabstände entfernen.",
+    "Remove extra spaces": "Überflüssige Leerzeichen entfernen",
+    "Join wrapped lines and keep paragraphs separated by a blank line.": "Zeilen verbinden und Absätze beibehalten.",
+    "Remove unnecessary line breaks": "Unnötige Umbrüche entfernen",
+    "Keep the first copy of each line. Capitalization matters.": "Erste Zeile behalten, Großschreibung beachten.",
+    "Remove duplicate lines": "Doppelte Zeilen entfernen",
+    "Remove common menu, cookie and ad labels on separate lines.": "Gängige englische Menü-, Cookie- und Werbehinweise filtern.",
+    "Remove webpage clutter": "Webtext bereinigen",
+    "Capitalize the start of lines and sentences. Keep existing capitals.": "Zeilen und Sätze groß beginnen.",
+    "Fix capitalization": "Großschreibung korrigieren",
+    "Check the matches before saving. Dates and numbers can look alike.": "Daten und Nummern vor dem Speichern prüfen.",
+    "Extract information": "Daten extrahieren",
+    "Turn each item into a bullet point.": "Jeden Eintrag mit Aufzählungszeichen versehen.",
+    "Organize into a list": "Liste erstellen",
+    "Extract": "Extrahieren",
+    "All matches": "Alle Treffer",
+    "Email addresses": "E-Mail-Adressen",
+    "Web links": "Weblinks",
+    "Dates": "Datumsangaben",
+    "Phone numbers": "Telefonnummern",
+    "Split items at": "Trennen bei",
+    "Commas, semicolons and line breaks": "Kommas, Semikolons und Umbrüchen",
+    "Line breaks only": "Nur Umbrüche",
+    "Preview": "Vorschau",
+    "Cleanup preview": "Änderungsvorschau",
+    "Cancel": "Abbrechen",
+    "Save as new note": "Als neue Notiz speichern",
+    "Count characters with or without spaces and track your character limit.": "Zeichen mit und ohne Leerzeichen zählen und das Zeichenlimit prüfen.",
+    "Open file": "Datei öffnen",
+    "Copy": "Kopieren",
+    "Clear": "Leeren",
+    "Your text": "Dein Text",
+    "Type, paste or open a TXT or Markdown file…": "Text eingeben, einfügen oder TXT bzw. Markdown öffnen…",
+    "Text stays in this tab. No autosave.": "Nur in diesem Tab. Keine automatische Speicherung.",
+    "Character limit": "Zeichenlimit",
+    "Optional": "Optional",
+    "Without whitespace": "Ohne Leerzeichen",
+    "Line breaks": "Zeilenumbrüche",
+    "UTF-8 bytes": "UTF-8-Bytes",
+    "UTF-16 units": "UTF-16-Einheiten",
+    "Turn plain text into a PDF with custom fonts, margins and paper sizes.": "Text oder TXT-Dateien in PDF umwandeln. Schrift, Ränder und Papierformat wählen.",
+    "PDF settings": "PDF-Einstellungen",
+    "Paper size": "Papierformat",
+    "US Letter": "US-Brief",
+    "Margins": "Ränder",
+    "Standard": "Standard",
+    "Narrow": "Schmal",
+    "Wide": "Breit",
+    "Text size": "Schriftgröße",
+    "File name": "Dateiname",
+    "Image-based PDF. Text won’t be selectable.": "Bild-PDF ohne auswählbaren Text.",
+    "Count words, sentences and paragraphs as you type.": "Wörter, Sätze und Absätze beim Schreiben zählen und ein Wortziel setzen.",
+    "Word goal": "Wortziel",
+    "Sentences": "Sätze",
+    "Paragraphs": "Absätze",
+    "Reading time": "Lesezeit",
+    "Speaking time": "Redezeit",
+    "Sort lists alphabetically or numerically and remove duplicates.": "Listen alphabetisch oder numerisch sortieren und Duplikate entfernen.",
+    "Sort your list": "Liste sortieren",
+    "Order": "Reihenfolge",
+    "A to Z": "A bis Z",
+    "Z to A": "Z bis A",
+    "Numbers ↑": "Zahlen ↑",
+    "Numbers ↓": "Zahlen ↓",
+    "Reverse lines": "Zeilen umkehren",
+    "Keep order": "Reihenfolge behalten",
+    "Case sensitive": "Großschreibung beachten",
+    "Remove duplicates": "Duplikate entfernen",
+    "Apply": "Anwenden",
+    "Restore original": "Original wiederherstellen",
+    "One item per line. Blank lines and extra space at either end are removed.": "Ein Eintrag pro Zeile. Leerzeilen und äußere Leerzeichen werden ignoriert.",
+    "Switch between uppercase, lowercase, title case and other text styles.": "Text in Groß- oder Kleinbuchstaben umwandeln oder Wort- und Satzanfänge großschreiben.",
+    "Change case": "Schreibweise ändern",
+    "UPPERCASE": "GROSSBUCHSTABEN",
+    "lowercase": "kleinbuchstaben",
+    "Sentence case": "Satzanfänge",
+    "Title Case": "Wortanfänge",
+    "aLtErNaTiNg CaSe": "Abwechselnd",
+    "iNVERSE cASE": "Umkehren",
+    "Estimate how long your text takes to read or speak aloud.": "Lesezeit, Redezeit und Präsentationsdauer mit Pausen berechnen.",
+    "Speed in words per minute": "Wörter pro Minute",
+    "Reading": "Lesen",
+    "Speaking": "Sprechen",
+    "Pauses (sec)": "Pausen (s)",
+    "Speech": "Rede",
+    "Presentation": "Präsentation",
+    "Minutes to words": "Minuten in Wörter",
+    "Minutes": "Minuten",
+    "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "Leerzeichen, Umbrüche und doppelte Zeilen entfernen oder Daten extrahieren.",
+    "Apply changes": "Änderungen übernehmen",
+    "Languages": "Sprachen",
+    "Last updated December 12, 2026": "Stand 12. Dezember 2026",
+    "Google Privacy Policy": "Google-Datenschutz",
+    "Character Counter Online": "Zeichenzähler",
+    "Text to PDF Converter": "Text in PDF",
+    "Font": "Schriftart",
+    "Sans serif": "Serifenlos",
+    "Monospace": "Festbreite",
+    "Free Word Counter": "Wortzähler",
+    "Free Online Text Cleaner": "Text bereinigen",
+    "Clean up text": "Bereinigen"
+  },
+  "pages": {
+    "/": {
+      "title": "Online-Notizblock – kostenlos mit automatischer Speicherung",
+      "description": "Kostenlos und ohne Anmeldung Notizen schreiben, automatisch im Browser speichern und als TXT oder PDF herunterladen.",
+      "sections": [
+        [
+          "So funktioniert der Notizblock",
+          "Die erste Zeile dient als Titel. Mit Strg + Enter (Mac: ⌘ + Enter) entsteht eine neue Notiz. Wichtige Notizen oben anheften und im Text nach Stichwörtern suchen."
+        ],
+        [
+          "Wo sind meine Notizen gespeichert?",
+          "IndexedDB speichert Notizen im Browserprofil ohne Synchronisierung. Bei Speicherfehlern den Tab offen lassen und den Text kopieren oder herunterladen. Vor dem Löschen der Daten oder Schließen privater Fenster eine TXT sichern. Es gibt keinen Papierkorb."
+        ],
+        [
+          "Wer kann meine Notizen lesen?",
+          "Browserprofil schützen. Der Link enthält eine Kopie, die nach dem Löschen lesbar bleibt. Lange Texte als Datei senden."
+        ]
+      ],
+      "faq": {
+        "title": "Häufige Fragen",
+        "items": [
+          [
+            "Kann ich offline weiterschreiben?",
+            "Ja, im offenen Tab. Zum Neuladen kann eine Internetverbindung nötig sein."
+          ],
+          [
+            "Wie übertrage ich eine Notiz auf ein anderes Gerät?",
+            "TXT herunterladen, auf das andere Gerät übertragen und über das Ordnersymbol öffnen. Änderungen an der Kopie lassen das Original unverändert."
+          ],
+          [
+            "Kann ich eine gelöschte Notiz wiederherstellen?",
+            "Im Notizblock ist das nicht möglich. Prüfe Downloads oder einen zuvor geteilten Link."
+          ]
+        ]
+      }
+    },
+    "/word-counter": {
+      "sections": [
+        [
+          "Wie werden Wörter gezählt?",
+          "Zahlen zählen mit, einzelne Satzzeichen nicht. Absätze mit einer Leerzeile trennen. 600 Wörter dauern bei 200 Wörtern pro Minute 3 Minuten, laut bei 150 Wörtern pro Minute ohne Pausen 4 Minuten."
+        ]
+      ]
+    },
+    "/character-counter": {
+      "sections": [
+        [
+          "Warum unterscheiden sich die Zahlen?",
+          "Ein sichtbares Emoji kann mehrere UTF-16-Einheiten und UTF-8-Bytes belegen. Formularlimit eingeben und prüfen, ob Leerzeichen mitzählen."
+        ]
+      ]
+    },
+    "/text-to-pdf": {
+      "sections": [
+        [
+          "TXT in PDF umwandeln",
+          "TXT oder Markdown öffnen, Inhalt prüfen, Papier einstellen und PDF herunterladen. Jede Seite ist ein Bild. Zum Bearbeiten und Durchsuchen die TXT behalten."
+        ]
+      ]
+    },
+    "/alphabetizer/": {
+      "sections": [
+        [
+          "Warum steht 10 vor 2?",
+          "Alphabetisch werden zuerst 1 und 2 verglichen. Für Zahlenwerte aufsteigend sortieren. Um den ersten Eintrag zu behalten, Reihenfolge beibehalten und Duplikate entfernen."
+        ]
+      ]
+    },
+    "/case-converter/": {
+      "sections": [
+        [
+          "Welche Schreibweise für Überschriften?",
+          "Der Titelmodus schreibt jeden Wortanfang groß, der Satzmodus nur Satzanfänge. Nomen, Namen und Kürzel prüfen. Vor weiterer Eingabe das Original wiederherstellen."
+        ]
+      ]
+    },
+    "/reading-time-calculator/": {
+      "sections": [
+        [
+          "Wie viele Wörter passen in fünf Minuten?",
+          "Bei 150 Wörtern pro Minute sind es 750 Wörter, mit 30 Sekunden Pause noch 675. Eine Minute laut lesen und die Wortzahl als Sprechtempo eintragen."
+        ]
+      ]
+    },
+    "/text-cleaner/": {
+      "sections": [
+        [
+          "Text aus einem PDF bereinigen",
+          "Text einfügen und unnötige Umbrüche entfernen. Leerzeilen trennen Absätze. Vorschau prüfen, anwenden und mehrfache Leerzeichen entfernen. Vor dem Schließen kopieren."
+        ]
+      ]
+    },
+    "/privacy": {
+      "heading": "Datenschutzerklärung",
+      "description": "So verarbeitet Online Notepad Notizen und Besuchsdaten auf onlinenotepad.click. Ein Konto ist nicht nötig.",
+      "sections": [
+        [
+          "Notizen und Dateien",
+          "Entwürfe liegen in IndexedDB. TXT und Markdown öffnen, importieren, automatisch speichern und herunterladen erfolgt im Browser ohne Übertragung der Inhalte an einen Notizserver.",
+          "Einzelne Notizen löschen oder alle durch Löschen der Websitedaten entfernen. Downloads bleiben erhalten."
+        ],
+        [
+          "Geteilte Links",
+          "Der Text steht hinter # in der URL. Dieser Teil wird beim Seitenaufruf nicht an den Server gesendet. Alle mit dem vollständigen Link können mitlesen. Personen und Apps können Kopien behalten."
+        ],
+        [
+          "Besuche und Analyse",
+          "Zum Ausliefern der Seite erhält der Hoster unter anderem Seite und IP-Adresse. Diese können in Serverprotokollen stehen.",
+          "Google Analytics startet nur mit Zustimmung und nicht beim Öffnen geteilter Notizen. Zur Nutzungsanalyse kann es Cookies wie _ga verwenden und besuchte Seiten, Browser, Gerät und Interaktionen verarbeiten.",
+          "Ablehnen deaktiviert die Analyse ohne Folgen für Notizen oder automatisches Speichern. Die Wahl bleibt im Browser und ist unten änderbar. Ein Widerruf stoppt weitere Erfassung und löscht Analytics-Cookies der Website, aber keine bereits übermittelten Daten."
+        ],
+        [
+          "Browsereinstellungen",
+          "Cookies und Websitedaten lassen sich sperren oder löschen. Vor dem Löschen Notizen herunterladen, da diese ebenfalls gelöscht werden.",
+          "Änderungen sind möglich. Die gültige Fassung und ihr Datum stehen hier."
+        ]
+      ]
+    },
+    "/terms": {
+      "heading": "Nutzungsbedingungen",
+      "description": "Mit der Nutzung von Online Notepad auf onlinenotepad.click akzeptierst du diese Bedingungen.",
+      "sections": [
+        [
+          "Nutzung",
+          "Im Browser kostenlos ohne Konto Klartext schreiben, speichern und teilen. Gesetze und Rechte anderer achten. Keine rechtswidrigen Inhalte teilen oder den Dienst stören."
+        ],
+        [
+          "Eigentum und Sicherungen",
+          "Deine Notizen gehören dir. Lokale Entwürfe können nach Datenlöschung, Browser- oder Gerätewechsel oder Zugriffsverlust unerreichbar sein. Kopien als TXT oder PDF sichern."
+        ],
+        [
+          "Geteilte Links",
+          "Nur mit Erlaubnis teilen. Der Link enthält eine Kopie vom Erstellungszeitpunkt. Alle mit Link können sie lesen, speichern oder weitergeben. Bearbeiten oder Löschen des Originals ändert sie nicht."
+        ],
+        [
+          "Verfügbarkeit und Verantwortung",
+          "Dienst nach Verfügbarkeit. Funktionen können geändert oder eingestellt werden. Ununterbrochener Zugang und Wiederherstellung sind nicht garantiert. Unverzichtbare gesetzliche Rechte und Rechtsbehelfe bleiben unberührt.",
+          "Änderungen sind möglich. Die gültige Fassung und ihr Datum stehen hier."
+        ]
+      ]
+    },
+    "/blog/how-to-edit-txt-files-online/": {
+      "heading": "TXT-Dateien kostenlos online öffnen und bearbeiten",
+      "description": "TXT am Handy oder Computer bearbeiten und eine Kopie herunterladen, ohne das Original zu ändern.",
+      "sections": [
+        [
+          "TXT-Dateien online bearbeiten",
+          "Anhang speichern. Im Notizblock auf den Ordner klicken und eine .txt oder .md als neue Notiz öffnen. Bearbeiten und als .txt herunterladen. Kopie umbenennen und vor dem Senden prüfen."
+        ],
+        [
+          "Probleme mit der Datei?",
+          "Bei falschen Zeichen die Datei im ursprünglichen Programm als UTF-8 speichern. DOCX in Word als Klartext exportieren. Umbenennen reicht nicht. Lokales Speichern verändert das Original nicht."
+        ]
+      ]
+    },
+    "/distraction-free-writing/": {
+      "heading": "Ungestört schreiben im Fokusmodus",
+      "description": "Beim Entwerfen Werkzeuge und Notizen ausblenden und die Seitenleiste bei Bedarf wieder einblenden.",
+      "sections": [
+        [
+          "Einen Absatz ausprobieren",
+          "Lenkt die Aufgabenliste beim Schreiben einer Mail ab? Zuerst die Bitte formulieren, etwa um eine weitere Woche für Zahlungstests auf älteren Handys. Anrede ergänzen und Termin später prüfen."
+        ],
+        [
+          "Ungestört schreiben",
+          "Notiz öffnen oder erstellen. Schrift wählen und neben Teilen auf die vier Ecken klicken. Zähler und Status bleiben sichtbar. Esc bringt die Leisten zurück. Tabs und Benachrichtigungen bleiben unverändert."
+        ]
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { t } from './i18n'
 export function downloadFile(file: Blob, filename: string) {
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
@@ -58,7 +59,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
       const { createNotePdf } = await import('./pdf')
       downloadFile(await createNotePdf(text), 'note.pdf')
     } catch {
-      announce('PDF download failed. Try again.')
+      announce(t('PDF download failed. Try again.'))
     } finally {
       exportingPdf = false
       downloadPdf.disabled = !editor.value
@@ -108,7 +109,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     fileInput.value = ''
     if (!file || open.disabled) return
     if (!/\.(txt|md)$/i.test(file.name)) {
-      announce('Choose a .txt or .md file.')
+      announce(t('Choose a .txt or .md file.'))
       return
     }
 
@@ -117,7 +118,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     try {
       text = await file.text()
     } catch {
-      announce('Could not read this file.')
+      announce(t('Could not read this file.'))
       return
     } finally {
       openingFile = false
@@ -125,7 +126,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     }
 
     if (open.disabled) {
-      announce('Try opening the file again after deletion finishes.')
+      announce(t('Try opening the file again after deletion finishes.'))
       return
     }
     openNote(text.replace(/\r\n?/g, '\n'))
@@ -134,11 +135,11 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(editor.value)
-      announce('Text copied.')
+      announce(t('Text copied.'))
     } catch {
       editor.focus()
       editor.select()
-      announce('Text selected. Use your copy shortcut.')
+      announce(t('Text selected. Use your copy shortcut.'))
     }
   })
   window.addEventListener('beforeprint', () => {
