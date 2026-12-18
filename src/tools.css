@@ -1,7 +1,10 @@
 .tool-page { display: flex; flex-direction: column; min-height: 100svh; }
 .tool-page main { flex: 1; min-height: 0; }
-.tool-page h1, .tool-layout { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
-.tool-page h1 { margin-block: 1.25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.tool-heading, .tool-layout { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+.tool-heading { display: flex; align-items: baseline; gap: 1.25rem; margin-block: 1.25rem; }
+.tool-heading p { color: #706e68; font-size: .875rem; }
+[data-dark] .tool-heading p { color: #d1cec6; }
+.tool-heading h1 { flex: none; font-size: clamp(1.5rem, 3vw, 2rem); }
 .tool-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 19rem;
@@ -33,6 +36,8 @@
 .tool-page .note-guide section { border: none; }
 .tool-page p + h2 { margin-top: 1.5rem; }
 @media (max-width: 45rem) {
+  .tool-heading { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .tool-heading h1 { line-height: 1.2; }
   .tool-layout { grid-template-columns: minmax(0, 1fr); }
   #source { min-height: 12rem; height: 30svh; flex: auto; }
   .tool-actions { padding: .5rem; font-size: .875rem; }

@@ -9,9 +9,13 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const brandTag = filename === resolve('index.html') ? 'h1' : 'div'
-        return html.replace(/<!-- site-(header|analytics-settings|guide|tool-editor|tool-links|footer|icons) -->/g, (_, name) => {
+        return html.replace(/<!-- site-(header|analytics-settings|guide|tool-heading|tool-editor|tool-links|footer|icons)(?:: ([^|]+) \| (.+?))? -->/g, (_, name, title, description) => {
           const partial = new URL(`./src/partials/${name}.html`, import.meta.url)
-          return readFileSync(partial, 'utf8').trimEnd().replaceAll('BRAND_TAG', brandTag)
+          const template = readFileSync(partial, 'utf8').trimEnd()
+          if (name === 'tool-heading') {
+            return template.replace('{{title}}', () => title).replace('{{description}}', () => description)
+          }
+          return template.replaceAll('BRAND_TAG', brandTag)
         })
       },
     },
