@@ -1,0 +1,29 @@
+        <label>Action
+          <select id="cleanup-action">
+            <option value="spaces" data-hint="Collapse repeated spaces and tabs, and trim each line.">Remove extra spaces</option>
+            <option value="breaks" data-hint="Join wrapped lines and keep paragraphs separated by a blank line.">Remove unnecessary line breaks</option>
+            <option value="duplicates" data-hint="Keep the first copy of each line. Capitalization matters.">Remove duplicate lines</option>
+            <option value="web" data-hint="Remove common menu, cookie and ad labels on separate lines.">Remove webpage clutter</option>
+            <option value="caps" data-hint="Capitalize the start of lines and sentences. Keep existing capitals.">Fix capitalization</option>
+            <option value="extract" data-hint="Check the matches before saving. Dates and numbers can look alike.">Extract information</option>
+            <option value="list" data-hint="Turn each item into a bullet point.">Organize into a list</option>
+          </select>
+        </label>
+        <label hidden>Extract
+          <select id="extract-type">
+            <option value="all">All matches</option>
+            <option value="email">Email addresses</option>
+            <option value="url">Web links</option>
+            <option value="date">Dates</option>
+            <option value="phone">Phone numbers</option>
+          </select>
+        </label>
+        <label hidden>Split items at
+          <select id="list-separator">
+            <option value="mixed">Commas, semicolons and line breaks</option>
+            <option value="lines">Line breaks only</option>
+          </select>
+        </label>
+        <p role="status"></p>
+        <strong>Preview</strong>
+        <pre tabindex="0" aria-label="Cleanup preview"></pre>

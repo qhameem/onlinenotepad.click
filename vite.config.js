@@ -9,7 +9,7 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const brandTag = filename === resolve('index.html') ? 'h1' : 'div'
-        return html.replace(/<!-- site-(header|analytics-settings|guide|tool-heading|tool-editor|tool-links|footer|icons)(?:: ([^|]+) \| (.+?))? -->/g, (_, name, title, description) => {
+        return html.replace(/<!-- site-(header|analytics-settings|guide|cleanup-preview|tool-heading|tool-editor|tool-links|footer|icons)(?:: ([^|]+) \| (.+?))? -->/g, (_, name, title, description) => {
           const partial = new URL(`./src/partials/${name}.html`, import.meta.url)
           const template = readFileSync(partial, 'utf8').trimEnd()
           if (name === 'tool-heading') {
@@ -24,7 +24,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         'index.html', 'terms.html', 'privacy.html', 'word-counter.html', 'character-counter.html', 'text-to-pdf.html',
-        'case-converter/index.html', 'alphabetizer/index.html', 'reading-time-calculator/index.html',
+        'text-cleaner/index.html', 'case-converter/index.html', 'alphabetizer/index.html', 'reading-time-calculator/index.html',
         ...readdirSync('blog', { withFileTypes: true })
           .filter(entry => entry.isDirectory())
           .map(entry => `blog/${entry.name}/index.html`),

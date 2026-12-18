@@ -56,3 +56,20 @@
 .tool-panel small { color: var(--muted); }
 .tool-panel output { font-weight: 600; }
 .tool-panel input:invalid { border-color: var(--focus); }
+
+.cleaner-panel { min-width: 0; }
+.cleaner-panel label { display: grid; gap: .3rem; font-size: .875rem; }
+.cleaner-panel select { width: 100%; font-size: 1rem; }
+.cleaner-panel p { color: var(--muted); font-size: .875rem; }
+.cleaner-panel pre {
+  margin: -.4rem 0 0;
+  padding: .75rem;
+  height: 9rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1rem/1.55 Georgia, serif;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}

@@ -59,31 +59,41 @@ function clean(text: string, action: string, option: string) {
   }
 }
 
+export function setupCleanupPreview(root: HTMLElement, getInput: () => string) {
+  const action = root.querySelector<HTMLSelectElement>('#cleanup-action')!
+  const extractType = root.querySelector<HTMLSelectElement>('#extract-type')!
+  const separator = root.querySelector<HTMLSelectElement>('#list-separator')!
+  const preview = root.querySelector('pre')!
+  const message = root.querySelector<HTMLElement>('[role=status]')!
+  const apply = root.querySelector<HTMLButtonElement>('#apply-cleanup')!
+  function refresh() {
+    extractType.closest('label')!.hidden = action.value !== 'extract'
+    separator.closest('label')!.hidden = action.value !== 'list'
+    const input = getInput()
+    const result = clean(input, action.value, action.value === 'list' ? separator.value : extractType.value)
+    preview.textContent = result
+    apply.disabled = !result.trim() || result === input
+    message.textContent = !input ? action.selectedOptions[0].dataset.hint!
+      : !result.trim() ? 'No text to keep. Try another option.'
+      : result === input ? 'No changes needed.' : action.selectedOptions[0].dataset.hint!
+    return result
+  }
+  return { refresh, apply, preview }
+}
+
 export function setupCleanup(editor: HTMLTextAreaElement, createNote: (text: string) => void, commit: () => void) {
   const trigger = document.querySelector<HTMLButtonElement>('#cleanup')!
   const dialog = document.querySelector<HTMLDialogElement>('#cleanup-dialog')!
-  const action = dialog.querySelector<HTMLSelectElement>('#cleanup-action')!
-  const extractType = dialog.querySelector<HTMLSelectElement>('#extract-type')!
-  const separator = dialog.querySelector<HTMLSelectElement>('#list-separator')!
-  const preview = dialog.querySelector('pre')!
-  const message = dialog.querySelector<HTMLElement>('[role=status]')!
-  const apply = dialog.querySelector<HTMLButtonElement>('#apply-cleanup')!
   const save = dialog.querySelector<HTMLButtonElement>('#new-cleanup')!
   let start = 0
   let end = 0
   let original = ''
   let result = ''
 
-  function refresh() {
-    extractType.closest('label')!.hidden = action.value !== 'extract'
-    separator.closest('label')!.hidden = action.value !== 'list'
-    const input = original.slice(start, end)
-    result = clean(input, action.value, action.value === 'list' ? separator.value : extractType.value)
-    preview.textContent = result
-    apply.disabled = !result.trim() || result === input
+  const { refresh, apply, preview } = setupCleanupPreview(dialog, () => original.slice(start, end))
+  function updatePreview() {
+    result = refresh()
     save.disabled = !result.trim()
-    message.textContent = !result.trim() ? 'No text to keep. Try another option.'
-      : result === input ? 'No changes needed.' : action.selectedOptions[0].dataset.hint!
   }
 
   trigger.onclick = () => {
@@ -96,10 +106,10 @@ export function setupCleanup(editor: HTMLTextAreaElement, createNote: (text: str
       end = original.length
     }
     apply.textContent = selected ? 'Replace selection' : 'Replace note'
-    refresh()
+    updatePreview()
     dialog.showModal()
   }
-  dialog.onchange = refresh
+  dialog.onchange = updatePreview
   dialog.onkeydown = e => e.stopPropagation()
   dialog.onclose = () => {
     preview.textContent = result = original = ''

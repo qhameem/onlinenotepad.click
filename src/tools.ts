@@ -1,4 +1,5 @@
 import './site'
+import { setupCleanupPreview } from './cleanup'
 import { convertCase, countWords, duration, sortLines } from './text-tools'
 import './tools.css'
 import { downloadFile } from './toolbar'
@@ -12,6 +13,7 @@ const file = document.querySelector<HTMLInputElement>('#source-file')!
 const tool = document.body.dataset.tool
 const setups: Record<string, () => () => void> = {
   'text-to-pdf': setupPdf,
+  'text-cleaner': setupCleaner,
   'word-counter': () => setupCounter(true),
   'character-counter': () => setupCounter(false),
   'reading-time-calculator': setupTiming,
@@ -210,5 +212,28 @@ function setupTiming() {
     count = countWords(source.value)
     showCount(total, count, 'word')
     calculate()
+  }
+}
+
+function setupCleaner() {
+  const panel = document.querySelector<HTMLElement>('.cleaner-panel')!
+  const { refresh, apply } = setupCleanupPreview(panel, () => source.value)
+  const restore = button('restore')
+  let original = ''
+
+  function display(text: string) {
+    source.value = text
+    restore.disabled = text === original
+    feedback.textContent = restore.disabled ? 'Original text restored.' : 'Changes applied. Copy the text or choose another action.'
+    refresh()
+  }
+
+  panel.onchange = refresh
+  apply.onclick = () => display(refresh())
+  restore.onclick = () => display(original)
+  return () => {
+    original = source.value
+    restore.disabled = true
+    refresh()
   }
 }
