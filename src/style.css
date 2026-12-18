@@ -485,3 +485,41 @@ textarea:focus, #font:focus { outline: none; }
   text-decoration: none;
 }
 .writing-guide .guide-action:hover { text-decoration: underline; }
+
+#cleanup { font-size: .875rem; white-space: nowrap; }
+#cleanup-dialog {
+  width: min(34rem, 94vw);
+  max-height: 92dvh;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .875rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 40px #0002;
+}
+#cleanup-dialog::backdrop { background: #12120e66; }
+#cleanup-dialog form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+#cleanup-dialog h2 { font-size: 1.35rem; }
+#cleanup-dialog :is(label, strong) { font-weight: 600; font-size: .9rem; }
+#cleanup-dialog select, #cleanup-dialog pre {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--bar);
+}
+#cleanup-dialog select { display: block; margin-top: .25rem; font: 400 1rem system-ui; padding-inline: .5rem; }
+#cleanup-dialog p { color: var(--muted); font-size: .875rem; }
+#cleanup-dialog pre {
+  margin: -.5rem 0 0;
+  padding: .8rem;
+  height: clamp(6rem, 26dvh, 16rem);
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1rem/1.55 Georgia, serif;
+}
+#cleanup-dialog form > div { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+#cleanup-dialog button { font-size: .9rem; font-weight: 600; }
+#new-cleanup { border-color: var(--line); }
+#apply-cleanup { color: #171714; background: var(--accent); }
+#apply-cleanup:enabled:hover { filter: brightness(1.06); }

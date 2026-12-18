@@ -1,3 +1,4 @@
+import { setupCleanup } from './cleanup'
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
 import { sharedNoteKey } from './site'
@@ -24,6 +25,10 @@ const notes = new Notes(id => {
   backup.disabled = notes.deleting || !!notes.placeholder
 })
 const toolbar = setupToolbar(editor, showStatus, createNote)
+setupCleanup(editor, createNote, () => {
+  edit(editor.value)
+  notes.flush()
+})
 const sidebar = setupSidebar(id => {
   notes.select(id)
   renderSelection()

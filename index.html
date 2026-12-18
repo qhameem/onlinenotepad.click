@@ -72,6 +72,10 @@
                     <button id="download-pdf" type="button" disabled><svg aria-hidden="true"><use href="#icon-file-pdf"/></svg>Download PDF</button>
                   </div>
                 </details>
+                <button id="cleanup" type="button" aria-haspopup="dialog" aria-controls="cleanup-dialog" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 10 7-7m-5 9-4-4-4 4 4 4zM8 12c-4 1-2 6-6 8 6 2 10 0 10-4M4 4v4M2 6h4m12 10v4m-2-2h4"/></svg>
+                  Clean Up
+                </button>
                 <details class="more-tools">
                   <summary class="icon-button" aria-label="More tools"><svg aria-hidden="true"><use href="#icon-ellipsis"/></svg></summary>
                   <div class="more-panel">
@@ -186,6 +190,45 @@
       <!-- site-guide -->
       <!-- site-footer -->
     </main>
+    <dialog id="cleanup-dialog" aria-labelledby="cleanup-title">
+      <form>
+        <h2 id="cleanup-title">Clean Up</h2>
+        <label>Action
+          <select id="cleanup-action" autofocus>
+            <option value="spaces" data-hint="Collapse repeated spaces and tabs, and trim each line.">Remove extra spaces</option>
+            <option value="breaks" data-hint="Join wrapped lines and keep paragraphs separated by a blank line.">Remove unnecessary line breaks</option>
+            <option value="duplicates" data-hint="Keep the first copy of each line. Capitalization matters.">Remove duplicate lines</option>
+            <option value="web" data-hint="Remove common menu, cookie and ad labels on separate lines.">Remove webpage clutter</option>
+            <option value="caps" data-hint="Capitalize the start of lines and sentences. Keep existing capitals.">Fix capitalization</option>
+            <option value="extract" data-hint="Check the matches before saving. Dates and numbers can look alike.">Extract information</option>
+            <option value="list" data-hint="Turn each item into a bullet point.">Organize into a list</option>
+          </select>
+        </label>
+        <label hidden>Extract
+          <select id="extract-type">
+            <option value="all">All matches</option>
+            <option value="email">Email addresses</option>
+            <option value="url">Web links</option>
+            <option value="date">Dates</option>
+            <option value="phone">Phone numbers</option>
+          </select>
+        </label>
+        <label hidden>Split items at
+          <select id="list-separator">
+            <option value="mixed">Commas, semicolons and line breaks</option>
+            <option value="lines">Line breaks only</option>
+          </select>
+        </label>
+        <p role="status"></p>
+        <strong>Preview</strong>
+        <pre tabindex="0" aria-label="Cleanup preview"></pre>
+        <div>
+          <button value="cancel">Cancel</button>
+          <button id="new-cleanup">Save as new note</button>
+          <button id="apply-cleanup">Replace note</button>
+        </div>
+      </form>
+    </dialog>
     <pre id="print-note" hidden></pre>
     <!-- Lucide Static v1.91.0. See /lucide-license.txt. -->
     <svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

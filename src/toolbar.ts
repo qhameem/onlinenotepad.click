@@ -8,6 +8,7 @@ export function downloadFile(file: Blob, filename: string) {
 }
 
 export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: string) => void, openNote: (text: string) => void) {
+  const cleanup = document.querySelector<HTMLButtonElement>('#cleanup')!
   const downloads = document.querySelector<HTMLDetailsElement>('.downloads')!
   const downloadToggle = downloads.querySelector('summary')!
   const download = document.querySelector<HTMLButtonElement>('#download')!
@@ -193,7 +194,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
       open.disabled = editor.disabled || deleting || openingFile
       for (const button of [download, copy, print, share]) button.disabled = !hasText
       downloadPdf.disabled = exportingPdf || !hasText
-      clear.disabled = deleting || !hasText
+      cleanup.disabled = clear.disabled = deleting || !hasText
       remove.disabled = !canDelete || deleting
     },
   }
