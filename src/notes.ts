@@ -8,6 +8,7 @@ interface NoteState {
   note: Note
   revision: string | null
   writing?: string
+  pendingSave?: Promise<void>
   status: string
   timer?: ReturnType<typeof setTimeout>
   deleting?: boolean
@@ -77,6 +78,15 @@ export class Notes {
     }
   }
 
+  async readyToLeave() {
+    this.flush()
+    const entries = [...this.entries.values()]
+    await Promise.all(entries.map(entry => entry.pendingSave))
+    return !this.deleting && entries.every(entry =>
+      entry.note.id === this.placeholder || (!entry.writing && entry.timer === undefined && entry.status === autosaveOn)
+    )
+  }
+
   togglePin(id: string) {
     const entry = this.entries.get(id)
     if (!entry || this.deletionPending) return
@@ -144,7 +154,7 @@ export class Notes {
     const expected = this.expectedRevision(entry)
     entry.writing = revision
 
-    void writeNote(this.database, note.id, expected, { ...note, revision }).then(
+    entry.pendingSave = writeNote(this.database, note.id, expected, { ...note, revision }).then(
       () => {
         entry.revision = revision
         if (entry.note === note && !entry.deleting) entry.status = autosaveOn
@@ -155,7 +165,10 @@ export class Notes {
         }
       },
     ).finally(() => {
-      if (entry.writing === revision) entry.writing = undefined
+      if (entry.writing === revision) {
+        entry.writing = undefined
+        entry.pendingSave = undefined
+      }
       this.changed(note.id)
     })
   }

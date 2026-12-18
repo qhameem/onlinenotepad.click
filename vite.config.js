@@ -24,7 +24,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         'index.html', 'terms.html', 'privacy.html', 'word-counter.html', 'character-counter.html', 'text-to-pdf.html',
-        'text-cleaner/index.html', 'case-converter/index.html', 'alphabetizer/index.html', 'reading-time-calculator/index.html',
+        'distraction-free-writing/index.html', 'text-cleaner/index.html', 'case-converter/index.html', 'alphabetizer/index.html', 'reading-time-calculator/index.html',
         ...readdirSync('blog', { withFileTypes: true })
           .filter(entry => entry.isDirectory())
           .map(entry => `blog/${entry.name}/index.html`),

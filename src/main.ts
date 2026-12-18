@@ -159,6 +159,16 @@ async function deleteNote(id: string) {
   }
 }
 
+document.addEventListener('click', async event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+  if (!link || link.target || link.origin !== location.origin || link.pathname === location.pathname) return
+  event.preventDefault()
+  if (await notes.readyToLeave() || window.confirm('Some notes may be unsaved. Leave this page anyway?')) {
+    location.assign(link.href)
+  }
+})
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') notes.flush()
 })
@@ -192,6 +202,10 @@ async function start() {
   }
   window.addEventListener('hashchange', openSharedNote)
   openSharedNote()
+  if (window.location.hash === '#focus') {
+    setFocusMode(true)
+    history.replaceState(history.state, '', window.location.pathname + window.location.search)
+  }
 }
 
 void start()
