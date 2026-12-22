@@ -1,3 +1,5 @@
+import { setupLibrary } from './library'
+import { backupData } from './backup'
 import { t, quantity } from './i18n'
 import { setupCleanup } from './cleanup'
 import { Notes, autosaveOn } from './notes'
@@ -23,6 +25,7 @@ const notes = new Notes(id => {
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
   editor.readOnly = notes.deleting
   addNote.disabled = !notes.canCreate || notes.deleting
+  library.update()
   backup.disabled = notes.deleting || !!notes.placeholder
 })
 const toolbar = setupToolbar(editor, showStatus, createNote)
@@ -40,8 +43,10 @@ const sidebar = setupSidebar(id => {
   if (note) sidebar.update(note)
 }, deleteNote)
 
+const library = setupLibrary(notes, sidebar, renderSelection, edit, toolbar.closeMenu)
+
 backup.addEventListener('click', () => {
-  const data = notes.items.map(({ id, text, updatedAt, pinned }) => ({ id, text, updatedAt, pinned: !!pinned }))
+  const data = backupData(notes.items, notes.folders)
   downloadFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'notes-backup.json')
 })
 
@@ -55,6 +60,7 @@ function renderStatus() {
 }
 
 function renderEditor() {
+  library.update()
   backup.disabled = notes.deleting || !!notes.placeholder
   const text = editor.value
   const words = text.match(/\S+/gu)?.length ?? 0
@@ -72,7 +78,7 @@ function renderSelection() {
 }
 
 function edit(text: string) {
-  notes.edit(text)
+  notes.edit(text, library.folder)
   const note = notes.active!
   if (editor.value !== text) editor.value = text
   sidebar.update(note)
@@ -85,7 +91,7 @@ editor.addEventListener('input', () => edit(editor.value))
 
 function createNote(text?: string) {
   sidebar.resetSearch()
-  notes.create(text)
+  notes.create(text, library.folder)
   const note = notes.active!
   if (note.id !== notes.placeholder) sidebar.update(note)
   renderSelection()
@@ -110,6 +116,32 @@ function setFocusMode(enabled: boolean) {
 enterFocus.addEventListener('click', () => setFocusMode(true))
 exitFocus.addEventListener('click', () => setFocusMode(false))
 document.addEventListener('keydown', event => {
+  if (event.isComposing || event.defaultPrevented || editor.disabled || notes.deleting || document.querySelector('dialog[open]')) return
+  const key = event.key.toLowerCase()
+  if (event.ctrlKey || event.metaKey) {
+    if (!event.shiftKey && event.altKey && event.code === 'KeyZ') {
+      event.preventDefault()
+      if (!event.repeat) library.undo()
+    } else if (!event.altKey && !event.shiftKey && key === 's') {
+      event.preventDefault()
+      notes.flush()
+      void notes.readyToLeave().then(saved => saved ? showStatus(t('Saved')) : renderStatus())
+    } else if (!event.altKey && !event.shiftKey && key === 'k') {
+      event.preventDefault()
+      if (!exitFocus.hidden) setFocusMode(false)
+      document.getElementById('toggle-search')!.click()
+    } else if (event.altKey && !event.shiftKey && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault()
+      const ids = sidebar.visible()
+      if (!ids.length) return
+      const current = ids.indexOf(notes.active!.id)
+      const step = event.key === 'ArrowUp' ? -1 : 1
+      notes.select(ids[current < 0 ? 0 : (current + step + ids.length) % ids.length])
+      renderSelection()
+      sidebar.close()
+      editor.focus()
+    }
+  }
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing && !addNote.disabled) {
     event.preventDefault()
     if (!event.repeat) createNote()
@@ -138,6 +170,7 @@ toolbar.share.addEventListener('click', async () => {
 toolbar.clear.addEventListener('click', () => {
   if (!window.confirm(t('Clear the text in this note?'))) return
   toolbar.closeMenu()
+  notes.flush()
   edit('')
   editor.focus()
 })
@@ -145,16 +178,19 @@ toolbar.clear.addEventListener('click', () => {
 toolbar.remove.addEventListener('click', () => deleteNote(notes.active!.id))
 
 async function deleteNote(id: string) {
-  if (!window.confirm(t('Permanently delete this note?'))) return
+  if (!window.confirm(t('Move this note to the recycle bin for 30 days?'))) return
   const result = await notes.remove(id)
   if (!result) {
     showStatus(t('Could not delete this note. Check for changes in other tabs.'))
     return
   }
+  library.deleted(result.id)
   sidebar.remove(result.id)
   toolbar.closeMenu()
   if (result.selectionChanged) {
     sidebar.resetSearch()
+    const visible = sidebar.visible()
+    if (visible.length && !visible.includes(notes.active!.id)) notes.select(visible[0])
     renderSelection()
     editor.focus()
   }
@@ -178,10 +214,7 @@ window.addEventListener('pagehide', () => notes.flush())
 async function start() {
   await notes.load()
   sidebar.resetSearch()
-  const recent = notes.items.sort((a, b) => a.updatedAt - b.updatedAt)
-  for (const note of recent) {
-    if (note.id !== notes.placeholder) sidebar.update(note)
-  }
+  library.init()
   editor.disabled = false
   enterFocus.disabled = false
   renderSelection()
@@ -210,3 +243,9 @@ async function start() {
 }
 
 void start()
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/sw.js').catch(() => {
+    // Local editing is independent of offline installation.
+  })
+}

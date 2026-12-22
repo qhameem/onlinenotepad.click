@@ -61,7 +61,35 @@
     "Current choice: accepted.": "분석 동의함",
     "Current choice: rejected.": "분석 거부함",
     "min": "분",
-    "sec": "초"
+    "sec": "초",
+    "Folders": "폴더",
+    "All notes": "모든 메모",
+    "Manage notes": "메모 관리",
+    "Move to folder": "폴더로 이동",
+    "Version history": "버전 기록",
+    "Close": "닫기",
+    "Last modified": "수정일",
+    "Date created": "생성일",
+    "Title": "제목",
+    "Could not complete this action. Check the file, storage or other tabs.": "작업을 완료할 수 없습니다. 파일, 저장 공간 또는 다른 탭을 확인하세요.",
+    "Restore": "복원",
+    "Back": "뒤로",
+    "Recycle bin": "휴지통",
+    "Deleted notes can be restored for 30 days.": "삭제된 메모는 30일 동안 복원할 수 있습니다.",
+    "Rename folder": "폴더 이름 변경",
+    "New folder": "새 폴더",
+    "Use a unique name up to 80 characters.": "80자 이내의 중복되지 않는 이름을 사용하세요.",
+    "No folder": "폴더 없음",
+    "Keyboard shortcuts": "키보드 단축키",
+    "Save": "저장",
+    "Saved": "저장됨",
+    "Search notes": "메모 검색",
+    "Switch notes": "메모 전환",
+    "Undo deletion": "삭제 취소",
+    "Import as new copies? Existing notes will stay unchanged.": "새 사본으로 가져올까요? 기존 메모는 변경되지 않습니다.",
+    "Sort by": "정렬 기준",
+    "Restore backup": "백업 복원",
+    "Move this note to the recycle bin for 30 days?": "이 메모를 30일 동안 휴지통으로 이동할까요?"
   },
   "content": {
     "Online Notepad": "온라인 메모장",
@@ -256,7 +284,7 @@
         ],
         [
           "메모는 어디에 저장되나요?",
-          "메모는 브라우저 프로필의 IndexedDB에 저장되며 동기화되지 않습니다. 저장 실패 시 탭을 닫지 말고 복사하거나 다운로드하세요. 데이터 삭제나 비공개 창 종료 전에 TXT를 보관하세요. 휴지통은 없습니다."
+          "메모는 브라우저 프로필의 IndexedDB에 저장되며 동기화되지 않습니다. 저장 실패 시 탭을 닫지 말고 복사하거나 다운로드하세요. 데이터 삭제나 비공개 창 종료 전에 TXT를 보관하세요."
         ],
         [
           "누가 내 메모를 읽을 수 있나요?",
@@ -268,7 +296,7 @@
         "items": [
           [
             "오프라인에서도 쓸 수 있나요?",
-            "열려 있는 탭에서는 계속 쓸 수 있습니다. 페이지를 다시 불러오려면 인터넷이 필요할 수 있습니다."
+            "처음 로드한 뒤 브라우저에 캐시가 남아 있으면 오프라인에서도 편집기를 열 수 있습니다."
           ],
           [
             "다른 기기로 어떻게 옮기나요?",
@@ -276,7 +304,7 @@
           ],
           [
             "삭제한 메모를 복구할 수 있나요?",
-            "메모장에서 복구할 수 없습니다. 다운로드한 사본이나 이전에 공유한 링크를 확인하세요."
+            "메모 관리 → 휴지통. 삭제된 메모는 30일 동안 복원할 수 있습니다."
           ]
         ]
       }
@@ -344,7 +372,7 @@
         [
           "메모 및 파일",
           "초안은 브라우저의 IndexedDB에 저장됩니다. TXT와 Markdown 열기, 가져오기, 자동 저장, 다운로드는 브라우저에서 처리하며 메모 저장 서버로 내용을 보내지 않습니다.",
-          "메모를 개별 삭제하거나 사이트 데이터를 지워 모두 삭제할 수 있습니다. 다운로드한 파일은 유지됩니다."
+          "삭제된 메모는 30일 동안 복원할 수 있습니다. 이전 버전은 브라우저에 저장됩니다. 사이트 데이터를 지우면 메모, 버전 및 휴지통이 삭제되지만 다운로드한 파일은 유지됩니다."
         ],
         [
           "공유 링크",

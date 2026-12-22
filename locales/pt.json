@@ -61,7 +61,35 @@
     "Current choice: accepted.": "Análise aceita.",
     "Current choice: rejected.": "Análise recusada.",
     "min": "min",
-    "sec": "s"
+    "sec": "s",
+    "Folders": "Pastas",
+    "All notes": "Todas as notas",
+    "Manage notes": "Gerenciar notas",
+    "Move to folder": "Mover para pasta",
+    "Version history": "Histórico de versões",
+    "Close": "Fechar",
+    "Last modified": "Última alteração",
+    "Date created": "Data de criação",
+    "Title": "Título",
+    "Could not complete this action. Check the file, storage or other tabs.": "A ação falhou. Verifique o arquivo, o armazenamento ou outras abas.",
+    "Restore": "Restaurar",
+    "Back": "Voltar",
+    "Recycle bin": "Lixeira",
+    "Deleted notes can be restored for 30 days.": "Notas excluídas podem ser restauradas por 30 dias.",
+    "Rename folder": "Renomear pasta",
+    "New folder": "Nova pasta",
+    "Use a unique name up to 80 characters.": "Use um nome exclusivo de até 80 caracteres.",
+    "No folder": "Sem pasta",
+    "Keyboard shortcuts": "Atalhos de teclado",
+    "Save": "Salvar",
+    "Saved": "Salvo",
+    "Search notes": "Buscar notas",
+    "Switch notes": "Alternar notas",
+    "Undo deletion": "Desfazer exclusão",
+    "Import as new copies? Existing notes will stay unchanged.": "Importar como novas cópias? As notas existentes não serão alteradas.",
+    "Sort by": "Ordenar por",
+    "Restore backup": "Restaurar backup",
+    "Move this note to the recycle bin for 30 days?": "Mover esta nota para a lixeira por 30 dias?"
   },
   "content": {
     "Online Notepad": "Bloco de notas online",
@@ -256,7 +284,7 @@
         ],
         [
           "Onde ficam minhas notas?",
-          "O IndexedDB salva as notas no perfil do navegador, sem sincronização. Se falhar, mantenha a aba aberta e copie ou baixe o texto. Baixe um TXT antes de limpar os dados ou fechar uma janela privada. Não há lixeira."
+          "O IndexedDB salva as notas no perfil do navegador, sem sincronização. Se falhar, mantenha a aba aberta e copie ou baixe o texto. Baixe um TXT antes de limpar os dados ou fechar uma janela privada."
         ],
         [
           "Quem pode ler minhas notas?",
@@ -268,7 +296,7 @@
         "items": [
           [
             "Posso escrever sem internet?",
-            "Sim, com a aba aberta. Para recarregar o site, pode ser necessário reconectar."
+            "Após o primeiro carregamento completo, você pode reabrir o editor offline se o navegador mantiver o cache."
           ],
           [
             "Como transferir uma nota para outro dispositivo?",
@@ -276,7 +304,7 @@
           ],
           [
             "Posso recuperar uma nota excluída?",
-            "Não pelo bloco. Procure uma cópia baixada ou um link compartilhado antes."
+            "Gerenciar notas → Lixeira. Notas excluídas podem ser restauradas por 30 dias."
           ]
         ]
       }
@@ -344,7 +372,7 @@
         [
           "Notas e arquivos",
           "Rascunhos ficam no IndexedDB. Abrir TXT ou Markdown, importar, salvar automaticamente e baixar são operações locais do navegador, sem enviar conteúdo a um servidor de notas.",
-          "Exclua uma nota ou limpe os dados do site para apagar todas. Os arquivos baixados permanecem."
+          "Notas excluídas podem ser restauradas por 30 dias. As versões anteriores ficam no navegador. Limpar os dados do site apaga notas, versões e itens da lixeira, mas não os downloads."
         ],
         [
           "Links compartilhados",

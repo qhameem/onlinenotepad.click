@@ -567,3 +567,34 @@ textarea:focus, #font:focus { outline: none; }
 .languages a { display: flex; align-items: center; gap: .65rem; padding: .6rem; text-decoration: none; color: inherit; }
 .languages a:hover, .languages a[aria-current] { background: var(--active); text-decoration: underline; }
 :where(.features, .legal-content, .note-guide, .tool-links, .tool-panel) { overflow-wrap: anywhere; }
+
+.library-bar, .library-heading, .library-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.library-bar { margin: .45rem 0 -.35rem; font: 500 .8125rem system-ui; color: var(--muted); }
+.library-bar select { min-width: 0; max-width: 80%; padding: .35rem .15rem; background: transparent; border: none; cursor: pointer; }
+.library-bar button { min-height: 2rem; padding: .35rem .55rem; }
+#library {
+  width: min(25rem, 94vw);
+  max-height: 90dvh;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 48px #0003;
+}
+#library::backdrop { background: #12120e66; }
+.library-heading { border-bottom: 1px solid var(--line); padding: 0 0 .6rem .5rem; }
+.library-heading h2 { font-size: 1.1rem; }
+#library-close { font-size: 1.4rem; line-height: 1; }
+#library-body { display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem; padding-top: .6rem; font-size: .92rem; }
+#library-body button { justify-content: start; text-align: left; padding-inline: .55rem; overflow-wrap: anywhere; }
+#library-body :is(label, p, .library-line) { padding: .5rem; }
+#library-body :is(p, kbd) { color: var(--muted); font-size: .82rem; }
+#library-body select { max-width: 65%; background: var(--bar); border: 1px solid var(--line); border-radius: .45rem; padding: .4rem; }
+#library-body pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40dvh; overflow: auto; background: var(--bar); padding: .8rem; border-radius: .5rem; font: inherit; }
+#library-body button.primary { justify-content: center; background: var(--ink); color: var(--paper); margin-top: .5rem; }

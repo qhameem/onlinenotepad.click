@@ -13,6 +13,12 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
   const searchToggle = document.querySelector<HTMLButtonElement>('#toggle-search')!
   const mobile = window.matchMedia('(max-width: 44rem)')
   const rows = new Map<string, ReturnType<typeof makeRow>>()
+  const folder = document.querySelector<HTMLSelectElement>('#folder-filter')!
+  let sort = 'modified'
+  function compare(a: string, b: string) {
+    return sort === 'title' ? collator.compare(a, b) : Number(b) - Number(a)
+  }
+  const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' })
   let active: string | undefined
 
   function group(name: string) {
@@ -55,7 +61,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
       row.scrollIntoView({ block: 'nearest' })
     }
     trash.onclick = () => remove(id)
-    return { row, button, pinButton, title, preview, date, searchable: '' }
+    return { row, button, pinButton, title, preview, date, searchable: '', folder: '' }
   }
 
   function updateVisibility() {
@@ -68,7 +74,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
 
   function filter() {
     const query = search.value.trim().toLowerCase()
-    for (const item of rows.values()) item.row.hidden = !item.searchable.includes(query)
+    for (const item of rows.values()) item.row.hidden = (!!folder.value && folder.value !== item.folder) || !item.searchable.includes(query)
     updateVisibility()
   }
 
@@ -77,6 +83,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
     filter()
   }
 
+  folder.onchange = filter
   search.addEventListener('input', filter)
   searchToggle.onclick = () => {
     if (mobile.matches) setOpen(true)
@@ -97,7 +104,19 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
   return {
     close: () => setOpen(false),
     resetSearch,
-    update(note: Note) {
+    visible: () => Array.from(list.querySelectorAll<HTMLElement>('li:not([hidden])'), row => row.dataset.id!),
+    order(value: string, notes: Note[]) {
+      for (const item of rows.values()) item.row.remove()
+      sort = value
+      week.parentElement!.querySelector('h3')!.hidden = sort !== 'modified'
+      for (const note of notes) this.update(note, true)
+      for (const group of [pinned, week, earlier]) {
+        const rows = Array.from(group.querySelectorAll('li'))
+        group.replaceChildren(...rows.sort((a, b) => compare(a.dataset.key!, b.dataset.key!)))
+      }
+      updateVisibility()
+    },
+    update(note: Note, batch = false) {
       const item = rows.get(note.id) ?? makeRow(note.id)
       rows.set(note.id, item)
       const text = note.text.trim()
@@ -112,17 +131,29 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
       const date = note.updatedAt >= today.getTime() ? t('Today') : dateFormat.format(note.updatedAt)
       item.date.textContent = date + ' · ' + quantity(words, 'word')
       item.searchable = text.toLowerCase() || t('New note').toLowerCase()
-      item.row.hidden = !item.searchable.includes(search.value.trim().toLowerCase())
+      item.folder = note.folder ?? ''
+      item.row.hidden = (!!folder.value && folder.value !== item.folder) || !item.searchable.includes(search.value.trim().toLowerCase())
       item.pinButton.title = note.pinned ? t('Unpin note') : t('Pin note')
       item.pinButton.setAttribute('aria-label', item.pinButton.title)
       const monday = today.setDate(today.getDate() - (today.getDay() + 6) % 7)
-      const target = note.pinned ? pinned : note.updatedAt >= monday ? week : earlier
+      const target = note.pinned ? pinned : sort !== 'modified' || note.updatedAt >= monday ? week : earlier
       const row = item.row
-      if (row.parentElement !== target || Number(row.dataset.time) !== note.updatedAt) {
-        row.dataset.time = String(note.updatedAt)
+      row.dataset.id = note.id
+      const key = sort === 'title' ? item.title.textContent : String(sort === 'created' ? note.createdAt : note.updatedAt)
+      if (batch) {
+        row.dataset.sort = sort
+        row.dataset.key = key
+        target.append(row)
+        return
+      }
+      if (row.parentElement !== target || row.dataset.key !== key || row.dataset.sort !== sort) {
+        row.dataset.sort = sort
+        row.dataset.key = key
         let next = target.firstElementChild as HTMLElement | null
-        while (next && Number(next.dataset.time) > note.updatedAt) next = next.nextElementSibling as HTMLElement | null
-        if (next !== row) target.insertBefore(row, next)
+        while (next && (next === row || compare(key, next.dataset.key!) > 0)) {
+          next = next.nextElementSibling as HTMLElement | null
+        }
+        target.insertBefore(row, next)
       }
       updateVisibility()
     },

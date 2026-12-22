@@ -61,7 +61,35 @@
     "Current choice: accepted.": "Analyse akzeptiert.",
     "Current choice: rejected.": "Analyse abgelehnt.",
     "min": "Min.",
-    "sec": "Sek."
+    "sec": "Sek.",
+    "Folders": "Ordner",
+    "All notes": "Alle Notizen",
+    "Manage notes": "Notizen verwalten",
+    "Move to folder": "In Ordner verschieben",
+    "Version history": "Versionsverlauf",
+    "Close": "Schließen",
+    "Last modified": "Zuletzt geändert",
+    "Date created": "Erstellungsdatum",
+    "Title": "Titel",
+    "Could not complete this action. Check the file, storage or other tabs.": "Aktion fehlgeschlagen. Datei, Speicher oder andere Tabs prüfen.",
+    "Restore": "Wiederherstellen",
+    "Back": "Zurück",
+    "Recycle bin": "Papierkorb",
+    "Deleted notes can be restored for 30 days.": "Gelöschte Notizen lassen sich 30 Tage lang wiederherstellen.",
+    "Rename folder": "Ordner umbenennen",
+    "New folder": "Neuer Ordner",
+    "Use a unique name up to 80 characters.": "Eindeutigen Namen mit bis zu 80 Zeichen verwenden.",
+    "No folder": "Ohne Ordner",
+    "Keyboard shortcuts": "Tastenkürzel",
+    "Save": "Speichern",
+    "Saved": "Gespeichert",
+    "Search notes": "Notizen suchen",
+    "Switch notes": "Notiz wechseln",
+    "Undo deletion": "Löschen rückgängig",
+    "Import as new copies? Existing notes will stay unchanged.": "Als neue Kopien importieren? Bestehende Notizen bleiben unverändert.",
+    "Sort by": "Sortieren nach",
+    "Restore backup": "Sicherung einspielen",
+    "Move this note to the recycle bin for 30 days?": "Notiz für 30 Tage in den Papierkorb verschieben?"
   },
   "content": {
     "Online Notepad": "Online-Notizblock",
@@ -256,7 +284,7 @@
         ],
         [
           "Wo sind meine Notizen gespeichert?",
-          "IndexedDB speichert Notizen im Browserprofil ohne Synchronisierung. Bei Speicherfehlern den Tab offen lassen und den Text kopieren oder herunterladen. Vor dem Löschen der Daten oder Schließen privater Fenster eine TXT sichern. Es gibt keinen Papierkorb."
+          "IndexedDB speichert Notizen im Browserprofil ohne Synchronisierung. Bei Speicherfehlern den Tab offen lassen und den Text kopieren oder herunterladen. Vor dem Löschen der Daten oder Schließen privater Fenster eine TXT sichern."
         ],
         [
           "Wer kann meine Notizen lesen?",
@@ -268,7 +296,7 @@
         "items": [
           [
             "Kann ich offline weiterschreiben?",
-            "Ja, im offenen Tab. Zum Neuladen kann eine Internetverbindung nötig sein."
+            "Nach dem ersten vollständigen Laden lässt sich der Editor offline öffnen, solange der Browser den Cache behält."
           ],
           [
             "Wie übertrage ich eine Notiz auf ein anderes Gerät?",
@@ -276,7 +304,7 @@
           ],
           [
             "Kann ich eine gelöschte Notiz wiederherstellen?",
-            "Im Notizblock ist das nicht möglich. Prüfe Downloads oder einen zuvor geteilten Link."
+            "Notizen verwalten → Papierkorb. Gelöschte Notizen lassen sich 30 Tage lang wiederherstellen."
           ]
         ]
       }
@@ -344,7 +372,7 @@
         [
           "Notizen und Dateien",
           "Entwürfe liegen in IndexedDB. TXT und Markdown öffnen, importieren, automatisch speichern und herunterladen erfolgt im Browser ohne Übertragung der Inhalte an einen Notizserver.",
-          "Einzelne Notizen löschen oder alle durch Löschen der Websitedaten entfernen. Downloads bleiben erhalten."
+          "Gelöschte Notizen lassen sich 30 Tage lang wiederherstellen. Frühere Versionen bleiben im Browser. Das Löschen der Websitedaten entfernt Notizen, Versionen und Papierkorbinhalte, aber keine Downloads."
         ],
         [
           "Geteilte Links",

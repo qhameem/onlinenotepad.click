@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { parse, parseFragment, serialize } from 'parse5'
@@ -231,6 +232,17 @@ export function multilingualSite(files) {
         write(dir + output, localize(templates.get(file), path, code, routes))
       }
       for (const [route, value] of assets) write(dir + route, value)
+      const shell = [
+        ...codes.flatMap(code => [urlFor(code, '/'), urlFor(code, '/') + 'site.webmanifest']),
+        ...readdirSync(dir + '/assets').map(file => '/assets/' + file),
+        ...[...assets.keys()].filter(path => path.endsWith('.svg')),
+        '/logo.webp', '/logo-dark.webp', '/web-app-icon-192x192.png', '/web-app-icon-512x512.png',
+        '/favicon.ico', '/favicon.svg', '/favicon-96x96.png', '/apple-touch-icon.png',
+      ]
+      const worker = read('scripts/service-worker.js').replace('__SHELL__', JSON.stringify(shell))
+      const hash = createHash('sha256').update(worker)
+      for (const path of shell) hash.update(readFileSync(dir + path + (path.endsWith('/') ? 'index.html' : '')))
+      write(dir + '/sw.js', worker.replace('__VERSION__', hash.digest('hex').slice(0, 16)))
       console.log('Generated ' + routes.size + ' pages in ' + codes.length + ' languages')
     },
   }

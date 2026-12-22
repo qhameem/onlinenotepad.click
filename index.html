@@ -45,6 +45,10 @@
             <svg aria-hidden="true"><use href="#icon-search"/></svg>
             <input id="search" type="search" aria-label="Search notes" placeholder="Search notes" aria-controls="note-list">
           </label>
+          <div class="library-bar">
+            <select id="folder-filter" aria-label="Folders"><option value="">All notes</option></select>
+            <button id="manage-notes" aria-label="Manage notes" title="Manage notes" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#icon-ellipsis"/></svg></button>
+          </div>
           <h2 id="notes-heading" class="visually-hidden">Your notes</h2>
           <div id="note-list">
             <p id="list-empty" hidden></p>
@@ -83,6 +87,8 @@
                       <button id="smaller" type="button" aria-label="Decrease text size">A−</button>
                       <button id="larger" type="button" aria-label="Increase text size">A+</button>
                     </div>
+                    <button id="move-note" disabled><svg aria-hidden="true"><use href="#icon-folder-open"/></svg>Move to folder</button>
+                    <button id="versions" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 7M3 5v7h7M12 7v5l3 2"/></svg>Version history</button>
                     <button id="clear" type="button" disabled><svg aria-hidden="true"><use href="#icon-eraser"/></svg>Clear note</button>
                     <button id="delete-note" type="button" disabled><svg aria-hidden="true"><use href="#icon-trash"/></svg>Delete note</button>
                   </div>
@@ -195,6 +201,10 @@
       <!-- site-guide -->
       <!-- site-footer -->
     </main>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="library-heading"><h2 id="library-title"></h2><button id="library-close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+      <div id="library-body"></div>
+    </dialog>
     <dialog id="cleanup-dialog" aria-labelledby="cleanup-title">
       <form>
         <h2 id="cleanup-title">Clean Up</h2>

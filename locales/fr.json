@@ -61,7 +61,35 @@
     "Current choice: accepted.": "Mesure acceptée.",
     "Current choice: rejected.": "Mesure refusée.",
     "min": "min",
-    "sec": "s"
+    "sec": "s",
+    "Folders": "Dossiers",
+    "All notes": "Toutes les notes",
+    "Manage notes": "Gérer les notes",
+    "Move to folder": "Déplacer vers un dossier",
+    "Version history": "Historique des versions",
+    "Close": "Fermer",
+    "Last modified": "Dernière modification",
+    "Date created": "Date de création",
+    "Title": "Titre",
+    "Could not complete this action. Check the file, storage or other tabs.": "Échec de l’action. Vérifiez le fichier, le stockage ou les autres onglets.",
+    "Restore": "Restaurer",
+    "Back": "Retour",
+    "Recycle bin": "Corbeille",
+    "Deleted notes can be restored for 30 days.": "Les notes supprimées sont récupérables pendant 30 jours.",
+    "Rename folder": "Renommer le dossier",
+    "New folder": "Nouveau dossier",
+    "Use a unique name up to 80 characters.": "Utilisez un nom unique de 80 caractères maximum.",
+    "No folder": "Sans dossier",
+    "Keyboard shortcuts": "Raccourcis clavier",
+    "Save": "Enregistrer",
+    "Saved": "Enregistré",
+    "Search notes": "Rechercher des notes",
+    "Switch notes": "Changer de note",
+    "Undo deletion": "Annuler la suppression",
+    "Import as new copies? Existing notes will stay unchanged.": "Importer de nouvelles copies ? Les notes existantes resteront intactes.",
+    "Sort by": "Trier par",
+    "Restore backup": "Restaurer une sauvegarde",
+    "Move this note to the recycle bin for 30 days?": "Mettre cette note à la corbeille pendant 30 jours ?"
   },
   "content": {
     "Online Notepad": "Bloc-notes en ligne",
@@ -256,7 +284,7 @@
         ],
         [
           "Où sont stockées mes notes ?",
-          "IndexedDB conserve les notes dans ce profil de navigateur, sans synchronisation. En cas d’échec, gardez l’onglet ouvert et copiez ou téléchargez le texte. Exportez un TXT avant d’effacer les données ou de fermer une fenêtre privée. Il n’y a pas de corbeille."
+          "IndexedDB conserve les notes dans ce profil de navigateur, sans synchronisation. En cas d’échec, gardez l’onglet ouvert et copiez ou téléchargez le texte. Exportez un TXT avant d’effacer les données ou de fermer une fenêtre privée."
         ],
         [
           "Qui peut lire mes notes ?",
@@ -268,7 +296,7 @@
         "items": [
           [
             "Puis-je écrire hors connexion ?",
-            "Oui, dans un onglet ouvert. Une connexion peut être nécessaire pour recharger la page."
+            "Après le premier chargement complet, vous pouvez rouvrir l’éditeur hors connexion si le navigateur conserve le cache."
           ],
           [
             "Comment transférer une note vers un autre appareil ?",
@@ -276,7 +304,7 @@
           ],
           [
             "Puis-je récupérer une note supprimée ?",
-            "Pas depuis le bloc-notes. Cherchez une copie téléchargée ou un ancien lien de partage."
+            "Gérer les notes → Corbeille. Les notes supprimées sont récupérables pendant 30 jours."
           ]
         ]
       }
@@ -344,7 +372,7 @@
         [
           "Notes et fichiers",
           "Les brouillons restent dans IndexedDB. Lecture de TXT ou Markdown, importation, enregistrement automatique et téléchargement se font dans le navigateur sans envoi du contenu à un serveur de notes.",
-          "Supprimez une note ou effacez les données du site pour toutes les supprimer. Les fichiers téléchargés restent disponibles."
+          "Les notes supprimées sont récupérables pendant 30 jours. Les anciennes versions restent dans ce navigateur. Effacer les données du site supprime les notes, les versions et la corbeille, mais pas les téléchargements."
         ],
         [
           "Liens partagés",

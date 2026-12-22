@@ -3,6 +3,9 @@ export interface Note {
   text: string
   updatedAt: number
   pinned?: boolean
+  createdAt?: number
+  folder?: string
+  deletedAt?: number
 }
 
 export interface StoredNote extends Note {
@@ -15,9 +18,12 @@ const storeName = 'notes'
 
 export function openStorage(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('onlinenotepad', 2)
+    const request = indexedDB.open('onlinenotepad', 3)
     request.onupgradeneeded = () => {
       const database = request.result
+      database.createObjectStore('versions')
+      database.createObjectStore('folders', { keyPath: 'id' }).createIndex('name', 'name', { unique: true })
+      if (database.objectStoreNames.contains(storeName)) return
       const notes = database.createObjectStore(storeName, { keyPath: 'id' })
 
       if (database.objectStoreNames.contains('drafts')) {
@@ -43,8 +49,20 @@ export function openStorage(): Promise<IDBDatabase> {
 
 export function readNotes(database: IDBDatabase): Promise<StoredNote[]> {
   return new Promise((resolve, reject) => {
-    const request = database.transaction(storeName).objectStore(storeName).getAll()
-    request.onsuccess = () => resolve(request.result)
+    const tx = database.transaction([storeName, 'versions'], 'readwrite')
+    const store = tx.objectStore(storeName)
+    const request = store.getAll()
+    let notes: StoredNote[]
+    request.onsuccess = () => {
+      notes = request.result.filter((note: Note) => {
+        if (!note.deletedAt || note.deletedAt > trashCutoff()) return true
+        store.delete(note.id)
+        tx.objectStore('versions').delete(note.id)
+        return false
+      })
+    }
+    tx.oncomplete = () => resolve(notes)
+    tx.onabort = () => reject(tx.error)
     request.onerror = () => reject(request.error)
   })
 }
@@ -59,10 +77,10 @@ export function writeNote(
   database: IDBDatabase,
   id: string,
   expected: Revision,
-  replacement?: StoredNote,
+  replacement: StoredNote,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
-    const transaction = database.transaction(storeName, 'readwrite')
+    const transaction = database.transaction([storeName, 'versions'], 'readwrite')
     const store = transaction.objectStore(storeName)
     let conflict = false
 
@@ -75,8 +93,48 @@ export function writeNote(
         transaction.abort()
         return
       }
-      if (replacement) store.put(replacement)
-      else store.delete(id)
+      store.put(replacement)
+      const old: StoredNote | undefined = request.result
+      if (!old?.text || old.text === replacement.text) return
+      const versions = transaction.objectStore('versions')
+      const read = versions.get(id)
+      read.onsuccess = () => {
+        const history: Version[] = read.result ?? []
+        history.unshift({ text: old.text, updatedAt: old.updatedAt })
+        // Keep recent edits and thin older snapshots to one per minute.
+        const kept = history.filter((v, i) => i < 5 ||
+          Math.floor(v.updatedAt / 60000) !== Math.floor(history[i - 1].updatedAt / 60000))
+        versions.put(kept.slice(0, 30), id)
+      }
     }
+  })
+}
+
+export type Version = Pick<Note, 'text' | 'updatedAt'>
+export interface Folder { id: string; name: string }
+export const trashCutoff = () => Date.now() - 30 * 86400000
+
+function result<T>(request: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
+export function readFolders(db: IDBDatabase): Promise<Folder[]> {
+  return result(db.transaction('folders').objectStore('folders').getAll())
+}
+
+export async function readVersions(db: IDBDatabase, id: string): Promise<Version[]> {
+  return await result(db.transaction('versions').objectStore('versions').get(id)) ?? []
+}
+
+export function saveBatch(db: IDBDatabase, folders: Folder[], notes: StoredNote[] = []) {
+  const tx = db.transaction(['folders', storeName], 'readwrite')
+  return new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error)
+    for (const folder of folders) tx.objectStore('folders').put(folder)
+    for (const note of notes) tx.objectStore(storeName).add(note)
   })
 }

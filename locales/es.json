@@ -61,7 +61,35 @@
     "Current choice: accepted.": "Análisis aceptado.",
     "Current choice: rejected.": "Análisis rechazado.",
     "min": "min",
-    "sec": "s"
+    "sec": "s",
+    "Folders": "Carpetas",
+    "All notes": "Todas las notas",
+    "Manage notes": "Gestionar notas",
+    "Move to folder": "Mover a carpeta",
+    "Version history": "Historial de versiones",
+    "Close": "Cerrar",
+    "Last modified": "Última modificación",
+    "Date created": "Fecha de creación",
+    "Title": "Título",
+    "Could not complete this action. Check the file, storage or other tabs.": "No se pudo completar la acción. Revisa el archivo, el almacenamiento u otras pestañas.",
+    "Restore": "Restaurar",
+    "Back": "Volver",
+    "Recycle bin": "Papelera",
+    "Deleted notes can be restored for 30 days.": "Puedes recuperar las notas eliminadas durante 30 días.",
+    "Rename folder": "Renombrar carpeta",
+    "New folder": "Nueva carpeta",
+    "Use a unique name up to 80 characters.": "Usa un nombre único de hasta 80 caracteres.",
+    "No folder": "Sin carpeta",
+    "Keyboard shortcuts": "Atajos de teclado",
+    "Save": "Guardar",
+    "Saved": "Guardado",
+    "Search notes": "Buscar notas",
+    "Switch notes": "Cambiar de nota",
+    "Undo deletion": "Deshacer eliminación",
+    "Import as new copies? Existing notes will stay unchanged.": "¿Importar como copias nuevas? Las notas actuales no cambiarán.",
+    "Sort by": "Ordenar por",
+    "Restore backup": "Restaurar copia de seguridad",
+    "Move this note to the recycle bin for 30 days?": "¿Mover esta nota a la papelera durante 30 días?"
   },
   "content": {
     "Online Notepad": "Bloc de notas online",
@@ -256,7 +284,7 @@
         ],
         [
           "¿Dónde se guardan mis notas?",
-          "IndexedDB guarda las notas en el perfil del navegador, sin sincronización. Si falla el guardado, mantén abierta la pestaña y copia o descarga el texto. Antes de borrar datos o cerrar una ventana privada, guarda un TXT. No hay papelera."
+          "IndexedDB guarda las notas en el perfil del navegador, sin sincronización. Si falla el guardado, mantén abierta la pestaña y copia o descarga el texto. Antes de borrar datos o cerrar una ventana privada, guarda un TXT."
         ],
         [
           "¿Quién puede leer mis notas?",
@@ -268,7 +296,7 @@
         "items": [
           [
             "¿Puedo seguir sin internet?",
-            "Sí, mientras la pestaña siga abierta. Para volver a cargar el sitio puedes necesitar conexión."
+            "Tras la primera carga completa, puedes volver a abrir el editor sin conexión si el navegador conserva la caché."
           ],
           [
             "¿Cómo paso una nota a otro dispositivo?",
@@ -276,7 +304,7 @@
           ],
           [
             "¿Puedo recuperar una nota eliminada?",
-            "No desde el bloc. Busca una copia descargada o un enlace que hayas compartido antes."
+            "Gestionar notas → Papelera. Puedes recuperar las notas eliminadas durante 30 días."
           ]
         ]
       }
@@ -344,7 +372,7 @@
         [
           "Notas y archivos",
           "Los borradores se guardan en IndexedDB. Abrir TXT o Markdown, importar, guardar automáticamente y descargar ocurre en tu navegador sin enviar el contenido a un servidor de notas.",
-          "Elimina una nota o borra los datos del sitio para quitarlas todas. Los archivos descargados se conservan."
+          "Puedes recuperar las notas eliminadas durante 30 días. Las versiones anteriores se guardan en este navegador. Borrar los datos del sitio elimina las notas, las versiones y la papelera, pero no las descargas."
         ],
         [
           "Enlaces compartidos",
