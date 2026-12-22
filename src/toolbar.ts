@@ -148,7 +148,10 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     }
   })
   window.addEventListener('beforeprint', () => {
-    document.querySelector('#print-note')!.textContent = editor.value
+    const rich = document.querySelector('#rich-editor:not([hidden]) .ql-editor')
+    const output = document.querySelector('#print-note')!
+    if (rich) output.replaceChildren(rich.cloneNode(true))
+    else output.textContent = editor.value
   })
   window.addEventListener('afterprint', () => { document.querySelector('#print-note')!.textContent = '' })
   print.addEventListener('click', () => window.print())
@@ -170,7 +173,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   }
 
   function applyTextSize() {
-    editor.style.setProperty('--writing-size', `${size}px`)
+    editor.parentElement!.style.setProperty('--writing-size', `${size}px`)
     smaller.disabled = size === minimumSize
     larger.disabled = size === maximumSize
   }
@@ -189,7 +192,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   larger.addEventListener('click', () => resizeText(2))
   const font = document.querySelector<HTMLSelectElement>('#font')!
   font.addEventListener('change', () => {
-    editor.style.setProperty('--writing-font', font.value === 'serif' ? 'Georgia, serif' : font.value)
+    editor.parentElement!.style.setProperty('--writing-font', font.value === 'serif' ? 'Georgia, serif' : font.value)
   })
   return {
     clear,

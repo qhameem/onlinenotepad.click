@@ -150,7 +150,7 @@ function findReplace(editor: HTMLTextAreaElement, apply: (text: string) => void)
 }
 
 export function setupNoteTools(notes: Notes, editor: HTMLTextAreaElement, close: () => void,
-  refresh: () => void, edit: (text: string) => void) {
+  refresh: () => void, edit: (text: string) => void, create: (text: string) => void) {
   const control = (id: string) => document.querySelector<HTMLButtonElement>('#' + id)!
   const protect = control('protect')
   const unlock = control('unlock')
@@ -183,10 +183,26 @@ export function setupNoteTools(notes: Notes, editor: HTMLTextAreaElement, close:
   }
   control('share').onclick = () => {
     panel(t('Share as a link'))
-    const text = editor.value
+    const text = notes.text
     if (!notes.active!.encrypted) button(t('Link or QR code'), () => shareLink(text))
     button(t('Password-protected link or QR code'), () =>
       password(t('Create protected link'), true, value => shareLink(text, value)))
+    if (!notes.active!.encrypted) {
+      const publish = async (ttl: number) => (await import('./cloud')).publish(text, ttl, create)
+      button(t('Cloud sync and collaboration'), () => {
+        panel(t('Cloud sync and collaboration'))
+        hint(t('Create a separate synced copy. Your local note stays unchanged.'))
+        hint(t('Cloud notes expire after 90 days without edits. Anyone with an edit link can make changes.'))
+        button(t('Create cloud note'), () => publish(0), true)
+      })
+      button(t('Expiring link'), () => {
+        panel(t('Expiring link'))
+        hint(t('Host an encrypted snapshot. Anyone with the link can save a copy before it expires.'))
+        button(t('1 hour'), () => publish(3600))
+        button(t('1 day'), () => publish(86400))
+        button(t('7 days'), () => publish(604800))
+      })
+    }
   }
   find.onclick = () => {
     close()

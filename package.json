@@ -22,6 +22,9 @@
   },
   "dependencies": {
     "markdown-it": "^15.2.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "quill": "^2.0.3",
+    "y-quill": "^1.0.0",
+    "yjs": "^13.6.33"
   }
 }

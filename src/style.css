@@ -455,6 +455,8 @@ textarea:focus, #font:focus { outline: none; }
 @media print {
   :root { background: white; color: black; }
   main, .analytics-settings { display: none; }
+  #print-note img { max-width: 100%; max-height: 80vh; }
+  #print-note .ql-editor { overflow: visible; height: auto; }
   #print-note[hidden] { display: block !important; white-space: pre-wrap; overflow-wrap: anywhere; font: 12pt/1.5 Georgia, serif; }
 }
 
@@ -628,4 +630,26 @@ textarea:focus, #font:focus { outline: none; }
 .markdown .md-link { text-decoration: underline; }
 .markdown :is(td,th) { border: 1px solid var(--line); padding: .35rem; }
 .markdown table { display: block; overflow: auto; border-collapse: collapse; }
-.more-panel { max-width: calc(100vw - 2rem); }
+
+#rich-editor { flex: 1; min-width: 0; }
+.formatted .format-bar, .cloud-actions { display: flex; gap: .2rem; flex-wrap: wrap; align-items: center; }
+.format-bar { border-bottom: 1px solid var(--line); padding: .2rem var(--gutter); }
+.formatted .format-bar button { padding: .3rem .5rem; min-width: 2rem; min-height: 2.1rem; font: 500 .86rem system-ui; }
+.format-bar button:first-child { font-weight: 800; }
+.format-bar button:nth-child(2) { font-style: italic; }
+.format-bar button:nth-child(3) { text-decoration: underline; }
+.format-bar button[aria-pressed=true] { background: var(--active); color: var(--focus); }
+.formatted .ql-container { height: auto; font: var(--writing-size, 1rem)/1.65 var(--writing-font, Georgia, serif); }
+.formatted .ql-editor { min-height: 42dvh; padding: 1rem var(--gutter); overflow-wrap: anywhere; }
+.formatted .ql-editor img { max-width: 100%; max-height: 55dvh; object-fit: contain; }
+#library-body .formatted { min-width: 0; border: 1px solid var(--line); border-radius: .6rem; }
+#library-body .formatted .format-bar { padding: .2rem; }
+#library-body .formatted .ql-editor { min-height: 28dvh; max-height: 44dvh; }
+#library-body .formatted .ql-editor p { font: inherit; color: inherit; padding: 0; }
+#library-body .cloud-actions button { background: var(--bar); font-size: .85rem; }
+#library-body .cloud-item { padding: 0; }
+.cloud-item button:first-child { flex: 1; }
+#library-body > input[readonly] { font-size: .85rem; }
+@media (max-width: 44rem) {
+  .format-bar button { min-height: 2.5rem; }
+}

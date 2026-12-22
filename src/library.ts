@@ -1,3 +1,4 @@
+import { plain } from './document'
 import { body, button, dialog, hint, panel, run } from './panel'
 import { exportNotes } from './export'
 import { t, locale } from './i18n'
@@ -12,7 +13,7 @@ const history = document.querySelector<HTMLButtonElement>('#versions')!
 const sorts = { modified: t('Last modified'), created: t('Date created'), title: t('Title') }
 
 export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSidebar>, render: () => void,
-  edit: (value: string) => void, closeMenu: () => void) {
+  edit: (value: string) => void, closeMenu: () => void, create: (text: string) => void) {
   let sort = 'modified'
   let lastDeleted = ''
   function folders(value: string) {
@@ -53,8 +54,8 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
     const deleted = notes.deleted
     if (!deleted.length) hint(t('Empty'))
     for (const note of deleted) {
-      const label = new Date(note.deletedAt!).toLocaleDateString(locale) + ' · ' + (note.encrypted ? t('Protected note') : note.text.trim().slice(0, 55) || t('New note'))
-      button(label, () => preview(label, note.encrypted ? t('Protected note') : note.text, () => restore(note.id), trash))
+      const label = new Date(note.deletedAt!).toLocaleDateString(locale) + ' · ' + (note.encrypted ? t('Protected note') : plain(note.text).trim().slice(0, 55) || t('New note'))
+      button(label, () => preview(label, note.encrypted ? t('Protected note') : plain(note.text), () => restore(note.id), trash))
     }
   }
 
@@ -67,7 +68,7 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
     if (!snapshots.length) hint(t('Empty'))
     for (const v of snapshots) {
       const label = new Date(v.updatedAt).toLocaleString(locale)
-      button(label + ' · ' + v.text.trim().slice(0, 40), () => preview(label, v.text, async () => {
+      button(label + ' · ' + plain(v.text).trim().slice(0, 40), () => preview(label, plain(v.text), async () => {
         if (notes.active?.id !== id) throw Error()
         edit(v.text)
         if (!await notes.readyToLeave()) throw Error()
@@ -154,7 +155,7 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
         else selected.delete(id)
         update()
       }
-      const title = note.encrypted ? t('Protected note') : note.text.trim().split('\n', 1)[0].slice(0, 75) || t('New note')
+      const title = note.encrypted ? t('Protected note') : plain(note.text).trim().split('\n', 1)[0].slice(0, 75) || t('New note')
       row.append(input, title + ' · ' + new Date(note.updatedAt).toLocaleString(locale))
       list.append(row)
       return input
@@ -222,6 +223,7 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
       if (id) { folders(id); dialog.close() }
     })
     button(t('Select notes'), bulk)
+    button(t('Cloud notes and links'), async () => (await import('./cloud')).cloudList(create))
     button(t('Recycle bin') + ' (' + notes.deleted.length + ')', trash)
     button(t('Restore backup'), () => file.click())
     button(t('Keyboard shortcuts'), shortcuts)

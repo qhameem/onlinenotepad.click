@@ -42,7 +42,7 @@ export function setupAnalytics(sharedNoteKey: string) {
   }
   const editor = document.querySelector<HTMLTextAreaElement>('#note')
   const sharedHash = editor ? `#${sharedNoteKey}=` : null
-  const isShared = () => sharedHash !== null && (location.hash.startsWith(sharedHash) || location.hash.startsWith('#locked='))
+  const isShared = () => sharedHash !== null && (location.hash.startsWith(sharedHash) || /^#(locked|live|view)=/.test(location.hash))
   let openedSharedNote = isShared()
   let preference = readPreference()
   let tagAdded = false

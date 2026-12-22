@@ -62,7 +62,7 @@ function localize(html, path, code, routes) {
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }
     const intro = page.heading ? '<h1>' + escape(heading) + '</h1>' +
-      (guide === tag('main') ? '<p class="legal-date">' + escape(t('Last updated December 12, 2026')) + '</p>' : '') +
+      (guide === tag('main') ? '<p class="legal-date">' + escape(t('Last updated December 22, 2026')) + '</p>' : '') +
       '<p>' + escape(description) + '</p>' : ''
     const sections = page.sections.map(([name, ...body]) =>
       '<section><h2>' + escape(name) + '</h2>' + body.map(p => '<p>' + escape(p) + '</p>').join('') + '</section>')

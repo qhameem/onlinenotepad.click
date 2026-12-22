@@ -124,7 +124,45 @@
     "Remove protection from this note and its history?": "Schutz für diese Notiz und ihren Verlauf entfernen?",
     "Link or QR code": "Link oder QR-Code",
     "Password-protected link or QR code": "Link oder QR-Code mit Passwort",
-    "Create protected link": "Geschützten Link erstellen"
+    "Create protected link": "Geschützten Link erstellen",
+    "This link has expired or is unavailable.": "Dieser Link ist abgelaufen oder nicht verfügbar.",
+    "Could not sync. Keep this window open to retry.": "Synchronisierung fehlgeschlagen. Lass das Fenster für einen neuen Versuch offen.",
+    "Too large to sync. Remove images or save a local copy.": "Zu groß für die Synchronisierung. Entferne Bilder oder speichere eine lokale Kopie.",
+    "Expiring link": "Befristeter Link",
+    "Anyone with this link can save a copy. Access ends on": "Jeder mit dem Link kann eine Kopie speichern. Zugriff bis",
+    "Access ends on": "Zugriff bis",
+    "Save a local copy": "Lokale Kopie speichern",
+    "Cloud notes and links": "Cloud-Notizen und Links",
+    "Cloud notes expire after 90 days without edits. Anyone with an edit link can make changes.": "Cloud-Notizen verfallen nach 90 Tagen ohne Bearbeitung. Jeder mit dem Bearbeitungslink kann Änderungen vornehmen.",
+    "Cloud note": "Cloud-Notiz",
+    "Delete from server": "Vom Server löschen",
+    "End access for everyone?": "Zugriff für alle beenden?",
+    "Forget on this device": "Auf diesem Gerät vergessen",
+    "Share edit link": "Bearbeitungslink teilen",
+    "Anyone with this link can edit this cloud note.": "Jeder mit diesem Link kann die Cloud-Notiz bearbeiten.",
+    "Synced": "Synchronisiert",
+    "Syncing…": "Synchronisierung…",
+    "Close without syncing pending changes?": "Schließen, ohne ausstehende Änderungen zu synchronisieren?",
+    "Image": "Bild",
+    "Plain text": "Nur Text",
+    "Remove formatting and images?": "Formatierung und Bilder entfernen?",
+    "Cloud sync and collaboration": "Cloud-Sync und Zusammenarbeit",
+    "Create a separate synced copy. Your local note stays unchanged.": "Erstelle eine separate synchronisierte Kopie. Die lokale Notiz bleibt unverändert.",
+    "Create cloud note": "Cloud-Notiz erstellen",
+    "Host an encrypted snapshot. Anyone with the link can save a copy before it expires.": "Eine verschlüsselte Kopie wird auf dem Server abgelegt. Jeder mit dem Link kann sie vor Ablauf speichern.",
+    "1 hour": "1 Stunde",
+    "1 day": "1 Tag",
+    "7 days": "7 Tage",
+    "Rich text": "Formatierter Text",
+    "Bold": "Fett",
+    "Italic": "Kursiv",
+    "Underline": "Unterstrichen",
+    "Heading": "Überschrift",
+    "Bullet list": "Aufzählung",
+    "Numbered list": "Nummerierte Liste",
+    "Choose a smaller PNG, JPEG or WebP image.": "Wähle ein kleineres PNG-, JPEG- oder WebP-Bild.",
+    "Attach image": "Bild einfügen",
+    "Rich text and images": "Formatierung und Bilder"
   },
   "content": {
     "Online Notepad": "Online-Notizblock",
@@ -287,7 +325,6 @@
     "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "Leerzeichen, Umbrüche und doppelte Zeilen entfernen oder Daten extrahieren.",
     "Apply changes": "Änderungen übernehmen",
     "Languages": "Sprachen",
-    "Last updated December 12, 2026": "Stand 12. Dezember 2026",
     "Google Privacy Policy": "Google-Datenschutz",
     "Character Counter Online": "Zeichenzähler",
     "Text to PDF Converter": "Text in PDF",
@@ -311,11 +348,14 @@
     "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "Erstelle Ordner in der Seitenleiste. Unter „Notizen verwalten“ kannst du mehrere Notizen gemeinsam verschieben, exportieren oder löschen.",
     "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "Öffne die Markdown-Vorschau unter „Weitere Werkzeuge“. Lade die Notiz als .md-, TXT- oder PDF-Datei herunter.",
     "Share by link or QR code": "Per Link oder QR-Code teilen",
-    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "Sende eine Kopie per Link oder scanne den QR-Code mit einem anderen Gerät. Schütze die Kopie bei Bedarf mit einem Passwort.",
     "Password protection": "Passwortschutz",
     "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "Wähle „Notiz schützen“ unter „Weitere Werkzeuge“, um Text und Versionsverlauf zu verschlüsseln. Bewahre das Passwort sicher auf.",
     "Find text in the current note, check each match in context and replace one occurrence or all of them.": "Suche in der aktuellen Notiz, prüfe die Treffer im Kontext und ersetze einzelne oder alle Vorkommen.",
-    "Markdown and downloads": "Markdown und Downloads"
+    "Markdown and downloads": "Markdown und Downloads",
+    "Use More tools to format headings, lists and emphasis. Insert PNG, JPEG or WebP images. JSON backups keep formatting and images.": "Formatiere Überschriften, Listen und Hervorhebungen unter „Weitere Werkzeuge“. Füge PNG-, JPEG- oder WebP-Bilder ein. JSON-Sicherungen behalten Formatierung und Bilder.",
+    "Open Share to create a synced copy. Open its edit link on another device or share it to write together in real time.": "Erstelle über „Teilen“ eine synchronisierte Kopie. Öffne den Bearbeitungslink auf einem anderen Gerät oder teile ihn, um in Echtzeit zusammenzuarbeiten.",
+    "Share a copy by link or QR code, optionally with a password. For temporary access, create a hosted link lasting 1 hour, 1 day or 7 days.": "Teile eine Kopie per Link oder QR-Code, auf Wunsch mit Passwort. Befristete Links gelten für 1 Stunde, 1 Tag oder 7 Tage.",
+    "Last updated December 22, 2026": "Stand 22. Dezember 2026"
   },
   "pages": {
     "/": {
@@ -328,7 +368,7 @@
         ],
         [
           "Wo sind meine Notizen gespeichert?",
-          "IndexedDB speichert Notizen im Browserprofil ohne Synchronisierung. Bei Speicherfehlern den Tab offen lassen und den Text kopieren oder herunterladen. Vor dem Löschen der Daten oder Schließen privater Fenster eine TXT sichern."
+          "Lokale Entwürfe bleiben im Browser. Cloud-Notizen und befristete Links laden verschlüsselte Kopien hoch. Der vollständige Link enthält den Schlüssel. Der Browser speichert Links und Titel unter „Notizen verwalten“. Beim Löschen der Websitedaten bleiben die Serverkopien bestehen. Bei Speicherfehlern den Tab offen lassen und den Text kopieren oder herunterladen. Vor dem Löschen der Daten oder Schließen privater Fenster eine TXT sichern."
         ],
         [
           "Wer kann meine Notizen lesen?",
@@ -345,7 +385,7 @@
           ],
           [
             "Wie übertrage ich eine Notiz auf ein anderes Gerät?",
-            "TXT herunterladen, auf das andere Gerät übertragen und über das Ordnersymbol öffnen. Änderungen an der Kopie lassen das Original unverändert."
+            "Erstelle über „Teilen“ eine synchronisierte Kopie. Öffne den Bearbeitungslink auf einem anderen Gerät oder teile ihn, um in Echtzeit zusammenzuarbeiten. TXT herunterladen, auf das andere Gerät übertragen und über das Ordnersymbol öffnen. Änderungen an der Kopie lassen das Original unverändert."
           ],
           [
             "Kann ich eine gelöschte Notiz wiederherstellen?",
@@ -422,7 +462,10 @@
         ],
         [
           "Geteilte Links",
-          "Links und QR-Codes enthalten eine Kopie nach dem # in der URL. Jeder mit dem normalen Link kann sie lesen. Geschützte Kopien erfordern das Passwort. Das Löschen des Originals macht Kopien nicht ungültig."
+          "Links und QR-Codes enthalten eine Kopie nach dem # in der URL. Jeder mit dem normalen Link kann sie lesen. Geschützte Kopien erfordern das Passwort. Das Löschen des Originals macht Kopien nicht ungültig.",
+          "Lokale Entwürfe bleiben im Browser. Cloud-Notizen und befristete Links laden verschlüsselte Kopien hoch. Der vollständige Link enthält den Schlüssel. Der Browser speichert Links und Titel unter „Notizen verwalten“. Beim Löschen der Websitedaten bleiben die Serverkopien bestehen.",
+          "Links verfallen nach 1 Stunde, 1 Tag oder 7 Tagen. Cloud-Notizen verfallen nach 90 Tagen ohne Bearbeitung. Lösche Serverkopien im ursprünglichen Browser. Von anderen gespeicherte Kopien bleiben erhalten.",
+          "Zum Schutz vor Missbrauch zählt der Server Uploads und Bytes über einen stündlich wechselnden Hash der IP-Adresse. Abgelaufene Einträge werden bei der Bereinigung entfernt."
         ],
         [
           "Besuche und Analyse",
@@ -443,7 +486,8 @@
       "sections": [
         [
           "Nutzung",
-          "Im Browser kostenlos ohne Konto Klartext schreiben, speichern und teilen. Gesetze und Rechte anderer achten. Keine rechtswidrigen Inhalte teilen oder den Dienst stören."
+          "Im Browser kostenlos ohne Konto Klartext schreiben, speichern und teilen. Gesetze und Rechte anderer achten. Keine rechtswidrigen Inhalte teilen oder den Dienst stören.",
+          "Links verfallen nach 1 Stunde, 1 Tag oder 7 Tagen. Cloud-Notizen verfallen nach 90 Tagen ohne Bearbeitung. Lösche Serverkopien im ursprünglichen Browser. Von anderen gespeicherte Kopien bleiben erhalten."
         ],
         [
           "Eigentum und Sicherungen",

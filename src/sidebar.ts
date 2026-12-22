@@ -1,3 +1,4 @@
+import { plain } from './document'
 import { t, quantity, locale } from './i18n'
 import type { Note } from './storage'
 
@@ -119,7 +120,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
     update(note: Note, batch = false) {
       const item = rows.get(note.id) ?? makeRow(note.id)
       rows.set(note.id, item)
-      const text = note.encrypted ? t('Protected note') : note.text.trim()
+      const text = note.encrypted ? t('Protected note') : plain(note.text).trim()
       const first = text.split(/\r?\n/, 1)[0]
       item.title.textContent = first.slice(0, 100) || t('New note')
       const preview = text ? text.slice(first.length).trimStart().slice(0, 150) : t('Empty')

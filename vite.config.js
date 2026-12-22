@@ -12,9 +12,16 @@ const pages = [
     .map(entry => `blog/${entry.name}/index.html`),
 ]
 
+const proxy = { '/notes.php': 'http://127.0.0.1:4183' }
+
 export default defineConfig({
+  server: { proxy },
+  preview: { proxy },
   plugins: [{
     name: 'site-layout',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'notes.php', source: readFileSync('server/notes.php') })
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, { filename }) {

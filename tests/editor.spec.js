@@ -148,7 +148,7 @@ test('mobile menus and distinct cards in every language', async ({ page }) => {
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(361)
     const titles = await page.locator('.features h3').allTextContents()
-    expect(titles.length).toBe(22)
+    expect(titles.length).toBe(24)
     expect(new Set(titles).size).toBe(titles.length)
   }
 })

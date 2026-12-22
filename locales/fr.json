@@ -124,7 +124,45 @@
     "Remove protection from this note and its history?": "Retirer la protection de cette note et de son historique ?",
     "Link or QR code": "Lien ou code QR",
     "Password-protected link or QR code": "Lien ou code QR protégé par mot de passe",
-    "Create protected link": "Créer un lien protégé"
+    "Create protected link": "Créer un lien protégé",
+    "This link has expired or is unavailable.": "Ce lien a expiré ou est indisponible.",
+    "Could not sync. Keep this window open to retry.": "Échec de la synchronisation. Gardez cette fenêtre ouverte pour réessayer.",
+    "Too large to sync. Remove images or save a local copy.": "Note trop volumineuse. Retirez des images ou enregistrez une copie locale.",
+    "Expiring link": "Lien temporaire",
+    "Anyone with this link can save a copy. Access ends on": "Toute personne ayant ce lien peut enregistrer une copie. Accès jusqu’au",
+    "Access ends on": "Accès jusqu’au",
+    "Save a local copy": "Enregistrer une copie locale",
+    "Cloud notes and links": "Notes en ligne et liens",
+    "Cloud notes expire after 90 days without edits. Anyone with an edit link can make changes.": "Les notes en ligne expirent après 90 jours sans modification. Toute personne disposant du lien d’édition peut les modifier.",
+    "Cloud note": "Note en ligne",
+    "Delete from server": "Supprimer du serveur",
+    "End access for everyone?": "Retirer l’accès à tout le monde ?",
+    "Forget on this device": "Oublier sur cet appareil",
+    "Share edit link": "Partager le lien d’édition",
+    "Anyone with this link can edit this cloud note.": "Toute personne disposant de ce lien peut modifier la note en ligne.",
+    "Synced": "Synchronisé",
+    "Syncing…": "Synchronisation…",
+    "Close without syncing pending changes?": "Fermer sans synchroniser les modifications en attente ?",
+    "Image": "Image",
+    "Plain text": "Texte brut",
+    "Remove formatting and images?": "Supprimer la mise en forme et les images ?",
+    "Cloud sync and collaboration": "Synchronisation et collaboration",
+    "Create a separate synced copy. Your local note stays unchanged.": "Créez une copie synchronisée distincte. Votre note locale reste inchangée.",
+    "Create cloud note": "Créer une note en ligne",
+    "Host an encrypted snapshot. Anyone with the link can save a copy before it expires.": "Hébergez une copie chiffrée. Toute personne disposant du lien peut l’enregistrer avant son expiration.",
+    "1 hour": "1 heure",
+    "1 day": "1 jour",
+    "7 days": "7 jours",
+    "Rich text": "Texte enrichi",
+    "Bold": "Gras",
+    "Italic": "Italique",
+    "Underline": "Souligné",
+    "Heading": "Titre",
+    "Bullet list": "Liste à puces",
+    "Numbered list": "Liste numérotée",
+    "Choose a smaller PNG, JPEG or WebP image.": "Choisissez une image PNG, JPEG ou WebP plus petite.",
+    "Attach image": "Joindre une image",
+    "Rich text and images": "Texte enrichi et images"
   },
   "content": {
     "Online Notepad": "Bloc-notes en ligne",
@@ -287,7 +325,6 @@
     "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "Supprimez espaces, retours et doublons ou extrayez des données du texte.",
     "Apply changes": "Appliquer les modifications",
     "Languages": "Langues",
-    "Last updated December 12, 2026": "Mise à jour du 12 décembre 2026",
     "Google Privacy Policy": "Confidentialité Google",
     "Character Counter Online": "Compteur de caractères",
     "Text to PDF Converter": "Texte en PDF",
@@ -311,11 +348,14 @@
     "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "Créez des dossiers dans la barre latérale. Dans « Gérer les notes », sélectionnez plusieurs notes pour les déplacer, les exporter ou les supprimer ensemble.",
     "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "Affichez l’aperçu Markdown dans « Autres outils ». Téléchargez votre note au format .md, TXT ou PDF.",
     "Share by link or QR code": "Partager par lien ou code QR",
-    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "Envoyez une copie par lien ou scannez un code QR sur un autre appareil. Ajoutez un mot de passe pour protéger la copie.",
     "Password protection": "Protection par mot de passe",
     "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "Choisissez « Protéger la note » dans « Autres outils » pour chiffrer le texte et son historique. Conservez votre mot de passe en lieu sûr.",
     "Find text in the current note, check each match in context and replace one occurrence or all of them.": "Recherchez du texte dans la note, vérifiez chaque résultat en contexte et remplacez une occurrence ou toutes.",
-    "Markdown and downloads": "Markdown et téléchargements"
+    "Markdown and downloads": "Markdown et téléchargements",
+    "Use More tools to format headings, lists and emphasis. Insert PNG, JPEG or WebP images. JSON backups keep formatting and images.": "Dans « Autres outils », ajoutez des titres, des listes et des images PNG, JPEG ou WebP. Les sauvegardes JSON conservent la mise en forme et les images.",
+    "Open Share to create a synced copy. Open its edit link on another device or share it to write together in real time.": "Ouvrez le menu de partage pour créer une copie synchronisée. Ouvrez son lien d’édition sur un autre appareil ou partagez-le pour écrire ensemble en temps réel.",
+    "Share a copy by link or QR code, optionally with a password. For temporary access, create a hosted link lasting 1 hour, 1 day or 7 days.": "Partagez une copie par lien ou code QR, avec mot de passe facultatif. Pour un accès temporaire, créez un lien hébergé valable 1 heure, 1 jour ou 7 jours.",
+    "Last updated December 22, 2026": "Mise à jour du 22 décembre 2026"
   },
   "pages": {
     "/": {
@@ -328,7 +368,7 @@
         ],
         [
           "Où sont stockées mes notes ?",
-          "IndexedDB conserve les notes dans ce profil de navigateur, sans synchronisation. En cas d’échec, gardez l’onglet ouvert et copiez ou téléchargez le texte. Exportez un TXT avant d’effacer les données ou de fermer une fenêtre privée."
+          "Les brouillons locaux restent dans le navigateur. Les notes en ligne et les liens temporaires envoient des copies chiffrées au serveur. Le lien complet contient la clé. Le navigateur conserve liens et titres dans « Gérer les notes ». Effacer les données du site laisse les copies sur le serveur. En cas d’échec, gardez l’onglet ouvert et copiez ou téléchargez le texte. Exportez un TXT avant d’effacer les données ou de fermer une fenêtre privée."
         ],
         [
           "Qui peut lire mes notes ?",
@@ -345,7 +385,7 @@
           ],
           [
             "Comment transférer une note vers un autre appareil ?",
-            "Téléchargez le TXT, transférez-le sur l’autre appareil et ouvrez-le via l’icône de dossier. Modifier la copie ne change pas l’original."
+            "Ouvrez le menu de partage pour créer une copie synchronisée. Ouvrez son lien d’édition sur un autre appareil ou partagez-le pour écrire ensemble en temps réel. Téléchargez le TXT, transférez-le sur l’autre appareil et ouvrez-le via l’icône de dossier. Modifier la copie ne change pas l’original."
           ],
           [
             "Puis-je récupérer une note supprimée ?",
@@ -422,7 +462,10 @@
         ],
         [
           "Liens partagés",
-          "Les liens et codes QR contiennent une copie après le # dans l’URL. Toute personne ayant un lien ordinaire peut la lire. Les copies protégées exigent le mot de passe. Supprimer l’original ne révoque pas les copies."
+          "Les liens et codes QR contiennent une copie après le # dans l’URL. Toute personne ayant un lien ordinaire peut la lire. Les copies protégées exigent le mot de passe. Supprimer l’original ne révoque pas les copies.",
+          "Les brouillons locaux restent dans le navigateur. Les notes en ligne et les liens temporaires envoient des copies chiffrées au serveur. Le lien complet contient la clé. Le navigateur conserve liens et titres dans « Gérer les notes ». Effacer les données du site laisse les copies sur le serveur.",
+          "Les liens temporaires expirent après 1 heure, 1 jour ou 7 jours. Les notes en ligne expirent après 90 jours sans modification. Le navigateur d’origine permet de supprimer les copies hébergées. Les copies enregistrées par les autres restent disponibles.",
+          "Pour limiter les abus, le serveur compte les envois et les octets via un hachage horaire de l’adresse IP. Les données expirées sont supprimées lors du nettoyage."
         ],
         [
           "Visites et mesure d’audience",
@@ -443,7 +486,8 @@
       "sections": [
         [
           "Utilisation du bloc-notes",
-          "Rédigez, enregistrez et partagez du texte brut gratuitement sans compte dans le navigateur. Respectez la loi et les droits d’autrui. Ne diffusez rien d’illégal et ne perturbez pas le service."
+          "Rédigez, enregistrez et partagez du texte brut gratuitement sans compte dans le navigateur. Respectez la loi et les droits d’autrui. Ne diffusez rien d’illégal et ne perturbez pas le service.",
+          "Les liens temporaires expirent après 1 heure, 1 jour ou 7 jours. Les notes en ligne expirent après 90 jours sans modification. Le navigateur d’origine permet de supprimer les copies hébergées. Les copies enregistrées par les autres restent disponibles."
         ],
         [
           "Propriété et sauvegardes",

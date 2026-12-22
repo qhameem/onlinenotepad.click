@@ -1,3 +1,5 @@
+import { setupFormatMode } from './format-mode'
+import { plain } from './document'
 import { setupLibrary } from './library'
 import { exportNotes } from './export'
 import { run } from './panel'
@@ -28,6 +30,7 @@ const notes = new Notes(id => {
   addNote.disabled = !notes.canCreate || notes.deleting
   library.update()
   tools.update()
+  format.update()
   backup.disabled = notes.deleting || !!notes.placeholder
 })
 const toolbar = setupToolbar(editor, showStatus, createNote)
@@ -45,13 +48,15 @@ const sidebar = setupSidebar(id => {
   if (note) sidebar.update(note)
 }, deleteNote)
 
-const library = setupLibrary(notes, sidebar, renderSelection, edit, toolbar.closeMenu)
+const library = setupLibrary(notes, sidebar, renderSelection, edit, toolbar.closeMenu, createNote)
+
+const format = setupFormatMode(notes, editor, toolbar.closeMenu, text => edit(text, true))
 
 const tools = setupNoteTools(notes, editor, toolbar.closeMenu, () => {
   sidebar.resetSearch()
   sidebar.update(notes.active!)
   renderSelection()
-}, edit)
+}, edit, createNote)
 
 backup.addEventListener('click', () => run(() => exportNotes(notes)))
 
@@ -73,22 +78,24 @@ function renderEditor() {
   const characters = Array.from(text).length
   count.textContent = quantity(words, 'word') + ' · ' + quantity(characters, 'character')
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
+  format.update()
 }
 
 function renderSelection() {
   const note = notes.active!
   editor.spellcheck = !note.encrypted
-  editor.value = notes.text
+  format.render()
   editor.readOnly = notes.deleting || notes.locked
   sidebar.select(note.id)
   renderStatus()
   renderEditor()
 }
 
-function edit(text: string) {
+function edit(text: string, richInput = false) {
   notes.edit(text, library.folder)
   const note = notes.active!
-  if (editor.value !== text) editor.value = text
+  if (richInput) editor.value = plain(text)
+  else if (format.active || editor.value !== text) format.render()
   sidebar.update(note)
   sidebar.select(note.id)
   renderStatus()
@@ -213,6 +220,11 @@ async function start() {
   addNote.disabled = !notes.canCreate
 
   const openSharedNote = () => {
+    if (/^#(live|view)=/.test(location.hash)) {
+      const hash = location.hash
+      if (!document.querySelector('dialog[open]')) run(async () => (await import('./cloud')).openCloud(hash, createNote))
+      return
+    }
     if (location.hash.startsWith('#locked=')) {
       if (!document.querySelector('dialog[open]')) tools.receive(location.hash.slice(8))
       return

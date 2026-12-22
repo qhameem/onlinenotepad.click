@@ -124,7 +124,45 @@
     "Remove protection from this note and its history?": "¿Quitar la protección de esta nota y su historial?",
     "Link or QR code": "Enlace o código QR",
     "Password-protected link or QR code": "Enlace o código QR con contraseña",
-    "Create protected link": "Crear enlace protegido"
+    "Create protected link": "Crear enlace protegido",
+    "This link has expired or is unavailable.": "Este enlace ha caducado o no está disponible.",
+    "Could not sync. Keep this window open to retry.": "No se pudo sincronizar. Mantén esta ventana abierta para reintentarlo.",
+    "Too large to sync. Remove images or save a local copy.": "Demasiado grande. Quita imágenes o guarda una copia local.",
+    "Expiring link": "Enlace temporal",
+    "Anyone with this link can save a copy. Access ends on": "Quien tenga este enlace puede guardar una copia. El acceso termina el",
+    "Access ends on": "Acceso hasta el",
+    "Save a local copy": "Guardar copia local",
+    "Cloud notes and links": "Notas en la nube y enlaces",
+    "Cloud notes expire after 90 days without edits. Anyone with an edit link can make changes.": "Las notas caducan tras 90 días sin cambios. Cualquiera con el enlace de edición puede modificarlas.",
+    "Cloud note": "Nota en la nube",
+    "Delete from server": "Eliminar del servidor",
+    "End access for everyone?": "¿Retirar el acceso a todos?",
+    "Forget on this device": "Olvidar en este dispositivo",
+    "Share edit link": "Compartir enlace de edición",
+    "Anyone with this link can edit this cloud note.": "Cualquiera con este enlace puede editar esta nota en la nube.",
+    "Synced": "Sincronizado",
+    "Syncing…": "Sincronizando…",
+    "Close without syncing pending changes?": "¿Cerrar sin sincronizar los cambios pendientes?",
+    "Image": "Imagen",
+    "Plain text": "Texto plano",
+    "Remove formatting and images?": "¿Quitar el formato y las imágenes?",
+    "Cloud sync and collaboration": "Sincronización y colaboración",
+    "Create a separate synced copy. Your local note stays unchanged.": "Crea una copia sincronizada aparte. Tu nota local no cambia.",
+    "Create cloud note": "Crear nota en la nube",
+    "Host an encrypted snapshot. Anyone with the link can save a copy before it expires.": "Guarda una copia cifrada en el servidor. Quien tenga el enlace podrá guardarla antes de que caduque.",
+    "1 hour": "1 hora",
+    "1 day": "1 día",
+    "7 days": "7 días",
+    "Rich text": "Texto enriquecido",
+    "Bold": "Negrita",
+    "Italic": "Cursiva",
+    "Underline": "Subrayado",
+    "Heading": "Encabezado",
+    "Bullet list": "Lista con viñetas",
+    "Numbered list": "Lista numerada",
+    "Choose a smaller PNG, JPEG or WebP image.": "Elige una imagen PNG, JPEG o WebP más pequeña.",
+    "Attach image": "Adjuntar imagen",
+    "Rich text and images": "Texto enriquecido e imágenes"
   },
   "content": {
     "Online Notepad": "Bloc de notas online",
@@ -287,7 +325,6 @@
     "Remove extra spaces, line breaks and duplicate lines, or extract details from pasted text.": "Elimina espacios, saltos de línea y duplicados o extrae datos del texto.",
     "Apply changes": "Aplicar cambios",
     "Languages": "Idiomas",
-    "Last updated December 12, 2026": "Actualizado el 12 de diciembre de 2026",
     "Google Privacy Policy": "Privacidad de Google",
     "Character Counter Online": "Contador de caracteres",
     "Text to PDF Converter": "Texto a PDF",
@@ -311,11 +348,14 @@
     "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "Crea carpetas en la barra lateral. En Gestionar notas, selecciona varias para moverlas, exportarlas o eliminarlas juntas.",
     "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "Usa la vista previa de Markdown en Más herramientas. Descarga tu nota como archivo .md, TXT o PDF.",
     "Share by link or QR code": "Compartir por enlace o código QR",
-    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "Envía una copia por enlace o escanea un código QR en otro dispositivo. Añade una contraseña para proteger la copia.",
     "Password protection": "Protección con contraseña",
     "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "Elige Proteger nota en Más herramientas para cifrar el texto y su historial de versiones. Guarda bien la contraseña.",
     "Find text in the current note, check each match in context and replace one occurrence or all of them.": "Busca texto en la nota actual, revisa cada coincidencia en contexto y reemplaza una o todas.",
-    "Markdown and downloads": "Markdown y descargas"
+    "Markdown and downloads": "Markdown y descargas",
+    "Use More tools to format headings, lists and emphasis. Insert PNG, JPEG or WebP images. JSON backups keep formatting and images.": "En Más herramientas, añade títulos, listas y énfasis. Inserta imágenes PNG, JPEG o WebP. Las copias JSON conservan el formato y las imágenes.",
+    "Open Share to create a synced copy. Open its edit link on another device or share it to write together in real time.": "Abre Compartir para crear una copia sincronizada. Abre el enlace de edición en otro dispositivo o compártelo para escribir juntos en tiempo real.",
+    "Share a copy by link or QR code, optionally with a password. For temporary access, create a hosted link lasting 1 hour, 1 day or 7 days.": "Comparte por enlace o código QR con contraseña opcional. Para dar acceso temporal, crea un enlace alojado de 1 hora, 1 día o 7 días.",
+    "Last updated December 22, 2026": "Actualizado el 22 de diciembre de 2026"
   },
   "pages": {
     "/": {
@@ -328,7 +368,7 @@
         ],
         [
           "¿Dónde se guardan mis notas?",
-          "IndexedDB guarda las notas en el perfil del navegador, sin sincronización. Si falla el guardado, mantén abierta la pestaña y copia o descarga el texto. Antes de borrar datos o cerrar una ventana privada, guarda un TXT."
+          "Los borradores locales permanecen en el navegador. Las notas en la nube y los enlaces temporales suben copias cifradas. El enlace contiene la clave. El navegador guarda enlaces y títulos en Gestionar notas. Borrar los datos del sitio elimina estos accesos, pero las copias del servidor permanecen. Si falla el guardado, mantén abierta la pestaña y copia o descarga el texto. Antes de borrar datos o cerrar una ventana privada, guarda un TXT."
         ],
         [
           "¿Quién puede leer mis notas?",
@@ -345,7 +385,7 @@
           ],
           [
             "¿Cómo paso una nota a otro dispositivo?",
-            "Descarga el TXT, transfiérelo al otro dispositivo y ábrelo con el icono de carpeta. Editar la copia no cambia el archivo original."
+            "Abre Compartir para crear una copia sincronizada. Abre el enlace de edición en otro dispositivo o compártelo para escribir juntos en tiempo real. Descarga el TXT, transfiérelo al otro dispositivo y ábrelo con el icono de carpeta. Editar la copia no cambia el archivo original."
           ],
           [
             "¿Puedo recuperar una nota eliminada?",
@@ -422,7 +462,10 @@
         ],
         [
           "Enlaces compartidos",
-          "Los enlaces y códigos QR contienen una copia después de # en la URL. Cualquiera con un enlace normal puede leerla. Las copias protegidas requieren contraseña. Eliminar el original no invalida las copias."
+          "Los enlaces y códigos QR contienen una copia después de # en la URL. Cualquiera con un enlace normal puede leerla. Las copias protegidas requieren contraseña. Eliminar el original no invalida las copias.",
+          "Los borradores locales permanecen en el navegador. Las notas en la nube y los enlaces temporales suben copias cifradas. El enlace contiene la clave. El navegador guarda enlaces y títulos en Gestionar notas. Borrar los datos del sitio elimina estos accesos, pero las copias del servidor permanecen.",
+          "Los enlaces temporales caducan en 1 hora, 1 día o 7 días. Las notas en la nube caducan tras 90 días sin cambios. Puedes borrar copias alojadas desde el navegador original. Las copias guardadas por otros permanecen.",
+          "Para limitar el abuso, el servidor cuenta las subidas y los bytes mediante un hash de la dirección IP que cambia cada hora. Los registros caducados se eliminan durante la limpieza."
         ],
         [
           "Visitas y análisis",
@@ -443,7 +486,8 @@
       "sections": [
         [
           "Uso del bloc",
-          "Escribe, guarda y comparte texto plano gratis sin cuenta en el navegador. Respeta la ley y los derechos ajenos. No compartas material ilegal ni interfieras con el servicio."
+          "Escribe, guarda y comparte texto plano gratis sin cuenta en el navegador. Respeta la ley y los derechos ajenos. No compartas material ilegal ni interfieras con el servicio.",
+          "Los enlaces temporales caducan en 1 hora, 1 día o 7 días. Las notas en la nube caducan tras 90 días sin cambios. Puedes borrar copias alojadas desde el navegador original. Las copias guardadas por otros permanecen."
         ],
         [
           "Propiedad y copias",

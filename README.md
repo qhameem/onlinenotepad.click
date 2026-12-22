@@ -40,3 +40,13 @@ GitHub Actions builds and deploys pushes to `main` to `/www/wwwroot/onlinenotepa
 ## License
 
 MIT
+
+## Optional cloud notes on OpenLiteSpeed and aaPanel
+
+- The build copies `server/notes.php` to `dist/notes.php`. Use PHP 8.1+ with PDO SQLite, HTTPS and a PHP handler for this site. Route POST requests to `/notes.php` unchanged. Exclude this endpoint from page caches. Allow 4 MiB request bodies at the web server, PHP and proxy.
+- Create a private directory outside the web root, writable only by the site's PHP user (mode 0700). The default for this site's document root is `/www/wwwroot/.onlinenotepad-private`. Override with the PHP environment variable `NOTEPAD_DATA_DIR`. Include just that directory in this site's aaPanel open_basedir allowlist alongside the existing paths. Keep the directory outside rsync deployments.
+- The database and schema initialize on first use. Schedule `php /www/wwwroot/onlinenotepad.click/notes.php purge` hourly in aaPanel under the PHP user with the same directory setting and PHP version. Expiry is enforced on every read and write. New uploads also remove expired records.
+- The PHP endpoint stores encrypted content, hashed access tokens, revisions, expiry dates and hourly rate counters. The edit link contains a bearer token and a decryption secret. Owner deletion requires an additional token kept by the originating browser. Losing the browser data loses that control. Snapshots expire after 1 hour, 1 day or 7 days. Cloud documents expire after 90 days without edits.
+- Each cloud document is independent of the original local draft. While open, clients poll for revisions and merge concurrent Yjs edits. Wait for Synced before closing. An offline client retries while open and can save a local copy. Only local notes are included in JSON backups.
+- Defaults are 4 MiB per encrypted request, 1 GiB total payload storage, 120 creations and 256 MiB uploaded per source IP per hour. Monitor disk use including SQLite WAL overhead. Configure trusted client IP handling if behind a proxy. This SQLite backend targets a single server.
+- For local development, Vite proxies `/notes.php` to a PHP server on `127.0.0.1:4183` serving the `server` directory. Set `NOTEPAD_DATA_DIR` to a private temporary directory. The browser suite (`npm test`) uses an isolated SQLite database and requires PHP with PDO SQLite and Playwright Chromium.
