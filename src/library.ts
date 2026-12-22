@@ -1,12 +1,11 @@
+import { body, button, dialog, hint, panel, run } from './panel'
+import { exportNotes } from './export'
 import { t, locale } from './i18n'
 import type { Notes } from './notes'
 import type { Note } from './storage'
 import type { setupSidebar } from './sidebar'
 
 const filter = document.querySelector<HTMLSelectElement>('#folder-filter')!
-const dialog = document.querySelector<HTMLDialogElement>('#library')!
-const title = document.querySelector<HTMLElement>('#library-title')!
-const body = document.querySelector<HTMLElement>('#library-body')!
 const manage = document.querySelector<HTMLButtonElement>('#manage-notes')!
 const move = document.querySelector<HTMLButtonElement>('#move-note')!
 const history = document.querySelector<HTMLButtonElement>('#versions')!
@@ -16,37 +15,6 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
   edit: (value: string) => void, closeMenu: () => void) {
   let sort = 'modified'
   let lastDeleted = ''
-  let busy = false
-
-  function run(action: () => unknown) {
-    if (busy || notes.deleting) return
-    busy = true
-    Promise.resolve().then(action).catch(() => alert(t('Could not complete this action. Check the file, storage or other tabs.')))
-      .finally(() => { busy = false })
-  }
-
-  function panel(label: string) {
-    title.textContent = label
-    body.replaceChildren()
-    if (!dialog.open) dialog.showModal()
-    dialog.scrollTop = 0
-    document.getElementById('library-close')!.focus()
-  }
-
-  function button(label: string, action: () => unknown, primary = false) {
-    const el = document.createElement('button')
-    el.textContent = label
-    if (primary) el.className = 'primary'
-    el.onclick = () => run(action)
-    body.append(el)
-  }
-
-  function hint(text: string) {
-    const el = document.createElement('p')
-    el.textContent = text
-    body.append(el)
-  }
-
   function folders(value: string) {
     filter.replaceChildren(new Option(t('All notes'), ''))
     notes.folders.sort((a, b) => a.name.localeCompare(b.name, locale))
@@ -85,8 +53,8 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
     const deleted = notes.deleted
     if (!deleted.length) hint(t('Empty'))
     for (const note of deleted) {
-      const label = new Date(note.deletedAt!).toLocaleDateString(locale) + ' · ' + (note.text.trim().slice(0, 55) || t('New note'))
-      button(label, () => preview(label, note.text, () => restore(note.id), trash))
+      const label = new Date(note.deletedAt!).toLocaleDateString(locale) + ' · ' + (note.encrypted ? t('Protected note') : note.text.trim().slice(0, 55) || t('New note'))
+      button(label, () => preview(label, note.encrypted ? t('Protected note') : note.text, () => restore(note.id), trash))
     }
   }
 
@@ -163,6 +131,74 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
     reveal(await notes.importBackup(await selected.text()))
   })
 
+  function bulk() {
+    panel(t('Select notes'))
+    const visible = sidebar.visible()
+    if (!visible.length) return hint(t('Empty'))
+    const byId = new Map(notes.items.map(note => [note.id, note]))
+    const selected = new Set<string>()
+    const list = document.createElement('div')
+    list.className = 'bulk-list'
+    const all = document.createElement('input')
+    all.type = 'checkbox'
+    const label = document.createElement('label')
+    label.append(all, t('Select all'))
+    body.append(label, list)
+    const rows = visible.map(id => {
+      const note = byId.get(id)!
+      const row = document.createElement('label')
+      const input = document.createElement('input')
+      input.type = 'checkbox'
+      input.onchange = () => {
+        if (input.checked) selected.add(id)
+        else selected.delete(id)
+        update()
+      }
+      const title = note.encrypted ? t('Protected note') : note.text.trim().split('\n', 1)[0].slice(0, 75) || t('New note')
+      row.append(input, title + ' · ' + new Date(note.updatedAt).toLocaleString(locale))
+      list.append(row)
+      return input
+    })
+    all.onchange = () => {
+      rows.forEach((input, i) => {
+        input.checked = all.checked
+        if (all.checked) selected.add(visible[i])
+        else selected.delete(visible[i])
+      })
+      update()
+    }
+    async function apply(action: 'move' | 'delete', folder?: string) {
+      const ids = [...selected]
+      await notes.batch(ids, action, folder)
+      if (action === 'delete') for (const id of ids) sidebar.remove(id)
+      folders('')
+      sidebar.order(sort, notes.items.filter(note => note.id !== notes.placeholder))
+      render()
+      dialog.close()
+    }
+    const actions = [
+      button(t('Move to folder'), () => {
+        panel(t('Move to folder'))
+        button(t('No folder'), () => apply('move'))
+        for (const f of notes.folders) button(f.name, () => apply('move', f.id))
+        button(t('New folder'), async () => {
+          const id = await nameFolder()
+          if (id) await apply('move', id)
+        })
+      }),
+      button(t('Export selected'), () => exportNotes(notes, selected)),
+      button(t('Delete selected'), () => {
+        if (confirm(t('Move selected notes to the recycle bin?') + ' (' + selected.size + ')')) return apply('delete')
+      }),
+    ]
+    function update() {
+      all.checked = selected.size === visible.length
+      all.indeterminate = selected.size > 0 && !all.checked
+      for (const action of actions) action.disabled = !selected.size
+    }
+    update()
+  }
+
   manage.onclick = () => {
     panel(t('Manage notes'))
     const label = document.createElement('label')
@@ -185,11 +221,12 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
       const id = await nameFolder(filter.value)
       if (id) { folders(id); dialog.close() }
     })
+    button(t('Select notes'), bulk)
     button(t('Recycle bin') + ' (' + notes.deleted.length + ')', trash)
     button(t('Restore backup'), () => file.click())
     button(t('Keyboard shortcuts'), shortcuts)
   }
-  document.getElementById('library-close')!.onclick = () => dialog.close()
+
 
   return {
     get folder() { return filter.value || undefined },
@@ -201,7 +238,8 @@ export function setupLibrary(notes: Notes, sidebar: ReturnType<typeof setupSideb
     },
     update() {
       manage.disabled = !notes.canCreate || notes.deleting
-      move.disabled = history.disabled = manage.disabled || !!notes.placeholder
+      move.disabled = manage.disabled || !!notes.placeholder
+      history.disabled = move.disabled || notes.locked
     },
     deleted(id: string) { lastDeleted = id },
     undo() { if (lastDeleted) run(() => restore(lastDeleted)) },

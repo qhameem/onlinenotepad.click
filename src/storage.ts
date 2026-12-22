@@ -6,6 +6,7 @@ export interface Note {
   createdAt?: number
   folder?: string
   deletedAt?: number
+  encrypted?: boolean
 }
 
 export interface StoredNote extends Note {
@@ -78,9 +79,12 @@ export function writeNote(
   id: string,
   expected: Revision,
   replacement: StoredNote,
+  rewrittenHistory?: Version[],
 ): Promise<void> {
   return new Promise((resolve, reject) => {
-    const transaction = database.transaction([storeName, 'versions'], 'readwrite')
+    const stores = [storeName, 'versions']
+    if (id === 'legacy-draft' && rewrittenHistory && database.objectStoreNames.contains('drafts')) stores.push('drafts')
+    const transaction = database.transaction(stores, 'readwrite')
     const store = transaction.objectStore(storeName)
     let conflict = false
 
@@ -94,6 +98,13 @@ export function writeNote(
         return
       }
       store.put(replacement)
+      if (rewrittenHistory) {
+        transaction.objectStore('versions').put(rewrittenHistory, id)
+        if (id === 'legacy-draft' && transaction.objectStoreNames.contains('drafts')) {
+          transaction.objectStore('drafts').delete('current')
+        }
+        return
+      }
       const old: StoredNote | undefined = request.result
       if (!old?.text || old.text === replacement.text) return
       const versions = transaction.objectStore('versions')
@@ -136,5 +147,22 @@ export function saveBatch(db: IDBDatabase, folders: Folder[], notes: StoredNote[
     tx.onabort = () => reject(tx.error)
     for (const folder of folders) tx.objectStore('folders').put(folder)
     for (const note of notes) tx.objectStore(storeName).add(note)
+  })
+}
+
+// A stale selection in another tab must abort the entire batch.
+export function updateBatch(db: IDBDatabase, changes: { expected: Revision; note: StoredNote }[]) {
+  const tx = db.transaction(storeName, 'readwrite')
+  const store = tx.objectStore(storeName)
+  return new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error ?? new NoteConflictError())
+    for (const { expected, note } of changes) {
+      const read = store.get(note.id)
+      read.onsuccess = () => {
+        if (noteRevision(read.result) !== expected) tx.abort()
+        else store.put(note)
+      }
+    }
   })
 }

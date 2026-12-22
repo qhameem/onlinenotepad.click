@@ -119,7 +119,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
     update(note: Note, batch = false) {
       const item = rows.get(note.id) ?? makeRow(note.id)
       rows.set(note.id, item)
-      const text = note.text.trim()
+      const text = note.encrypted ? t('Protected note') : note.text.trim()
       const first = text.split(/\r?\n/, 1)[0]
       item.title.textContent = first.slice(0, 100) || t('New note')
       const preview = text ? text.slice(first.length).trimStart().slice(0, 150) : t('Empty')
@@ -129,7 +129,7 @@ export function setupSidebar(select: Action, pin: Action, remove: Action) {
       const today = new Date()
       today.setHours(0, 0, 0, 0)
       const date = note.updatedAt >= today.getTime() ? t('Today') : dateFormat.format(note.updatedAt)
-      item.date.textContent = date + ' · ' + quantity(words, 'word')
+      item.date.textContent = note.encrypted ? new Date(note.updatedAt).toLocaleString(locale) : date + ' · ' + quantity(words, 'word')
       item.searchable = text.toLowerCase() || t('New note').toLowerCase()
       item.folder = note.folder ?? ''
       item.row.hidden = (!!folder.value && folder.value !== item.folder) || !item.searchable.includes(search.value.trim().toLowerCase())

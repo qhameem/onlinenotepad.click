@@ -1,11 +1,13 @@
 import { setupLibrary } from './library'
-import { backupData } from './backup'
+import { exportNotes } from './export'
+import { run } from './panel'
+import { setupNoteTools } from './note-tools'
 import { t, quantity } from './i18n'
 import { setupCleanup } from './cleanup'
 import { Notes, autosaveOn } from './notes'
 import { setupSidebar } from './sidebar'
 import { sharedNoteKey } from './site'
-import { downloadFile, setupToolbar } from './toolbar'
+import { setupToolbar } from './toolbar'
 
 const editor = document.querySelector<HTMLTextAreaElement>('#note')!
 const status = document.querySelector<HTMLElement>('#status')!
@@ -14,7 +16,6 @@ const backup = document.querySelector<HTMLButtonElement>('#backup')!
 const addNote = document.querySelector<HTMLButtonElement>('#new-note')!
 const enterFocus = document.querySelector<HTMLButtonElement>('#enter-focus')!
 const exitFocus = document.querySelector<HTMLButtonElement>('#exit-focus')!
-const maxShareUrlLength = 32_000
 
 if (/^(Mac|iPhone|iPad|iPod)/.test(navigator.platform)) {
   addNote.querySelector('kbd')!.textContent = 'Cmd Enter'
@@ -23,9 +24,10 @@ if (/^(Mac|iPhone|iPad|iPod)/.test(navigator.platform)) {
 const notes = new Notes(id => {
   if (notes.active?.id === id) renderStatus()
   toolbar.update(notes.active?.id !== notes.placeholder, notes.deleting)
-  editor.readOnly = notes.deleting
+  editor.readOnly = notes.deleting || notes.locked
   addNote.disabled = !notes.canCreate || notes.deleting
   library.update()
+  tools.update()
   backup.disabled = notes.deleting || !!notes.placeholder
 })
 const toolbar = setupToolbar(editor, showStatus, createNote)
@@ -45,10 +47,13 @@ const sidebar = setupSidebar(id => {
 
 const library = setupLibrary(notes, sidebar, renderSelection, edit, toolbar.closeMenu)
 
-backup.addEventListener('click', () => {
-  const data = backupData(notes.items, notes.folders)
-  downloadFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'notes-backup.json')
-})
+const tools = setupNoteTools(notes, editor, toolbar.closeMenu, () => {
+  sidebar.resetSearch()
+  sidebar.update(notes.active!)
+  renderSelection()
+}, edit)
+
+backup.addEventListener('click', () => run(() => exportNotes(notes)))
 
 function showStatus(message: string) {
   if (status.textContent !== message) status.textContent = message
@@ -61,6 +66,7 @@ function renderStatus() {
 
 function renderEditor() {
   library.update()
+  tools.update()
   backup.disabled = notes.deleting || !!notes.placeholder
   const text = editor.value
   const words = text.match(/\S+/gu)?.length ?? 0
@@ -71,7 +77,9 @@ function renderEditor() {
 
 function renderSelection() {
   const note = notes.active!
-  editor.value = note.text
+  editor.spellcheck = !note.encrypted
+  editor.value = notes.text
+  editor.readOnly = notes.deleting || notes.locked
   sidebar.select(note.id)
   renderStatus()
   renderEditor()
@@ -151,22 +159,6 @@ document.addEventListener('keydown', event => {
   }
 })
 
-toolbar.share.addEventListener('click', async () => {
-  const url = new URL(window.location.pathname, window.location.origin)
-  url.hash = new URLSearchParams([[sharedNoteKey, editor.value]]).toString()
-  if (url.href.length > maxShareUrlLength) {
-    showStatus(t('This note is too long to share as a link. Download a copy instead.'))
-    return
-  }
-
-  try {
-    await navigator.clipboard.writeText(url.href)
-    showStatus(t('Share link copied. Anyone with the link can read this copy.'))
-  } catch {
-    window.prompt(t('Copy this link. Anyone with the link can read this copy.'), url.href)
-  }
-})
-
 toolbar.clear.addEventListener('click', () => {
   if (!window.confirm(t('Clear the text in this note?'))) return
   toolbar.closeMenu()
@@ -221,10 +213,14 @@ async function start() {
   addNote.disabled = !notes.canCreate
 
   const openSharedNote = () => {
+    if (location.hash.startsWith('#locked=')) {
+      if (!document.querySelector('dialog[open]')) tools.receive(location.hash.slice(8))
+      return
+    }
     if (!window.location.hash.startsWith(`#${sharedNoteKey}=`)) return
     const text = new URLSearchParams(window.location.hash.slice(1)).get(sharedNoteKey)
     if (!text) return
-    if (notes.deleting) {
+    if (notes.deleting || document.querySelector('dialog[open]')) {
       showStatus(t('Reload the link after deletion finishes to open the shared note.'))
       return
     }

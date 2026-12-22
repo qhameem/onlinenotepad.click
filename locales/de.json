@@ -89,7 +89,42 @@
     "Import as new copies? Existing notes will stay unchanged.": "Als neue Kopien importieren? Bestehende Notizen bleiben unverändert.",
     "Sort by": "Sortieren nach",
     "Restore backup": "Sicherung einspielen",
-    "Move this note to the recycle bin for 30 days?": "Notiz für 30 Tage in den Papierkorb verschieben?"
+    "Move this note to the recycle bin for 30 days?": "Notiz für 30 Tage in den Papierkorb verschieben?",
+    "Share as a link": "Link teilen",
+    "Protected note": "Geschützte Notiz",
+    "Select notes": "Notizen auswählen",
+    "Select all": "Alle auswählen",
+    "Export selected": "Auswahl exportieren",
+    "Delete selected": "Auswahl löschen",
+    "Move selected notes to the recycle bin?": "Ausgewählte Notizen in den Papierkorb verschieben?",
+    "Use at least 12 characters. Forgotten passwords cannot be recovered.": "Mindestens 12 Zeichen verwenden. Vergessene Passwörter lassen sich nicht wiederherstellen.",
+    "Password": "Passwort",
+    "Confirm password": "Passwort bestätigen",
+    "Enter matching passwords of at least 12 characters.": "Gib zweimal dasselbe Passwort mit mindestens 12 Zeichen ein.",
+    "Incorrect password or damaged note.": "Falsches Passwort oder beschädigte Notiz.",
+    "Send the password separately.": "Sende das Passwort separat.",
+    "Anyone with the link or QR code can read this copy.": "Wer den Link oder QR-Code hat, kann diese Kopie lesen.",
+    "Copy link": "Link kopieren",
+    "Copied": "Kopiert",
+    "Too long for a QR code. Copy the link instead.": "Zu lang für einen QR-Code. Kopiere den Link.",
+    "Show QR code": "QR-Code anzeigen",
+    "Markdown preview": "Markdown-Vorschau",
+    "Download .md": ".md herunterladen",
+    "Find and replace": "Suchen und ersetzen",
+    "Find": "Suchen",
+    "Replace with": "Ersetzen durch",
+    "No matches": "Keine Treffer",
+    "Next match": "Nächster Treffer",
+    "Replace": "Ersetzen",
+    "Replace all": "Alle ersetzen",
+    "Unlock": "Entsperren",
+    "Protect note": "Notiz schützen",
+    "Lock now": "Jetzt sperren",
+    "Remove password": "Passwort entfernen",
+    "Remove protection from this note and its history?": "Schutz für diese Notiz und ihren Verlauf entfernen?",
+    "Link or QR code": "Link oder QR-Code",
+    "Password-protected link or QR code": "Link oder QR-Code mit Passwort",
+    "Create protected link": "Geschützten Link erstellen"
   },
   "content": {
     "Online Notepad": "Online-Notizblock",
@@ -108,7 +143,6 @@
     "Open": "Öffnen",
     "Copy all": "Alles kopieren",
     "Print": "Drucken",
-    "Share as a link": "Link teilen",
     "Focus mode": "Fokusmodus",
     "Download": "Herunterladen",
     "Download .txt": "TXT speichern",
@@ -145,12 +179,10 @@
     "Open a TXT or Markdown file in a new note.": "TXT oder Markdown als neue Notiz öffnen.",
     "How to edit TXT files online": "TXT-Dateien online bearbeiten",
     "Download notes": "Notizen herunterladen",
-    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "TXT oder PDF auf dem Gerät sichern.",
     "Copy the whole note with one click, then paste it into an email, a message, or another app.": "Den ganzen Text mit einem Klick kopieren.",
     "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "Leerzeichen und doppelte Zeilen prüfen mit",
     "before you apply them.": "vor dem Speichern.",
     "Open your browser’s print window with just the note text. You can preview the pages before you print.": "Nur den Notiztext drucken.",
-    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "Alle mit dem Link können die Kopie lesen.",
     "Hide the toolbar and sidebar while keeping your counts and save status in view.": "Leisten ausblenden und Zähler im Blick behalten.",
     "How Focus mode works": "Ungestört schreiben",
     "Live word and character counts": "Live-Zähler",
@@ -266,7 +298,6 @@
     "Free Online Text Cleaner": "Text bereinigen",
     "Clean up text": "Bereinigen",
     "Notes and folders": "Notizen und Ordner",
-    "Create and rename folders in the sidebar. Use Move to folder in More tools to organize your notes.": "Erstelle Ordner in der Seitenleiste und benenne sie um. Mit „In Ordner verschieben“ unter „Weitere Werkzeuge“ ordnest du deine Notizen.",
     "Search and sort notes": "Notizen suchen und sortieren",
     "Search titles and text. In Manage notes, sort by title, creation date or last edit. Pinned notes stay at the top.": "Durchsuche Titel und Text. Sortiere unter „Notizen verwalten“ nach Titel, Erstellung oder letzter Änderung. Angeheftete Notizen bleiben oben.",
     "Clear, delete and restore notes": "Notizen leeren, löschen und wiederherstellen",
@@ -276,7 +307,15 @@
     "Backup and restore": "Sichern und wiederherstellen",
     "Back up your notes as a JSON file. Restore it from Manage notes to add copies without overwriting your current notes.": "Sichere deine Notizen als JSON-Datei. Unter „Notizen verwalten“ kannst du sie als Kopien wiederherstellen, ohne vorhandene Notizen zu überschreiben.",
     "Offline access": "Offlinezugriff",
-    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "Sobald dein Browser den Editor zwischengespeichert hat, kannst du ihn offline öffnen. Installiere die App im Browser für schnelleren Zugriff."
+    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "Sobald dein Browser den Editor zwischengespeichert hat, kannst du ihn offline öffnen. Installiere die App im Browser für schnelleren Zugriff.",
+    "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "Erstelle Ordner in der Seitenleiste. Unter „Notizen verwalten“ kannst du mehrere Notizen gemeinsam verschieben, exportieren oder löschen.",
+    "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "Öffne die Markdown-Vorschau unter „Weitere Werkzeuge“. Lade die Notiz als .md-, TXT- oder PDF-Datei herunter.",
+    "Share by link or QR code": "Per Link oder QR-Code teilen",
+    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "Sende eine Kopie per Link oder scanne den QR-Code mit einem anderen Gerät. Schütze die Kopie bei Bedarf mit einem Passwort.",
+    "Password protection": "Passwortschutz",
+    "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "Wähle „Notiz schützen“ unter „Weitere Werkzeuge“, um Text und Versionsverlauf zu verschlüsseln. Bewahre das Passwort sicher auf.",
+    "Find text in the current note, check each match in context and replace one occurrence or all of them.": "Suche in der aktuellen Notiz, prüfe die Treffer im Kontext und ersetze einzelne oder alle Vorkommen.",
+    "Markdown and downloads": "Markdown und Downloads"
   },
   "pages": {
     "/": {
@@ -293,7 +332,8 @@
         ],
         [
           "Wer kann meine Notizen lesen?",
-          "Browserprofil schützen. Der Link enthält eine Kopie, die nach dem Löschen lesbar bleibt. Lange Texte als Datei senden."
+          "Der Passwortschutz verschlüsselt Text und Verlauf im Browser. Ordnernamen und Daten bleiben sichtbar. JSON-Sicherungen behalten den Schutz. TXT-, Markdown- und PDF-Downloads sind unverschlüsselt. Vergessene Passwörter lassen sich nicht wiederherstellen.",
+          "Links und QR-Codes enthalten eine Kopie nach dem # in der URL. Jeder mit dem normalen Link kann sie lesen. Geschützte Kopien erfordern das Passwort. Das Löschen des Originals macht Kopien nicht ungültig."
         ]
       ],
       "faq": {
@@ -377,11 +417,12 @@
         [
           "Notizen und Dateien",
           "Entwürfe liegen in IndexedDB. TXT und Markdown öffnen, importieren, automatisch speichern und herunterladen erfolgt im Browser ohne Übertragung der Inhalte an einen Notizserver.",
-          "Gelöschte Notizen lassen sich 30 Tage lang wiederherstellen. Frühere Versionen bleiben im Browser. Das Löschen der Websitedaten entfernt Notizen, Versionen und Papierkorbinhalte, aber keine Downloads."
+          "Gelöschte Notizen lassen sich 30 Tage lang wiederherstellen. Frühere Versionen bleiben im Browser. Das Löschen der Websitedaten entfernt Notizen, Versionen und Papierkorbinhalte, aber keine Downloads.",
+          "Der Passwortschutz verschlüsselt Text und Verlauf im Browser. Ordnernamen und Daten bleiben sichtbar. JSON-Sicherungen behalten den Schutz. TXT-, Markdown- und PDF-Downloads sind unverschlüsselt. Vergessene Passwörter lassen sich nicht wiederherstellen."
         ],
         [
           "Geteilte Links",
-          "Der Text steht hinter # in der URL. Dieser Teil wird beim Seitenaufruf nicht an den Server gesendet. Alle mit dem vollständigen Link können mitlesen. Personen und Apps können Kopien behalten."
+          "Links und QR-Codes enthalten eine Kopie nach dem # in der URL. Jeder mit dem normalen Link kann sie lesen. Geschützte Kopien erfordern das Passwort. Das Löschen des Originals macht Kopien nicht ungültig."
         ],
         [
           "Besuche und Analyse",

@@ -1,7 +1,10 @@
+import { derive, openProtected, seal, unseal, type Secret } from './protection'
 import { parseBackup } from './backup'
-import { readFolders, readVersions, saveBatch, trashCutoff, type Folder, type StoredNote } from './storage'
 import { t } from './i18n'
-import { NoteConflictError, noteRevision, openStorage, readNotes, writeNote, type Note } from './storage'
+import {
+  NoteConflictError, noteRevision, openStorage, readFolders, readNotes, readVersions, saveBatch,
+  trashCutoff, updateBatch, writeNote, type Folder, type Note, type StoredNote,
+} from './storage'
 
 export const autosaveOn = t('Autosave is on.')
 const unavailable = t('Local storage unavailable. Download your note to keep it.')
@@ -14,7 +17,8 @@ interface NoteState {
   pendingSave?: Promise<void>
   status: string
   timer?: ReturnType<typeof setTimeout>
-  deleting?: boolean
+  // Encrypted notes keep plaintext only in the unlocked session.
+  session?: { secret: Secret; text: string }
 }
 
 export class Notes {
@@ -29,6 +33,11 @@ export class Notes {
   constructor(private changed: (id: string) => void) {}
 
   get active() { return this.activeId ? this.entries.get(this.activeId)?.note : undefined }
+  get locked() { return !!this.active?.encrypted && !this.entries.get(this.active.id)?.session }
+  get text() {
+    const entry = this.entries.get(this.activeId!)!
+    return entry.note.encrypted ? entry.session?.text ?? '' : entry.note.text
+  }
   get status() { return this.activeId ? this.entries.get(this.activeId)?.status : undefined }
   get placeholder() { return this.placeholderId }
   get canCreate() { return Boolean(this.database) }
@@ -59,7 +68,17 @@ export class Notes {
   }
 
   select(id: string) {
-    if (this.entries.has(id)) this.activeId = id
+    if (!this.entries.has(id) || id === this.activeId) return
+    const previous = this.entries.get(this.activeId!)
+    this.activeId = id
+    if (previous?.session) {
+      if (previous.timer !== undefined) this.save(previous)
+      const lock = () => {
+        if (this.activeId !== previous.note.id && !previous.writing && previous.status === autosaveOn) previous.session = undefined
+      }
+      if (previous.pendingSave) void previous.pendingSave.then(lock)
+      else lock()
+    }
   }
 
   create(text?: string, folder?: string) {
@@ -68,7 +87,7 @@ export class Notes {
       ? this.entries.get(this.placeholderId)!
       : this.makeEntry(this.database ? autosaveOn : unavailable)
     this.placeholderId = undefined
-    this.activeId = entry.note.id
+    this.select(entry.note.id)
     entry.note.folder = folder
     if (text !== undefined) entry.note = { ...entry.note, text, updatedAt: Date.now() }
     this.save(entry)
@@ -79,7 +98,11 @@ export class Notes {
     if (!entry || this.deletionPending) return
     if (this.placeholderId) entry.note.folder = folder
     this.placeholderId = undefined
-    entry.note = { ...entry.note, text, updatedAt: Date.now() }
+    if (entry.note.encrypted) {
+      if (!entry.session) return
+      entry.session.text = text
+      entry.note = { ...entry.note, updatedAt: Date.now() }
+    } else entry.note = { ...entry.note, text, updatedAt: Date.now() }
     if (!this.database) return
     clearTimeout(entry.timer)
     entry.timer = setTimeout(() => this.save(entry), 250)
@@ -87,7 +110,7 @@ export class Notes {
 
   flush() {
     for (const entry of this.entries.values()) {
-      if (entry.timer !== undefined && !entry.deleting) this.save(entry)
+      if (entry.timer !== undefined) this.save(entry)
     }
   }
 
@@ -130,7 +153,11 @@ export class Notes {
 
   async versions(id: string) {
     if (!await this.readyToLeave()) throw Error()
-    return readVersions(this.database!, id)
+    const entry = this.entries.get(id)!
+    const versions = await readVersions(this.database!, id)
+    if (!entry.note.encrypted) return versions
+    const secret = entry.session!.secret
+    return Promise.all(versions.map(async v => ({ ...v, text: await unseal(v.text, secret) })))
   }
 
   private include(notes: StoredNote[]) {
@@ -160,32 +187,82 @@ export class Notes {
     return note
   }
 
-  async remove(id: string) {
-    if (!id || id === this.placeholderId || this.deletionPending) return
-    const entry = this.entries.get(id)!
-    this.deletionPending = true
-    entry.deleting = true
-    const pending = entry.timer !== undefined
-    clearTimeout(entry.timer)
-    entry.timer = undefined
-    this.changed(id)
+  async receive(text: string, session: { secret: Secret; text: string }) {
+    const now = Date.now()
+    const note = { encrypted: true, text, updatedAt: now, createdAt: now, id: crypto.randomUUID(), revision: crypto.randomUUID() }
+    await saveBatch(this.database!, [], [note])
+    this.include([note])
+    this.entries.get(note.id)!.session = session
+  }
 
+  async unlock(password: string) {
+    const entry = this.entries.get(this.activeId!)!
+    const session = await openProtected(entry.note.text, password)
+    if (entry.note.id !== this.activeId) throw Error()
+    entry.session = session
+  }
+
+  async lock() {
+    const entry = this.entries.get(this.activeId!)!
+    if (!await this.readyToLeave()) throw Error()
+    entry.session = undefined
+  }
+
+  async changeProtection(password?: string) {
+    const entry = this.entries.get(this.activeId!)!
+    const current = entry.note
+    if (this.locked || !await this.readyToLeave() || current !== entry.note) throw Error()
+    const creating = this.placeholderId === current.id
+    const secret = password ? await derive(password) : entry.session!.secret
+    const convert = (text: string) => password ? seal(text, secret) : unseal(text, secret)
+    const versions = await readVersions(this.database!, current.id)
+    const rewritten = []
+    for (const version of versions) rewritten.push({ ...version, text: await convert(version.text) })
+    const note = { ...current, text: await convert(current.text), encrypted: !!password, revision: crypto.randomUUID() }
+    if (entry.note !== current || this.active !== current) throw Error()
+    await writeNote(this.database!, note.id, entry.revision, note, rewritten)
+    entry.note = note
+    entry.revision = note.revision
+    if (creating) this.placeholderId = undefined
+    entry.session = creating ? { secret, text: '' } : undefined
+  }
+
+  async batch(ids: string[], action: 'move' | 'delete', folder?: string) {
+    if (!ids.length || !await this.readyToLeave() || this.deleting) throw Error()
+    this.deletionPending = true
+    this.changed(this.activeId!)
     try {
-      if (!this.database) throw Error()
-      const deleted = { ...entry.note, deletedAt: Date.now(), revision: crypto.randomUUID() }
-      await writeNote(this.database, id, this.expectedRevision(entry), deleted)
-      this.trash.set(id, deleted)
-      this.entries.delete(id)
-      const selectionChanged = this.activeId === id
-      if (selectionChanged) this.selectMostRecent()
-      return { id, selectionChanged }
-    } catch (error) {
-      entry.status = error instanceof NoteConflictError ? conflict : t('Could not delete this note.')
-      if (pending && !(error instanceof NoteConflictError)) this.save(entry)
+      const changes = ids.map(id => {
+        const entry = this.entries.get(id)!
+        if (id === this.placeholderId) throw Error()
+        const patch = action === 'delete' ? { deletedAt: Date.now() } : { folder }
+        const note = { ...entry.note, ...patch, revision: crypto.randomUUID() }
+        return { expected: entry.revision, note, entry }
+      })
+      await updateBatch(this.database!, changes)
+      for (const { note, entry } of changes) {
+        if (action === 'delete') {
+          this.trash.set(note.id, note)
+          this.entries.delete(note.id)
+        } else {
+          entry.note = note
+          entry.revision = note.revision
+        }
+      }
+      if (!this.active) this.selectMostRecent()
     } finally {
-      entry.deleting = false
       this.deletionPending = false
-      this.changed(id)
+      this.changed(this.activeId!)
+    }
+  }
+
+  async remove(id: string) {
+    const selectionChanged = this.activeId === id
+    try {
+      await this.batch([id], 'delete')
+      return { id, selectionChanged }
+    } catch {
+      return undefined
     }
   }
 
@@ -205,7 +282,7 @@ export class Notes {
       latest = this.makeEntry(this.database ? autosaveOn : unavailable).note
       this.placeholderId = latest.id
     }
-    this.activeId = latest.id
+    this.select(latest.id)
   }
 
   private expectedRevision(entry: NoteState) {
@@ -222,13 +299,23 @@ export class Notes {
     const expected = this.expectedRevision(entry)
     entry.writing = revision
 
-    entry.pendingSave = writeNote(this.database, note.id, expected, { ...note, revision }).then(
+    const database = this.database
+    const previous = entry.pendingSave
+    const session = entry.session
+    const draft = session?.text
+    const persist = async () => {
+      const text = session ? await seal(draft!, session.secret) : note.text
+      if (previous) await previous
+      await writeNote(database, note.id, expected, { ...note, text, revision })
+      if (session) entry.note.text = text
+    }
+    entry.pendingSave = persist().then(
       () => {
         entry.revision = revision
-        if (entry.note === note && !entry.deleting) entry.status = autosaveOn
+        if (entry.note === note) entry.status = autosaveOn
       },
       (error: unknown) => {
-        if (entry.note === note && !entry.deleting) {
+        if (entry.note === note) {
           entry.status = error instanceof NoteConflictError ? conflict : t('Save failed. Download your note to keep it.')
         }
       },

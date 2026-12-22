@@ -598,3 +598,34 @@ textarea:focus, #font:focus { outline: none; }
 #library-body select { max-width: 65%; background: var(--bar); border: 1px solid var(--line); border-radius: .45rem; padding: .4rem; }
 #library-body pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40dvh; overflow: auto; background: var(--bar); padding: .8rem; border-radius: .5rem; font: inherit; }
 #library-body button.primary { justify-content: center; background: var(--ink); color: var(--paper); margin-top: .5rem; }
+
+#unlock { margin: auto; background: var(--bar); border-color: var(--line); }
+#library.wide { width: min(46rem, 94vw); }
+#library-body > input {
+  margin-block: .25rem;
+  padding: .7rem;
+  min-width: 0;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+#library-body canvas { width: min(100%, 20rem); margin: .5rem auto; }
+#library-body p:empty { display: none; }
+#library-body label:has(input[type=checkbox]) {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.bulk-list { overflow: auto; max-height: 38dvh; border-block: 1px solid var(--line); }
+.bulk-list label:hover { background: var(--bar); }
+.markdown { padding: .75rem; overflow-wrap: anywhere; line-height: 1.6; }
+.markdown > * + * { margin-top: .7rem; }
+#library-body .markdown p { color: inherit; padding: 0; font-size: inherit; }
+.markdown :is(ul,ol) { padding-inline-start: 1.5em; }
+.markdown blockquote { border-left: 3px solid var(--accent); padding-left: 1em; }
+.markdown .md-link { text-decoration: underline; }
+.markdown :is(td,th) { border: 1px solid var(--line); padding: .35rem; }
+.markdown table { display: block; overflow: auto; border-collapse: collapse; }
+.more-panel { max-width: calc(100vw - 2rem); }

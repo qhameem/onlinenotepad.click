@@ -42,7 +42,8 @@ export function setupAnalytics(sharedNoteKey: string) {
   }
   const editor = document.querySelector<HTMLTextAreaElement>('#note')
   const sharedHash = editor ? `#${sharedNoteKey}=` : null
-  let openedSharedNote = sharedHash !== null && location.hash.startsWith(sharedHash)
+  const isShared = () => sharedHash !== null && (location.hash.startsWith(sharedHash) || location.hash.startsWith('#locked='))
+  let openedSharedNote = isShared()
   let preference = readPreference()
   let tagAdded = false
 
@@ -112,7 +113,7 @@ export function setupAnalytics(sharedNoteKey: string) {
 
   function checkHash() {
     if (location.hash === '#analytics-settings') showSettings(true)
-    if (sharedHash !== null && location.hash.startsWith(sharedHash) && !openedSharedNote) {
+    if (isShared() && !openedSharedNote) {
       openedSharedNote = true
       applyPreference()
     }

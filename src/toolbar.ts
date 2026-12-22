@@ -13,6 +13,11 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   const downloads = document.querySelector<HTMLDetailsElement>('.downloads')!
   const downloadToggle = downloads.querySelector('summary')!
   const download = document.querySelector<HTMLButtonElement>('#download')!
+  const markdown = document.querySelector<HTMLButtonElement>('#download-md')!
+  markdown.onclick = () => {
+    closeDownloads()
+    downloadFile(new Blob([editor.value], { type: 'text/markdown;charset=utf-8' }), 'note.md')
+  }
   const downloadPdf = document.querySelector<HTMLButtonElement>('#download-pdf')!
   let exportingPdf = false
   const open = document.querySelector<HTMLButtonElement>('#open-file')!
@@ -145,6 +150,7 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
   window.addEventListener('beforeprint', () => {
     document.querySelector('#print-note')!.textContent = editor.value
   })
+  window.addEventListener('afterprint', () => { document.querySelector('#print-note')!.textContent = '' })
   print.addEventListener('click', () => window.print())
 
   const smaller = document.querySelector<HTMLButtonElement>('#smaller')!
@@ -186,14 +192,13 @@ export function setupToolbar(editor: HTMLTextAreaElement, announce: (message: st
     editor.style.setProperty('--writing-font', font.value === 'serif' ? 'Georgia, serif' : font.value)
   })
   return {
-    share,
     clear,
     remove,
     closeMenu() { moreTools.open = false },
     update(canDelete: boolean, deleting: boolean) {
       const hasText = Boolean(editor.value)
       open.disabled = editor.disabled || deleting || openingFile
-      for (const button of [download, copy, print, share]) button.disabled = !hasText
+      for (const button of [download, markdown, copy, print, share]) button.disabled = !hasText
       downloadPdf.disabled = exportingPdf || !hasText
       cleanup.disabled = clear.disabled = deleting || !hasText
       remove.disabled = !canDelete || deleting

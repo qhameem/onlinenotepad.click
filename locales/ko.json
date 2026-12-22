@@ -89,7 +89,42 @@
     "Import as new copies? Existing notes will stay unchanged.": "새 사본으로 가져올까요? 기존 메모는 변경되지 않습니다.",
     "Sort by": "정렬 기준",
     "Restore backup": "백업 복원",
-    "Move this note to the recycle bin for 30 days?": "이 메모를 30일 동안 휴지통으로 이동할까요?"
+    "Move this note to the recycle bin for 30 days?": "이 메모를 30일 동안 휴지통으로 이동할까요?",
+    "Share as a link": "링크 공유",
+    "Protected note": "보호된 메모",
+    "Select notes": "메모 선택",
+    "Select all": "모두 선택",
+    "Export selected": "선택한 메모 내보내기",
+    "Delete selected": "선택한 메모 삭제",
+    "Move selected notes to the recycle bin?": "선택한 메모를 휴지통으로 이동할까요?",
+    "Use at least 12 characters. Forgotten passwords cannot be recovered.": "12자 이상 입력하세요. 잊어버린 비밀번호는 복구할 수 없습니다.",
+    "Password": "비밀번호",
+    "Confirm password": "비밀번호 확인",
+    "Enter matching passwords of at least 12 characters.": "동일한 비밀번호를 12자 이상 입력하세요.",
+    "Incorrect password or damaged note.": "비밀번호가 틀렸거나 메모가 손상되었습니다.",
+    "Send the password separately.": "비밀번호는 따로 보내세요.",
+    "Anyone with the link or QR code can read this copy.": "링크나 QR 코드가 있는 사람은 누구나 이 사본을 읽을 수 있습니다.",
+    "Copy link": "링크 복사",
+    "Copied": "복사됨",
+    "Too long for a QR code. Copy the link instead.": "QR 코드로 만들기에는 너무 깁니다. 링크를 복사하세요.",
+    "Show QR code": "QR 코드 표시",
+    "Markdown preview": "Markdown 미리보기",
+    "Download .md": ".md 다운로드",
+    "Find and replace": "찾기 및 바꾸기",
+    "Find": "찾기",
+    "Replace with": "바꿀 내용",
+    "No matches": "일치하는 항목 없음",
+    "Next match": "다음 결과",
+    "Replace": "바꾸기",
+    "Replace all": "모두 바꾸기",
+    "Unlock": "잠금 해제",
+    "Protect note": "메모 보호",
+    "Lock now": "지금 잠그기",
+    "Remove password": "비밀번호 제거",
+    "Remove protection from this note and its history?": "이 메모와 버전 기록의 보호를 해제할까요?",
+    "Link or QR code": "링크 또는 QR 코드",
+    "Password-protected link or QR code": "비밀번호로 보호된 링크 또는 QR 코드",
+    "Create protected link": "보호된 링크 만들기"
   },
   "content": {
     "Online Notepad": "온라인 메모장",
@@ -108,7 +143,6 @@
     "Open": "열기",
     "Copy all": "전체 복사",
     "Print": "인쇄",
-    "Share as a link": "링크 공유",
     "Focus mode": "집중 모드",
     "Download": "다운로드",
     "Download .txt": "TXT 다운로드",
@@ -145,12 +179,10 @@
     "Open a TXT or Markdown file in a new note.": "TXT 또는 Markdown을 새 메모로 여세요.",
     "How to edit TXT files online": "온라인 TXT 파일 편집 방법",
     "Download notes": "메모 다운로드",
-    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "기기에 TXT 또는 PDF 사본을 저장하세요.",
     "Copy the whole note with one click, then paste it into an email, a message, or another app.": "클릭 한 번으로 전부 복사하세요.",
     "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "중복 줄과 공백을 정리하려면",
     "before you apply them.": "를 사용하세요.",
     "Open your browser’s print window with just the note text. You can preview the pages before you print.": "메모 본문만 인쇄하세요.",
-    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "링크가 있는 사람은 누구나 사본을 읽을 수 있습니다.",
     "Hide the toolbar and sidebar while keeping your counts and save status in view.": "도구 모음을 숨겨도 글자 수가 표시됩니다.",
     "How Focus mode works": "집중 모드 사용법",
     "Live word and character counts": "실시간 집계",
@@ -266,7 +298,6 @@
     "Free Online Text Cleaner": "텍스트 정리 도구",
     "Clean up text": "텍스트 정리",
     "Notes and folders": "메모와 폴더",
-    "Create and rename folders in the sidebar. Use Move to folder in More tools to organize your notes.": "사이드바에서 폴더를 만들고 이름을 바꾸세요. 더 많은 도구에서 폴더로 이동을 선택해 메모를 정리하세요.",
     "Search and sort notes": "메모 검색 및 정렬",
     "Search titles and text. In Manage notes, sort by title, creation date or last edit. Pinned notes stay at the top.": "제목과 본문을 검색하세요. 메모 관리에서 제목, 생성일 또는 수정일순으로 정렬해도 고정한 메모는 맨 위에 표시됩니다.",
     "Clear, delete and restore notes": "메모 비우기, 삭제 및 복원",
@@ -276,7 +307,15 @@
     "Backup and restore": "백업 및 복원",
     "Back up your notes as a JSON file. Restore it from Manage notes to add copies without overwriting your current notes.": "메모를 JSON 파일로 백업하세요. 메모 관리에서 복원하면 기존 메모를 덮어쓰지 않고 사본을 추가합니다.",
     "Offline access": "오프라인 사용",
-    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "브라우저에 편집기가 캐시되면 오프라인에서도 다시 열 수 있습니다. 브라우저에서 앱을 설치하면 더 빠르게 열 수 있습니다."
+    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "브라우저에 편집기가 캐시되면 오프라인에서도 다시 열 수 있습니다. 브라우저에서 앱을 설치하면 더 빠르게 열 수 있습니다.",
+    "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "사이드바에서 폴더를 만드세요. 메모 관리에서 여러 메모를 선택해 한 번에 이동하거나 내보내거나 삭제할 수 있습니다.",
+    "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "더 많은 도구에서 Markdown을 미리 보세요. 메모를 .md, TXT 또는 PDF 파일로 다운로드할 수 있습니다.",
+    "Share by link or QR code": "링크 또는 QR 코드로 공유",
+    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "링크로 사본을 보내거나 다른 기기에서 QR 코드를 스캔하세요. 비밀번호로 사본을 보호할 수 있습니다.",
+    "Password protection": "비밀번호 보호",
+    "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "더 많은 도구에서 메모 보호를 선택해 본문과 버전 기록을 암호화하세요. 비밀번호를 안전하게 보관하세요.",
+    "Find text in the current note, check each match in context and replace one occurrence or all of them.": "현재 메모에서 텍스트를 찾고 앞뒤 내용을 확인한 후 하나씩 또는 모두 바꾸세요.",
+    "Markdown and downloads": "Markdown 및 다운로드"
   },
   "pages": {
     "/": {
@@ -293,7 +332,8 @@
         ],
         [
           "누가 내 메모를 읽을 수 있나요?",
-          "브라우저 프로필을 보호하세요. 공유 링크에 포함된 사본은 원본 삭제 후에도 읽을 수 있습니다. 긴 글은 파일로 보내세요."
+          "비밀번호 보호는 브라우저에서 본문과 기록을 암호화합니다. 폴더 이름과 날짜는 계속 표시됩니다. JSON 백업은 보호되지만 TXT, Markdown, PDF 다운로드는 암호화되지 않습니다. 잊어버린 비밀번호는 복구할 수 없습니다.",
+          "링크와 QR 코드에는 URL의 # 뒤에 사본이 포함됩니다. 일반 링크는 누구나 읽을 수 있으며 보호된 사본은 비밀번호가 필요합니다. 원본을 삭제해도 사본은 남습니다."
         ]
       ],
       "faq": {
@@ -377,11 +417,12 @@
         [
           "메모 및 파일",
           "초안은 브라우저의 IndexedDB에 저장됩니다. TXT와 Markdown 열기, 가져오기, 자동 저장, 다운로드는 브라우저에서 처리하며 메모 저장 서버로 내용을 보내지 않습니다.",
-          "삭제된 메모는 30일 동안 복원할 수 있습니다. 이전 버전은 브라우저에 저장됩니다. 사이트 데이터를 지우면 메모, 버전 및 휴지통이 삭제되지만 다운로드한 파일은 유지됩니다."
+          "삭제된 메모는 30일 동안 복원할 수 있습니다. 이전 버전은 브라우저에 저장됩니다. 사이트 데이터를 지우면 메모, 버전 및 휴지통이 삭제되지만 다운로드한 파일은 유지됩니다.",
+          "비밀번호 보호는 브라우저에서 본문과 기록을 암호화합니다. 폴더 이름과 날짜는 계속 표시됩니다. JSON 백업은 보호되지만 TXT, Markdown, PDF 다운로드는 암호화되지 않습니다. 잊어버린 비밀번호는 복구할 수 없습니다."
         ],
         [
           "공유 링크",
-          "메모는 URL의 # 뒤에 있으며 페이지 요청 시 서버로 전송되지 않습니다. 전체 링크가 있으면 누구나 읽을 수 있고 사용자와 앱이 사본을 보관할 수 있습니다."
+          "링크와 QR 코드에는 URL의 # 뒤에 사본이 포함됩니다. 일반 링크는 누구나 읽을 수 있으며 보호된 사본은 비밀번호가 필요합니다. 원본을 삭제해도 사본은 남습니다."
         ],
         [
           "방문 및 분석",

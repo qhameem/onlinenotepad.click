@@ -89,7 +89,42 @@
     "Import as new copies? Existing notes will stay unchanged.": "Importar como novas cópias? As notas existentes não serão alteradas.",
     "Sort by": "Ordenar por",
     "Restore backup": "Restaurar backup",
-    "Move this note to the recycle bin for 30 days?": "Mover esta nota para a lixeira por 30 dias?"
+    "Move this note to the recycle bin for 30 days?": "Mover esta nota para a lixeira por 30 dias?",
+    "Share as a link": "Compartilhar link",
+    "Protected note": "Nota protegida",
+    "Select notes": "Selecionar notas",
+    "Select all": "Selecionar tudo",
+    "Export selected": "Exportar seleção",
+    "Delete selected": "Excluir seleção",
+    "Move selected notes to the recycle bin?": "Mover as notas selecionadas para a lixeira?",
+    "Use at least 12 characters. Forgotten passwords cannot be recovered.": "Use pelo menos 12 caracteres. Senhas esquecidas não podem ser recuperadas.",
+    "Password": "Senha",
+    "Confirm password": "Confirmar senha",
+    "Enter matching passwords of at least 12 characters.": "Digite duas vezes a mesma senha de pelo menos 12 caracteres.",
+    "Incorrect password or damaged note.": "Senha incorreta ou nota danificada.",
+    "Send the password separately.": "Envie a senha separadamente.",
+    "Anyone with the link or QR code can read this copy.": "Qualquer pessoa com o link ou código QR pode ler esta cópia.",
+    "Copy link": "Copiar link",
+    "Copied": "Copiado",
+    "Too long for a QR code. Copy the link instead.": "Muito longo para um código QR. Copie o link.",
+    "Show QR code": "Mostrar código QR",
+    "Markdown preview": "Prévia de Markdown",
+    "Download .md": "Baixar .md",
+    "Find and replace": "Localizar e substituir",
+    "Find": "Localizar",
+    "Replace with": "Substituir por",
+    "No matches": "Nenhum resultado",
+    "Next match": "Próximo resultado",
+    "Replace": "Substituir",
+    "Replace all": "Substituir tudo",
+    "Unlock": "Desbloquear",
+    "Protect note": "Proteger nota",
+    "Lock now": "Bloquear agora",
+    "Remove password": "Remover senha",
+    "Remove protection from this note and its history?": "Remover a proteção desta nota e de seu histórico?",
+    "Link or QR code": "Link ou código QR",
+    "Password-protected link or QR code": "Link ou código QR com senha",
+    "Create protected link": "Criar link protegido"
   },
   "content": {
     "Online Notepad": "Bloco de notas online",
@@ -108,7 +143,6 @@
     "Open": "Abrir",
     "Copy all": "Copiar tudo",
     "Print": "Imprimir",
-    "Share as a link": "Compartilhar link",
     "Focus mode": "Modo foco",
     "Download": "Baixar",
     "Download .txt": "Baixar .txt",
@@ -145,12 +179,10 @@
     "Open a TXT or Markdown file in a new note.": "Abra TXT ou Markdown como nova nota.",
     "How to edit TXT files online": "Como editar arquivos TXT online",
     "Download notes": "Baixar notas",
-    "Download your note as a TXT or PDF file. Keep a copy on your device or send it to someone.": "Guarde uma cópia TXT ou PDF no dispositivo.",
     "Copy the whole note with one click, then paste it into an email, a message, or another app.": "Copie todo o texto com um clique.",
     "Remove extra spaces, duplicate lines or webpage clutter. Preview changes in the": "Revise espaços e linhas repetidas com a ferramenta",
     "before you apply them.": "antes de salvar.",
     "Open your browser’s print window with just the note text. You can preview the pages before you print.": "Imprima apenas o texto da nota.",
-    "Send a link to a copy of your note. Anyone with the link can open and edit their own copy.": "Quem tiver o link poderá ler a cópia.",
     "Hide the toolbar and sidebar while keeping your counts and save status in view.": "Oculte as barras e mantenha os contadores.",
     "How Focus mode works": "Como usar o modo foco",
     "Live word and character counts": "Contagem em tempo real",
@@ -266,7 +298,6 @@
     "Free Online Text Cleaner": "Limpador de texto",
     "Clean up text": "Limpar texto",
     "Notes and folders": "Notas e pastas",
-    "Create and rename folders in the sidebar. Use Move to folder in More tools to organize your notes.": "Crie e renomeie pastas na barra lateral. Em Mais ferramentas, escolha Mover para pasta para organizar suas notas.",
     "Search and sort notes": "Buscar e ordenar notas",
     "Search titles and text. In Manage notes, sort by title, creation date or last edit. Pinned notes stay at the top.": "Busque nos títulos e no texto. Em Gerenciar notas, ordene por título, criação ou última alteração. Notas fixadas ficam no topo.",
     "Clear, delete and restore notes": "Limpar, excluir e restaurar notas",
@@ -276,7 +307,15 @@
     "Backup and restore": "Backup e restauração",
     "Back up your notes as a JSON file. Restore it from Manage notes to add copies without overwriting your current notes.": "Salve suas notas em um arquivo JSON. Restaure-o em Gerenciar notas para adicionar cópias sem substituir as notas atuais.",
     "Offline access": "Acesso offline",
-    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "Quando o navegador armazenar o editor em cache, você poderá reabri-lo offline. Instale o aplicativo pelo navegador para ter acesso rápido."
+    "Once your browser caches the editor, you can reopen it offline. Install the app from your browser for quicker access.": "Quando o navegador armazenar o editor em cache, você poderá reabri-lo offline. Instale o aplicativo pelo navegador para ter acesso rápido.",
+    "Create folders in the sidebar. In Manage notes, select several notes to move, export or delete together.": "Crie pastas na barra lateral. Em Gerenciar notas, selecione várias notas para mover, exportar ou excluir de uma vez.",
+    "Preview Markdown in More tools. Download your note as a .md, TXT or PDF file.": "Veja a prévia de Markdown em Mais ferramentas. Baixe a nota em .md, TXT ou PDF.",
+    "Share by link or QR code": "Compartilhar por link ou código QR",
+    "Send a copy by link or scan a QR code on another device. Add a password to keep the copy private.": "Envie uma cópia por link ou leia o código QR em outro dispositivo. Adicione uma senha para proteger a cópia.",
+    "Password protection": "Proteção por senha",
+    "Choose Protect note in More tools to encrypt the text and its version history. Keep your password safe.": "Escolha Proteger nota em Mais ferramentas para criptografar o texto e o histórico de versões. Guarde sua senha em segurança.",
+    "Find text in the current note, check each match in context and replace one occurrence or all of them.": "Localize texto na nota atual, confira o contexto e substitua uma ocorrência ou todas.",
+    "Markdown and downloads": "Markdown e downloads"
   },
   "pages": {
     "/": {
@@ -293,7 +332,8 @@
         ],
         [
           "Quem pode ler minhas notas?",
-          "Proteja seu perfil. O link contém uma cópia que continua legível mesmo após excluir a nota. Para textos longos, envie um arquivo."
+          "A senha criptografa o texto e o histórico neste navegador. Nomes de pastas e datas ficam visíveis. Backups JSON mantêm a proteção. Downloads TXT, Markdown e PDF não são criptografados. Senhas esquecidas não podem ser recuperadas.",
+          "Links e códigos QR contêm uma cópia após o # na URL. Qualquer pessoa com um link comum pode ler a cópia. Cópias protegidas exigem senha. Excluir o original não invalida as cópias."
         ]
       ],
       "faq": {
@@ -377,11 +417,12 @@
         [
           "Notas e arquivos",
           "Rascunhos ficam no IndexedDB. Abrir TXT ou Markdown, importar, salvar automaticamente e baixar são operações locais do navegador, sem enviar conteúdo a um servidor de notas.",
-          "Notas excluídas podem ser restauradas por 30 dias. As versões anteriores ficam no navegador. Limpar os dados do site apaga notas, versões e itens da lixeira, mas não os downloads."
+          "Notas excluídas podem ser restauradas por 30 dias. As versões anteriores ficam no navegador. Limpar os dados do site apaga notas, versões e itens da lixeira, mas não os downloads.",
+          "A senha criptografa o texto e o histórico neste navegador. Nomes de pastas e datas ficam visíveis. Backups JSON mantêm a proteção. Downloads TXT, Markdown e PDF não são criptografados. Senhas esquecidas não podem ser recuperadas."
         ],
         [
           "Links compartilhados",
-          "O texto fica após # na URL. O navegador não envia essa parte ao servidor na solicitação. Quem tiver o link completo pode ler. Pessoas e aplicativos podem guardar cópias."
+          "Links e códigos QR contêm uma cópia após o # na URL. Qualquer pessoa com um link comum pode ler a cópia. Cópias protegidas exigem senha. Excluir o original não invalida as cópias."
         ],
         [
           "Visitas e análise",
