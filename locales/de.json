@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-5-minute-speech/": {
+      "heading": "Wie viele Wörter passen in eine fünfminütige Rede?",
+      "description": "Bei 120 bis 150 Wörtern pro Minute passen 600 bis 750 Wörter in fünf Minuten.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Sprechtempo messen",
+          "Lies eine Minute laut und zähle die gesprochenen Wörter. Multipliziere die Zahl mit fünf."
+        ],
+        [
+          "Pausen einplanen",
+          "Bei 130 Wörtern pro Minute und 30 Sekunden für Folien bleiben 585 Wörter."
+        ]
+      ]
+    },
     "/blog/how-many-pages-is-1000-words/": {
       "heading": "Wie viele Seiten sind 1.000 Wörter?",
       "description": "Bei Times New Roman in 12 Punkt und 2,54 cm Rand auf US-Letter ergeben 1.000 Wörter ungefähr zwei Seiten mit einfachem oder vier Seiten mit doppeltem Zeilenabstand.",

@@ -15,6 +15,16 @@ for (const file of readdirSync('locales').filter(file => file.endsWith('.json'))
   if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code) || code === 'en') throw Error(file)
   languages[code] = JSON.parse(read('locales/' + file))
 }
+const pageGuide = '/blog/how-many-pages-is-1000-words/'
+const speechGuide = '/blog/how-many-words-in-a-5-minute-speech/'
+const relatedGuides = {
+  '/': [pageGuide, speechGuide],
+  '/word-counter': [pageGuide, speechGuide],
+  '/reading-time-calculator/': [speechGuide],
+  '/blog/how-to-edit-txt-files-online/': [pageGuide],
+  [pageGuide]: [speechGuide],
+  [speechGuide]: [pageGuide],
+}
 const codes = Object.keys(languages)
 const urlFor = (code, path) => code === 'en' ? path : '/' + code + path.replace(/\/?$/, '/')
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
@@ -58,7 +68,8 @@ function localize(html, path, code, routes) {
       '/privacy': [link('/#analytics-settings', 'Analytics preferences'), link('https://policies.google.com/privacy', 'Google Privacy Policy')],
       '/word-counter': [link('/reading-time-calculator/', 'Reading Time Calculator')],
       '/reading-time-calculator/': [link('/word-counter', 'Word Counter')],
-      '/blog/how-many-pages-is-1000-words/': [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
+      [speechGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad')],
+      [pageGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
       '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }
@@ -72,9 +83,10 @@ function localize(html, path, code, routes) {
         '<details><summary>' + escape(question) + '</summary><p>' + escape(answer) + '</p></details>')
       sections.push('<section><h2>' + escape(page.faq.title) + '</h2>' + items.join('') + '</section>')
     }
-    if (['/word-counter', '/blog/how-to-edit-txt-files-online/'].includes(path)) {
-      const guidePath = '/blog/how-many-pages-is-1000-words/'
-      sections.push('<p><a href="' + urlFor(code, guidePath) + '">' + escape(pages[guidePath].heading) + '</a></p>')
+    const guides = relatedGuides[path] ?? []
+    if (guides.length) {
+      const items = guides.map(route => '<li><a href="' + urlFor(code, route) + '">' + escape(pages[route].heading) + '</a></li>')
+      sections.push('<section><h2>' + escape(pages[guides[0]].category) + '</h2><ul>' + items.join('') + '</ul></section>')
     }
     if (links[path]) sections.push('<p>' + links[path].join(' · ') + '</p>')
     guide.childNodes = []

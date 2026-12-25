@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-5-minute-speech/": {
+      "heading": "Quantas palavras cabem em um discurso de 5 minutos?",
+      "description": "A um ritmo de 120 a 150 palavras por minuto, cabem de 600 a 750 palavras em cinco minutos.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Como medir seu ritmo",
+          "Leia em voz alta durante um minuto. Conte as palavras que leu e multiplique o resultado por cinco."
+        ],
+        [
+          "Tempo para pausas",
+          "Se você fala 130 palavras por minuto e reserva 30 segundos para os slides, sobram 585 palavras."
+        ]
+      ]
+    },
     "/blog/how-many-pages-is-1000-words/": {
       "heading": "Quantas páginas têm 1.000 palavras?",
       "description": "Com Times New Roman de 12 pontos, margens de 2,54 cm e papel carta, 1.000 palavras ocupam cerca de duas páginas com espaçamento simples ou quatro com espaçamento duplo.",

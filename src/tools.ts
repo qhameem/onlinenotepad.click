@@ -1,3 +1,4 @@
+import { speechBudget } from './speech-budget'
 import { t, quantity, unitLabel, locale } from './i18n'
 import './site'
 import { setupCleanupPreview } from './cleanup'
@@ -202,8 +203,7 @@ function setupTiming() {
     output('read-time', format(count * 60 / read))
     output('speech-time', format(speech))
     output('presentation-time', format(speech + pauses))
-    const available = Math.max(0, minutes * 60 - pauses)
-    const budget = Math.floor(available * speak / 60 + 1e-9)
+    const budget = speechBudget(minutes, speak, pauses)
     output('budget', Number.isFinite(budget)
       ? quantity(budget, 'word') + ' ' + t('after pauses')
       : t('Enter a valid speaking speed, pause length and time.'))

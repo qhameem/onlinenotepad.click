@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-5-minute-speech/": {
+      "heading": "Combien de mots pour un discours de 5 minutes ?",
+      "description": "À un rythme de 120 à 150 mots par minute, comptez entre 600 et 750 mots pour cinq minutes.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Mesurer votre débit",
+          "Lisez à voix haute pendant une minute. Comptez les mots prononcés et multipliez ce nombre par cinq."
+        ],
+        [
+          "Prévoir les pauses",
+          "À 130 mots par minute, si vous réservez 30 secondes aux diapositives, il vous reste 585 mots."
+        ]
+      ]
+    },
     "/blog/how-many-pages-is-1000-words/": {
       "heading": "Combien de pages représentent 1 000 mots ?",
       "description": "En Times New Roman 12 points, avec des marges de 2,54 cm au format Lettre US, 1 000 mots occupent environ deux pages à interligne simple ou quatre à interligne double.",
