@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-characters-in-100-words/": {
+      "heading": "Quantos caracteres têm 100 palavras?",
+      "description": "Com quatro a cinco letras por palavra, 100 palavras ocupam cerca de 500 a 600 caracteres, incluindo espaços.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Como contar os espaços",
+          "Entre 100 palavras há 99 espaços. Com cinco letras por palavra, o total é de 599 caracteres antes da pontuação."
+        ],
+        [
+          "Dois exemplos",
+          "Os dois exemplos em inglês têm 100 palavras cada um, mas ocupam 449 e 685 caracteres. Só o primeiro cabe em um campo de 500 caracteres."
+        ]
+      ]
+    },
     "/blog/how-to-check-word-count-without-microsoft-word/": {
       "heading": "Como contar palavras sem o Microsoft Word",
       "description": "Cole o texto no contador de palavras. Também é possível abrir um arquivo TXT ou Markdown diretamente.",

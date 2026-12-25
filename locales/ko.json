@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-characters-in-100-words/": {
+      "heading": "영어 100단어는 몇 글자일까요?",
+      "description": "한 단어가 평균 4~5글자라면 영어 100단어는 공백을 포함해 약 500~600글자입니다.",
+      "category": "글쓰기 가이드",
+      "sections": [
+        [
+          "공백 계산하기",
+          "100단어 사이에는 공백이 99개 있습니다. 단어당 5글자라면 문장 부호를 제외하고 총 599글자입니다."
+        ],
+        [
+          "두 가지 예시",
+          "영어 예문 두 개는 각각 100단어이지만 글자 수는 449자와 685자입니다. 500자 제한이 있는 입력란에는 첫 번째 예문만 들어갑니다."
+        ]
+      ]
+    },
     "/blog/how-to-check-word-count-without-microsoft-word/": {
       "heading": "Microsoft Word 없이 단어 수 세는 방법",
       "description": "단어 수 계산기에 텍스트를 붙여 넣으세요. TXT 또는 Markdown 파일을 직접 열 수도 있습니다.",

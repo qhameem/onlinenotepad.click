@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-characters-in-100-words/": {
+      "heading": "Wie viele Zeichen haben 100 Wörter?",
+      "description": "Bei vier bis fünf Buchstaben pro Wort ergeben 100 Wörter mit Leerzeichen etwa 500 bis 600 Zeichen.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Leerzeichen mitzählen",
+          "Zwischen 100 Wörtern stehen 99 Leerzeichen. Bei fünf Buchstaben pro Wort sind das 599 Zeichen vor den Satzzeichen."
+        ],
+        [
+          "Zwei Beispiele",
+          "Die beiden englischen Beispieltexte haben jeweils 100 Wörter, aber 449 und 685 Zeichen. Nur der erste passt in ein Feld mit 500 Zeichen."
+        ]
+      ]
+    },
     "/blog/how-to-check-word-count-without-microsoft-word/": {
       "heading": "Wörter zählen ohne Microsoft Word",
       "description": "Kopiere deinen Text in den Online-Wortzähler. Für eine TXT- oder Markdown-Datei wähle „Datei öffnen“.",

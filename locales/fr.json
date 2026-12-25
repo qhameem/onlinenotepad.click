@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-characters-in-100-words/": {
+      "heading": "Combien de caractères pour 100 mots ?",
+      "description": "Avec quatre à cinq lettres par mot, 100 mots représentent environ 500 à 600 caractères, espaces comprises.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Compter les espaces",
+          "Entre 100 mots, il y a 99 espaces. À cinq lettres par mot, le total atteint 599 caractères avant la ponctuation."
+        ],
+        [
+          "Deux exemples",
+          "Les deux exemples en anglais comptent 100 mots chacun, mais contiennent 449 et 685 caractères. Seul le premier tient dans un champ limité à 500 caractères."
+        ]
+      ]
+    },
     "/blog/how-to-check-word-count-without-microsoft-word/": {
       "heading": "Comment compter les mots sans Microsoft Word ?",
       "description": "Collez votre texte dans le compteur de mots. Vous pouvez aussi ouvrir directement un fichier TXT ou Markdown.",

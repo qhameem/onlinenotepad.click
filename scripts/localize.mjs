@@ -20,10 +20,13 @@ const speechGuide = '/blog/how-many-words-in-a-5-minute-speech/'
 const paragraphGuide = '/blog/how-many-words-in-a-paragraph/'
 const wordsPerPageGuide = '/blog/how-many-words-in-a-page/'
 const wordCountGuide = '/blog/how-to-check-word-count-without-microsoft-word/'
-const writingGuides = [pageGuide, speechGuide, paragraphGuide, wordsPerPageGuide, wordCountGuide]
+const characterGuide = '/blog/how-many-characters-in-100-words/'
+const writingGuides = [pageGuide, speechGuide, paragraphGuide, wordsPerPageGuide, wordCountGuide, characterGuide]
 const relatedGuides = {
   '/': writingGuides,
   '/word-counter': writingGuides,
+  '/character-counter': [characterGuide],
+  [characterGuide]: [paragraphGuide, wordsPerPageGuide, pageGuide, wordCountGuide],
   '/reading-time-calculator/': [speechGuide],
   '/blog/how-to-edit-txt-files-online/': [pageGuide, wordCountGuide],
   [wordCountGuide]: [pageGuide, speechGuide, paragraphGuide, wordsPerPageGuide, '/blog/how-to-edit-txt-files-online/'],
@@ -81,6 +84,7 @@ function localize(html, path, code, routes) {
       [paragraphGuide]: guideTools,
       [wordsPerPageGuide]: guideTools,
       [wordCountGuide]: guideTools,
+      [characterGuide]: [link('/character-counter', 'Character Counter'), link('/word-counter', 'Word Counter'), link('/', 'Online Notepad'), link('/text-cleaner/', 'Text Cleaner')],
       '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }
