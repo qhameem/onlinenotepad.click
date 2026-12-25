@@ -58,6 +58,7 @@ function localize(html, path, code, routes) {
       '/privacy': [link('/#analytics-settings', 'Analytics preferences'), link('https://policies.google.com/privacy', 'Google Privacy Policy')],
       '/word-counter': [link('/reading-time-calculator/', 'Reading Time Calculator')],
       '/reading-time-calculator/': [link('/word-counter', 'Word Counter')],
+      '/blog/how-many-pages-is-1000-words/': [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
       '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }
@@ -70,6 +71,10 @@ function localize(html, path, code, routes) {
       const items = page.faq.items.map(([question, answer]) =>
         '<details><summary>' + escape(question) + '</summary><p>' + escape(answer) + '</p></details>')
       sections.push('<section><h2>' + escape(page.faq.title) + '</h2>' + items.join('') + '</section>')
+    }
+    if (['/word-counter', '/blog/how-to-edit-txt-files-online/'].includes(path)) {
+      const guidePath = '/blog/how-many-pages-is-1000-words/'
+      sections.push('<p><a href="' + urlFor(code, guidePath) + '">' + escape(pages[guidePath].heading) + '</a></p>')
     }
     if (links[path]) sections.push('<p>' + links[path].join(' · ') + '</p>')
     guide.childNodes = []
@@ -102,7 +107,14 @@ function localize(html, path, code, routes) {
       }
       if (attr(node, 'type') === 'application/ld+json') {
         const data = JSON.parse(node.childNodes[0].value)
-        data.inLanguage = code
+        if (data['@type'] === 'BreadcrumbList') {
+          data.itemListElement[0].item = origin + urlFor(code, '/')
+          Object.assign(data.itemListElement.at(-1), { name: heading, item: url })
+        } else {
+          data.inLanguage = code
+        }
+        if (data.description) data.description = description
+        if (data.articleSection) data.articleSection = page.category
         if (data.url) data.url = url
         if (data.mainEntityOfPage) data.mainEntityOfPage = url
         if (data.headline) data.headline = heading

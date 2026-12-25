@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-pages-is-1000-words/": {
+      "heading": "Wie viele Seiten sind 1.000 Wörter?",
+      "description": "Bei Times New Roman in 12 Punkt und 2,54 cm Rand auf US-Letter ergeben 1.000 Wörter ungefähr zwei Seiten mit einfachem oder vier Seiten mit doppeltem Zeilenabstand.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Seitenzahl berechnen",
+          "Teile die Wortzahl bei einfachem Zeilenabstand durch 500 und bei doppeltem durch 250. Bei 1,5-fachem Abstand ergeben 1.000 Wörter etwa drei Seiten. Überschriften und Absatzabstände brauchen zusätzlich Platz."
+        ],
+        [
+          "Lesedauer",
+          "Bei 200 Wörtern pro Minute dauert das Lesen fünf Minuten. Für einen Vortrag mit 125 Wörtern pro Minute brauchst du acht Minuten."
+        ]
+      ]
+    },
     "/blog/how-to-edit-txt-files-online/": {
       "heading": "TXT-Dateien kostenlos online öffnen und bearbeiten",
       "description": "TXT am Handy oder Computer bearbeiten und eine Kopie herunterladen, ohne das Original zu ändern.",

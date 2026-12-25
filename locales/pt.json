@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-pages-is-1000-words/": {
+      "heading": "Quantas páginas têm 1.000 palavras?",
+      "description": "Com Times New Roman de 12 pontos, margens de 2,54 cm e papel carta, 1.000 palavras ocupam cerca de duas páginas com espaçamento simples ou quatro com espaçamento duplo.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Como calcular o número de páginas",
+          "Divida o total de palavras por 500 para espaçamento simples ou por 250 para espaçamento duplo. Com espaçamento de 1,5, o texto ocupa cerca de três páginas. Títulos e espaços entre parágrafos podem aumentar o número de páginas."
+        ],
+        [
+          "Tempo de leitura",
+          "A 200 palavras por minuto, a leitura leva cinco minutos. Para um discurso a 125 palavras por minuto, reserve oito minutos."
+        ]
+      ]
+    },
     "/blog/how-to-edit-txt-files-online/": {
       "heading": "Como abrir e editar arquivos TXT online grátis",
       "description": "Edite TXT no celular ou computador e baixe uma cópia sem alterar o arquivo original.",

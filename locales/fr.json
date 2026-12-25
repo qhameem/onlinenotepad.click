@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-pages-is-1000-words/": {
+      "heading": "Combien de pages représentent 1 000 mots ?",
+      "description": "En Times New Roman 12 points, avec des marges de 2,54 cm au format Lettre US, 1 000 mots occupent environ deux pages à interligne simple ou quatre à interligne double.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Calculer le nombre de pages",
+          "Divisez le nombre de mots par 500 pour un interligne simple ou par 250 pour un interligne double. Avec un interligne de 1,5, comptez trois pages. Les titres et les espaces entre paragraphes peuvent allonger le document."
+        ],
+        [
+          "Temps de lecture",
+          "À 200 mots par minute, la lecture prend cinq minutes. Pour un discours à 125 mots par minute, prévoyez huit minutes."
+        ]
+      ]
+    },
     "/blog/how-to-edit-txt-files-online/": {
       "heading": "Ouvrir et modifier un fichier TXT en ligne gratuitement",
       "description": "Modifiez un TXT sur téléphone ou ordinateur et téléchargez une copie sans toucher à l’original.",
