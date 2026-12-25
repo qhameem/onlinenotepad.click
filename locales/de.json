@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-page/": {
+      "heading": "Wie viele Wörter passen auf eine Seite?",
+      "description": "Bei Times New Roman in 12 Punkt, 2,54 cm Rand und US-Letter passen etwa 500 Wörter bei einfachem oder 250 bei doppeltem Zeilenabstand auf eine Seite.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Wortzahl planen",
+          "Bei 1,5-fachem Zeilenabstand passen rund 333 Wörter auf eine Seite. Fünf Seiten mit doppeltem Zeilenabstand ergeben etwa 1.250 Wörter."
+        ],
+        [
+          "Eigene Vorlage prüfen",
+          "Zähle die Wörter auf drei vollen Seiten und teile das Ergebnis durch drei. Multipliziere diesen Durchschnitt mit der gewünschten Seitenzahl."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-paragraph/": {
       "heading": "Wie viele Wörter hat ein Absatz?",
       "description": "Plane für einen Aufsatz etwa 100 bis 200 Wörter pro Absatz ein, für einen Blogbeitrag etwa 30 bis 100. Auch ein einziger Satz kann einen Absatz bilden.",

@@ -18,12 +18,15 @@ for (const file of readdirSync('locales').filter(file => file.endsWith('.json'))
 const pageGuide = '/blog/how-many-pages-is-1000-words/'
 const speechGuide = '/blog/how-many-words-in-a-5-minute-speech/'
 const paragraphGuide = '/blog/how-many-words-in-a-paragraph/'
+const wordsPerPageGuide = '/blog/how-many-words-in-a-page/'
+const writingGuides = [pageGuide, speechGuide, paragraphGuide, wordsPerPageGuide]
 const relatedGuides = {
-  '/': [pageGuide, speechGuide, paragraphGuide],
-  '/word-counter': [pageGuide, speechGuide, paragraphGuide],
+  '/': writingGuides,
+  '/word-counter': writingGuides,
   '/reading-time-calculator/': [speechGuide],
   '/blog/how-to-edit-txt-files-online/': [pageGuide],
-  [pageGuide]: [speechGuide, paragraphGuide],
+  [pageGuide]: [speechGuide, paragraphGuide, wordsPerPageGuide],
+  [wordsPerPageGuide]: [pageGuide, paragraphGuide, speechGuide],
   [paragraphGuide]: [pageGuide, speechGuide],
   [speechGuide]: [pageGuide],
 }
@@ -65,14 +68,16 @@ function localize(html, path, code, routes) {
       const route = target.origin === origin ? urlFor(code, target.pathname) + target.hash : href
       return '<a href="' + escape(route) + '">' + escape(t(key)) + '</a>'
     }
+    const guideTools = [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')]
     const links = {
       '/': [link('/privacy', 'Privacy Policy')],
       '/privacy': [link('/#analytics-settings', 'Analytics preferences'), link('https://policies.google.com/privacy', 'Google Privacy Policy')],
       '/word-counter': [link('/reading-time-calculator/', 'Reading Time Calculator')],
       '/reading-time-calculator/': [link('/word-counter', 'Word Counter')],
       [speechGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad')],
-      [pageGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
-      [paragraphGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
+      [pageGuide]: guideTools,
+      [paragraphGuide]: guideTools,
+      [wordsPerPageGuide]: guideTools,
       '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }

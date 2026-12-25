@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-page/": {
+      "heading": "Quantas palavras cabem em uma página?",
+      "description": "Com Times New Roman de 12 pontos, margens de 2,54 cm e papel carta, cabem cerca de 500 palavras com espaçamento simples ou 250 com espaçamento duplo.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Como calcular o tamanho do texto",
+          "Com espaçamento de 1,5, cabem cerca de 333 palavras por página. Cinco páginas com espaçamento duplo comportam cerca de 1.250 palavras."
+        ],
+        [
+          "Como medir no seu documento",
+          "Conte as palavras de três páginas completas e divida o total por três. Multiplique a média pelo número de páginas desejado."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-paragraph/": {
       "heading": "Quantas palavras tem um parágrafo?",
       "description": "Em uma redação, planeje de 100 a 200 palavras por parágrafo. Em um blog, experimente de 30 a 100. Uma única frase também pode formar um parágrafo.",

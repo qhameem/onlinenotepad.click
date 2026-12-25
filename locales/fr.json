@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-page/": {
+      "heading": "Combien de mots par page ?",
+      "description": "En Times New Roman 12 points, avec des marges de 2,54 cm au format Lettre US, comptez environ 500 mots à interligne simple ou 250 à interligne double.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Estimer la longueur du texte",
+          "Avec un interligne de 1,5, comptez environ 333 mots par page. Cinq pages à interligne double représentent environ 1 250 mots."
+        ],
+        [
+          "Vérifier votre mise en page",
+          "Comptez les mots de trois pages complètes et divisez le total par trois. Multipliez cette moyenne par le nombre de pages souhaité."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-paragraph/": {
       "heading": "Combien de mots dans un paragraphe ?",
       "description": "Pour une dissertation, comptez 100 à 200 mots par paragraphe. Pour un billet de blog, essayez 30 à 100 mots. Une seule phrase peut aussi former un paragraphe.",

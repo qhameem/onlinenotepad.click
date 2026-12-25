@@ -1,5 +1,5 @@
 .guide-calculator { margin-inline: 0; min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
 .guide-calculator legend { font-weight: 600; }
-.guide-calculator input { display: block; width: 100%; padding: .5rem; border: 1px solid var(--control-border); border-radius: .375rem; background: var(--paper); color: var(--ink); }
+.guide-calculator :is(input, select) { min-width: 0; font: inherit; display: block; width: 100%; padding: .5rem; border: 1px solid var(--control-border); border-radius: .375rem; background: var(--paper); color: var(--ink); }
 .guide-calculator input:invalid { outline: 2px dashed var(--ink); }
 .guide-calculator output { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 700; }
