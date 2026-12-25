@@ -654,7 +654,7 @@ textarea:focus, #font:focus { outline: none; }
   .format-bar button { min-height: 2.5rem; }
 }
 
-.writing-guide > img { width: 100%; height: auto; border-radius: .75rem; }
+.writing-guide > img { display: block; margin-top: 1rem; width: 100%; height: auto; border-radius: .75rem; }
 .writing-guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .writing-guide :is(th, td) { padding: .5rem clamp(.3rem, 1vw, .8rem); border-bottom: 1px solid var(--line); text-align: left; }
 .writing-guide thead { background: var(--bar); }
