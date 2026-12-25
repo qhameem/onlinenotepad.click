@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-paragraph/": {
+      "heading": "¿Cuántas palabras tiene un párrafo?",
+      "description": "Para un ensayo, calcula entre 100 y 200 palabras por párrafo. En un blog puedes empezar con 30 a 100. Una sola oración también puede formar un párrafo.",
+      "category": "Guías de escritura",
+      "sections": [
+        [
+          "Cómo calcular el número de párrafos",
+          "Divide el total de palabras entre la extensión prevista. Con 1.000 palabras puedes escribir seis párrafos de 150 palabras y uno de 100."
+        ],
+        [
+          "Cuándo empezar otro párrafo",
+          "Cambia de párrafo cuando introduzcas otro argumento o cambie la persona que habla."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-5-minute-speech/": {
       "heading": "¿Cuántas palabras caben en un discurso de 5 minutos?",
       "description": "A un ritmo de 120 a 150 palabras por minuto, caben entre 600 y 750 palabras en cinco minutos.",

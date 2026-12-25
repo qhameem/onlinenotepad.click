@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-paragraph/": {
+      "heading": "Wie viele Wörter hat ein Absatz?",
+      "description": "Plane für einen Aufsatz etwa 100 bis 200 Wörter pro Absatz ein, für einen Blogbeitrag etwa 30 bis 100. Auch ein einziger Satz kann einen Absatz bilden.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Absätze berechnen",
+          "Teile die Wortzahl durch die gewünschte Absatzlänge. Bei 1.000 Wörtern und 150 Wörtern pro Absatz ergeben sich sechs volle Absätze und ein letzter mit 100 Wörtern."
+        ],
+        [
+          "Wann beginnt ein neuer Absatz?",
+          "Beginne bei einem neuen Gedanken oder einem Sprecherwechsel einen neuen Absatz."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-5-minute-speech/": {
       "heading": "Wie viele Wörter passen in eine fünfminütige Rede?",
       "description": "Bei 120 bis 150 Wörtern pro Minute passen 600 bis 750 Wörter in fünf Minuten.",

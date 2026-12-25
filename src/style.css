@@ -476,8 +476,9 @@ textarea:focus, #font:focus { outline: none; }
 .features a { color: inherit; text-underline-offset: .15em; }
 .writing-guide { line-height: 1.7; overflow-wrap: anywhere; }
 .writing-guide h1 { margin-bottom: 1rem; }
+.writing-guide > :is(img, table, blockquote, .guide-calculator) { margin-block: 1rem; }
 .writing-guide blockquote {
-  margin: 1.25rem 0;
+  margin-inline: 0;
   padding-left: 1rem;
   border-left: .2rem solid var(--accent);
   font: 1.15rem/1.6 Georgia, serif;
@@ -654,7 +655,7 @@ textarea:focus, #font:focus { outline: none; }
   .format-bar button { min-height: 2.5rem; }
 }
 
-.writing-guide > img { display: block; margin-block: 1rem; width: 100%; height: auto; border-radius: .75rem; }
+.writing-guide > img { display: block; width: 100%; height: auto; border-radius: .75rem; }
 .writing-guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .writing-guide :is(th, td) { padding: .5rem clamp(.3rem, 1vw, .8rem); border-bottom: 1px solid var(--line); text-align: left; }
 .writing-guide thead { background: var(--bar); }

@@ -1,4 +1,4 @@
-import './speech-guide.css'
+import './guide-calculator.css'
 import { speechBudget } from './speech-budget'
 
 const calculator = document.querySelector<HTMLFieldSetElement>('#speech-budget')

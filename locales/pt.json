@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-paragraph/": {
+      "heading": "Quantas palavras tem um parágrafo?",
+      "description": "Em uma redação, planeje de 100 a 200 palavras por parágrafo. Em um blog, experimente de 30 a 100. Uma única frase também pode formar um parágrafo.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Como calcular o número de parágrafos",
+          "Divida o total de palavras pelo tamanho previsto. Com 1.000 palavras, você pode escrever seis parágrafos de 150 palavras e um de 100."
+        ],
+        [
+          "Quando começar outro parágrafo",
+          "Comece um novo parágrafo quando mudar de argumento ou quando outra pessoa começar a falar."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-5-minute-speech/": {
       "heading": "Quantas palavras cabem em um discurso de 5 minutos?",
       "description": "A um ritmo de 120 a 150 palavras por minuto, cabem de 600 a 750 palavras em cinco minutos.",

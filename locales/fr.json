@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-many-words-in-a-paragraph/": {
+      "heading": "Combien de mots dans un paragraphe ?",
+      "description": "Pour une dissertation, comptez 100 à 200 mots par paragraphe. Pour un billet de blog, essayez 30 à 100 mots. Une seule phrase peut aussi former un paragraphe.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Calculer le nombre de paragraphes",
+          "Divisez le nombre total de mots par la longueur prévue. Avec 1 000 mots, vous pouvez écrire six paragraphes de 150 mots et un dernier de 100 mots."
+        ],
+        [
+          "Quand changer de paragraphe ?",
+          "Changez de paragraphe quand vous abordez un autre argument ou quand une autre personne prend la parole."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-5-minute-speech/": {
       "heading": "Combien de mots pour un discours de 5 minutes ?",
       "description": "À un rythme de 120 à 150 mots par minute, comptez entre 600 et 750 mots pour cinq minutes.",

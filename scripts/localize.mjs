@@ -17,12 +17,14 @@ for (const file of readdirSync('locales').filter(file => file.endsWith('.json'))
 }
 const pageGuide = '/blog/how-many-pages-is-1000-words/'
 const speechGuide = '/blog/how-many-words-in-a-5-minute-speech/'
+const paragraphGuide = '/blog/how-many-words-in-a-paragraph/'
 const relatedGuides = {
-  '/': [pageGuide, speechGuide],
-  '/word-counter': [pageGuide, speechGuide],
+  '/': [pageGuide, speechGuide, paragraphGuide],
+  '/word-counter': [pageGuide, speechGuide, paragraphGuide],
   '/reading-time-calculator/': [speechGuide],
   '/blog/how-to-edit-txt-files-online/': [pageGuide],
-  [pageGuide]: [speechGuide],
+  [pageGuide]: [speechGuide, paragraphGuide],
+  [paragraphGuide]: [pageGuide, speechGuide],
   [speechGuide]: [pageGuide],
 }
 const codes = Object.keys(languages)
@@ -70,6 +72,7 @@ function localize(html, path, code, routes) {
       '/reading-time-calculator/': [link('/word-counter', 'Word Counter')],
       [speechGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad')],
       [pageGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
+      [paragraphGuide]: [link('/word-counter', 'Word Counter'), link('/reading-time-calculator/', 'Reading Time Calculator'), link('/', 'Online Notepad'), link('/character-counter', 'Character Counter')],
       '/blog/how-to-edit-txt-files-online/': [link('/', 'Online Notepad'), link('/word-counter', 'Word Counter'), link('/character-counter', 'Character Counter'), link('/text-to-pdf', 'Text to PDF')],
       '/distraction-free-writing/': [link('/#focus', 'Focus mode'), link('/', 'Online Notepad')],
     }
