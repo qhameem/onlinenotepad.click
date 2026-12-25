@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-to-check-word-count-without-microsoft-word/": {
+      "heading": "Comment compter les mots sans Microsoft Word ?",
+      "description": "Collez votre texte dans le compteur de mots. Vous pouvez aussi ouvrir directement un fichier TXT ou Markdown.",
+      "category": "Guides de rédaction",
+      "sections": [
+        [
+          "Compter les mots d’un passage",
+          "Dans Google Docs, sélectionnez le passage avant de lancer le décompte depuis le menu Outils. Vérifiez si la bibliographie doit être incluse."
+        ],
+        [
+          "Documents PDF",
+          "Copiez le texte sélectionnable. Pour un document numérisé sans texte, utilisez la reconnaissance optique de caractères (OCR). Supprimez les en-têtes répétés."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-page/": {
       "heading": "Combien de mots par page ?",
       "description": "En Times New Roman 12 points, avec des marges de 2,54 cm au format Lettre US, comptez environ 500 mots à interligne simple ou 250 à interligne double.",

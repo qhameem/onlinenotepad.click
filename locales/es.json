@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-to-check-word-count-without-microsoft-word/": {
+      "heading": "Cómo contar palabras sin Microsoft Word",
+      "description": "Pega tu texto en el contador de palabras. También puedes abrir un archivo TXT o Markdown directamente.",
+      "category": "Guías de escritura",
+      "sections": [
+        [
+          "Contar una sección",
+          "En Documentos de Google, selecciona el fragmento y elige Herramientas > Contar palabras. Comprueba si debes incluir la bibliografía."
+        ],
+        [
+          "Archivos PDF",
+          "Copia el texto que puedas seleccionar. Si solo hay imágenes escaneadas, extrae el texto con reconocimiento óptico de caracteres (OCR). Elimina los encabezados repetidos."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-page/": {
       "heading": "¿Cuántas palabras caben en una página?",
       "description": "Con Times New Roman de 12 puntos, márgenes de 2,54 cm y papel carta, caben unas 500 palabras a espacio sencillo o 250 a doble espacio.",

@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-to-check-word-count-without-microsoft-word/": {
+      "heading": "Microsoft Word 없이 단어 수 세는 방법",
+      "description": "단어 수 계산기에 텍스트를 붙여 넣으세요. TXT 또는 Markdown 파일을 직접 열 수도 있습니다.",
+      "category": "글쓰기 가이드",
+      "sections": [
+        [
+          "일부만 세기",
+          "Google 문서에서 원하는 부분을 선택하고 도구 메뉴에서 단어 수를 확인하세요. 참고 문헌을 포함해야 하는지 과제 지침을 확인하세요."
+        ],
+        [
+          "PDF 파일",
+          "선택할 수 있는 텍스트를 복사하세요. 이미지로만 된 스캔 파일은 광학 문자 인식(OCR)으로 텍스트를 추출한 다음 반복되는 머리글을 지우세요."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-page/": {
       "heading": "한 페이지에 영어 단어가 몇 개 들어갈까요?",
       "description": "미국 레터 용지에 여백 2.54cm, Times New Roman 12포인트를 적용하면 한 페이지에 줄 간격 1배로 약 500단어, 2배로 약 250단어가 들어갑니다.",

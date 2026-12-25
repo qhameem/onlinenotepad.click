@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-to-check-word-count-without-microsoft-word/": {
+      "heading": "Wörter zählen ohne Microsoft Word",
+      "description": "Kopiere deinen Text in den Online-Wortzähler. Für eine TXT- oder Markdown-Datei wähle „Datei öffnen“.",
+      "category": "Schreibratgeber",
+      "sections": [
+        [
+          "Nur einen Abschnitt zählen",
+          "Markiere in Google Docs den gewünschten Abschnitt und öffne die Wortzählung im Menü „Tools“. Prüfe bei Hausarbeiten, ob das Literaturverzeichnis mitzählt."
+        ],
+        [
+          "PDF-Dateien",
+          "Kopiere den markierbaren Text. Bei einem Scan ohne Textschicht brauchst du zuerst eine Texterkennung (OCR). Entferne wiederholte Kopfzeilen vor dem Zählen."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-page/": {
       "heading": "Wie viele Wörter passen auf eine Seite?",
       "description": "Bei Times New Roman in 12 Punkt, 2,54 cm Rand und US-Letter passen etwa 500 Wörter bei einfachem oder 250 bei doppeltem Zeilenabstand auf eine Seite.",

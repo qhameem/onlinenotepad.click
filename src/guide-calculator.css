@@ -3,3 +3,8 @@
 .guide-calculator :is(input, select) { min-width: 0; font: inherit; display: block; width: 100%; padding: .5rem; border: 1px solid var(--control-border); border-radius: .375rem; background: var(--paper); color: var(--ink); }
 .guide-calculator input:invalid { outline: 2px dashed var(--ink); }
 .guide-calculator output { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 700; }
+
+#mini-counter > label:first-of-type { grid-column: 1 / -1; }
+#mini-counter textarea { min-height: 8rem; padding: .75rem; font: inherit; border: 1px solid var(--control-border); border-radius: .375rem; }
+#mini-counter textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#mini-counter button { align-self: end; justify-self: start; padding: .5rem 1rem; border-color: var(--control-border); }

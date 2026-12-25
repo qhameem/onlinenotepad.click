@@ -504,6 +504,21 @@
         ]
       ]
     },
+    "/blog/how-to-check-word-count-without-microsoft-word/": {
+      "heading": "Como contar palavras sem o Microsoft Word",
+      "description": "Cole o texto no contador de palavras. Também é possível abrir um arquivo TXT ou Markdown diretamente.",
+      "category": "Guias de escrita",
+      "sections": [
+        [
+          "Contar uma seção",
+          "No Google Docs, selecione o trecho e escolha Ferramentas > Contagem de palavras. Confira se a bibliografia deve entrar no total."
+        ],
+        [
+          "Arquivos PDF",
+          "Copie o texto selecionável. Se o arquivo contiver apenas imagens digitalizadas, extraia o texto com reconhecimento óptico de caracteres (OCR). Remova os cabeçalhos repetidos."
+        ]
+      ]
+    },
     "/blog/how-many-words-in-a-page/": {
       "heading": "Quantas palavras cabem em uma página?",
       "description": "Com Times New Roman de 12 pontos, margens de 2,54 cm e papel carta, cabem cerca de 500 palavras com espaçamento simples ou 250 com espaçamento duplo.",
